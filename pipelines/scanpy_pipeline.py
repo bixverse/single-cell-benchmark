@@ -120,9 +120,8 @@ with step("cluster"):
 with step("umap"):
     sc.tl.umap(adata)
 
-# Wilcoxon failed on dask arrays in scanpy 1.12.5 (numba TypingError in _ranks),
-# so the Dask row runs the t-test; otherwise the preset's illico wilcoxon
-dge_method = os.environ.get("DGE_METHOD") or ("t-test" if INPUT == "dask" else None)
+# the preset's illico wilcoxon, which also runs on dask (the legacy one does not)
+dge_method = os.environ.get("DGE_METHOD")
 with step("dge"):
     kw = {"method": dge_method} if dge_method else {}
     sc.tl.rank_genes_groups(adata, f"obs.{DGE_COL}", n_genes=adata.n_vars, **kw)
