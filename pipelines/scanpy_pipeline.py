@@ -9,7 +9,6 @@ from pathlib import Path
 import anndata as ad
 import dask
 import h5py
-import harmonypy
 import numpy as np
 import pandas as pd
 import scanpy as sc
@@ -18,6 +17,9 @@ from openTSNE import TSNE
 data, out = Path(sys.argv[1]), Path(sys.argv[2])
 THREADS = 8
 sc.settings.n_jobs = THREADS
+# V2 defaults: seurat_v3 HVG on counts, igraph leiden, illico wilcoxon with tie
+# correction, obsm keys without the X_ prefix; strings are accessors ("obs.x")
+sc.settings.preset = sc.Preset.ScanpyV2Preview
 
 steps = open(out / "steps.csv", "w")
 steps.write("step,start,end\n")
@@ -41,7 +43,7 @@ DGE_COL = "Group" if TRUTH else "sample"
 
 with step("load"):
     if INPUT == "h5ad":
-        adata = sc.read_h5ad(data / "DGE.h5ad")
+        adata = sc.io.read_h5ad(data / "DGE.h5ad")
     elif INPUT == "dask":
         # X stays on disk as a dask array of CSR row chunks; obs and var are small
         chunk = int(os.environ.get("CHUNK", "50000"))
@@ -49,7 +51,7 @@ with step("load"):
             adata = ad.AnnData(obs=ad.io.read_elem(f["obs"]), var=ad.io.read_elem(f["var"]))
             adata.X = ad.experimental.read_elem_lazy(f["X"], chunks=(chunk, adata.n_vars))
     else:
-        adata = sc.read_mtx(data / "DGE.mtx.gz")
+        adata = sc.io.read_mtx(data / "DGE.mtx.gz")
         adata.obs = pd.read_csv(data / "cell_metadata.csv", index_col=0)
         adata.var = pd.read_csv(data / "all_genes.csv", index_col=0)
     # same pre-filter as bixverse: genes first, then cells
@@ -84,7 +86,7 @@ with step("qc"):
         adata.obs["n_genes_by_counts"] = ngenes
         adata.obs["pct_counts_mt"] = 100 * mt / total
     else:
-        sc.pp.calculate_qc_metrics(adata, qc_vars=["mt"], percent_top=None, log1p=False, inplace=True)
+        sc.pp.calculate_qc_metrics(adata, qc_vars=["mt"], percent_top=None, log1p=False)
     keep = (
         (adata.obs["pct_counts_mt"] < 5)
         & (adata.obs["total_counts"] >= 750)
@@ -92,39 +94,38 @@ with step("qc"):
     ).values
     adata = adata[keep].copy()
 
+# seurat_v3 HVG works on the raw counts, so it sits before normalisation
+with step("hvg"):
+    sc.pp.highly_variable_genes(adata, n_top_genes=2000)
+
 with step("normalise"):
     sc.pp.normalize_total(adata, target_sum=1e4)
     sc.pp.log1p(adata)
-
-with step("hvg"):
-    sc.pp.highly_variable_genes(adata, n_top_genes=2000)
 
 with step("pca"):
     sc.pp.pca(adata, n_comps=30)
     if INPUT == "dask":
         # the projection stays lazy until computed
-        adata.obsm["X_pca"] = np.asarray(adata.obsm["X_pca"].compute())
+        adata.obsm["pca"] = np.asarray(adata.obsm["pca"].compute())
 
 with step("harmony"):
-    # sc.external.pp.harmony_integrate transposes the output, which breaks on
-    # harmonypy 2.x (Z_corr is already cells x PCs)
-    z = harmonypy.run_harmony(adata.obsm["X_pca"], adata.obs, "sample", ncores=THREADS).Z_corr
-    adata.obsm["X_pca_harmony"] = np.asarray(z if z.shape[0] == adata.n_obs else z.T)
+    sc.pp.harmony_integrate(adata, "obs.sample")
 
 with step("knn_snn"):
-    sc.pp.neighbors(adata, n_neighbors=15, use_rep="X_pca_harmony")
+    sc.pp.neighbors(adata, n_neighbors=15, use="obsm.pca_harmony")
 
 with step("cluster"):
-    sc.tl.leiden(adata, resolution=1.0, flavor="igraph", n_iterations=2)
+    sc.tl.leiden(adata, resolution=1.0, n_iterations=2)
 
 with step("umap"):
     sc.tl.umap(adata)
 
-# Wilcoxon fails on dask arrays in scanpy 1.12.5 (numba TypingError in _ranks),
-# so the Dask row runs the t-test, the only method that works there
-dge_method = os.environ.get("DGE_METHOD") or ("t-test" if INPUT == "dask" else "wilcoxon")
+# Wilcoxon failed on dask arrays in scanpy 1.12.5 (numba TypingError in _ranks),
+# so the Dask row runs the t-test; otherwise the preset's illico wilcoxon
+dge_method = os.environ.get("DGE_METHOD") or ("t-test" if INPUT == "dask" else None)
 with step("dge"):
-    sc.tl.rank_genes_groups(adata, DGE_COL, method=dge_method, n_genes=adata.n_vars)
+    kw = {"method": dge_method} if dge_method else {}
+    sc.tl.rank_genes_groups(adata, f"obs.{DGE_COL}", n_genes=adata.n_vars, **kw)
 
 
 def write_emb(name, key):
@@ -143,18 +144,18 @@ if TRUTH:
     pd.Series(adata.var_names[adata.var["highly_variable"].values], name="gene").to_csv(
         out / "hvg.csv", index=False
     )
-    for name, key in [("pca", "X_pca"), ("harmony", "X_pca_harmony"), ("umap", "X_umap")]:
+    for name, key in [("pca", "pca"), ("harmony", "pca_harmony"), ("umap", "umap")]:
         write_emb(name, key)
 
 with step("tsne_default"):
-    sc.tl.tsne(adata, use_rep="X_pca_harmony", perplexity=30, n_jobs=THREADS)
+    sc.tl.tsne(adata, use="obsm.pca_harmony", perplexity=30, n_jobs=THREADS)
 if TRUTH:
-    write_emb("tsne", "X_tsne")
+    write_emb("tsne", "tsne")
 
 with step("tsne_fft"):
     emb = TSNE(perplexity=30, negative_gradient_method="fft", n_jobs=THREADS, random_state=42).fit(
-        adata.obsm["X_pca_harmony"]
+        adata.obsm["pca_harmony"]
     )
-    adata.obsm["X_tsne_fft"] = np.asarray(emb)
+    adata.obsm["tsne_fft"] = np.asarray(emb)
 
 print(f"cells after QC: {adata.n_obs}, clusters: {adata.obs['leiden'].nunique()}")
