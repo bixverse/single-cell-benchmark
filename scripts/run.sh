@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
-# Usage: [COLD=1|0] [INPUT=mtx|h5ad|dask] [BIX_KNN=kmknn] [BIX_TSNE_KNN=nndescent] [TAG=suffix] [STEP_TIMEOUT=2700] [R_IMAGE=scbench-r] scripts/run.sh <tool> <dataset>
+# Usage: [COLD=1|0] [DATA_MOUNT=bind|volume] [DATA_REFRESH=0|1] [INPUT=mtx|h5ad|dask] [BIX_KNN=kmknn] [BIX_TSNE_KNN=nndescent] [TAG=suffix] [STEP_TIMEOUT=2700] [R_IMAGE=scbench-r] scripts/run.sh <tool> <dataset>
 #   tool: scanpy | cytearc | brisc | bixverse_py | seurat_bpcells | seurat_standard | scrapper | bixverse
 # WARM=1 reconnects to the on-disk data the last cold run left in the scratch
 # volume (bixverse | seurat_bpcells | cytearc only), so run the cold run first.
+# DATA_MOUNT=volume reads the input from a named volume inside the VM
+# (scbench-data-<dataset>, filled on first use, DATA_REFRESH=1 refills it)
+# instead of the virtiofs bind mount.
 # Container is capped like a MacBook Air: 8 cores, 24 GB RAM plus swap.
 # A run is killed when no step has finished for STEP_TIMEOUT seconds.
 set -euo pipefail
@@ -29,13 +32,31 @@ if [ "$warm" != 1 ]; then
   docker volume create scbench-scratch > /dev/null
 fi
 
+data_mount="${DATA_MOUNT:-bind}"
+data_src="$root/data/$dataset"
+if [ "$data_mount" = volume ]; then
+  data_src="scbench-data-$dataset"
+  [ "${DATA_REFRESH:-0}" = 1 ] && docker volume rm -f "$data_src" > /dev/null
+  if ! docker volume inspect "$data_src" > /dev/null 2>&1; then
+    docker volume create "$data_src" > /dev/null
+    docker run --rm -v "$root/data/$dataset:/src:ro" -v "$data_src:/dst" --entrypoint cp "$image" -a /src/. /dst/ \
+      || { docker volume rm -f "$data_src" > /dev/null; exit 1; }
+  fi
+fi
+
 docker rm -f scbench-run > /dev/null 2>&1 || true
 
-# cold read: empty the macOS file cache under the bind mount (COLD=0 skips it).
-# Dropping the VM's page cache had no measurable effect. Needs a sudoers entry:
+# cold read (COLD=0 skips it): empty the macOS file cache, which backs both the
+# bind mount and the VM disk image. Needs a sudoers entry:
 #   <user> ALL=(root) NOPASSWD: /usr/sbin/purge
+# Input in a volume is also in the VM's page cache, so evict those files too
+# (per file, rather than a global drop_caches in a privileged container).
 if [ "${COLD:-1}" = 1 ]; then
   sudo -n /usr/sbin/purge || { echo "purge failed: add the sudoers entry or set COLD=0" >&2; exit 1; }
+  if [ "$data_mount" = volume ]; then
+    docker run --rm -v "$data_src:/data:ro" --entrypoint sh "$image" \
+      -c 'for f in /data/*; do dd if="$f" iflag=nocache count=0 status=none; done'
+  fi
 fi
 
 # watchdog: steps.csv gains a line per finished step, so its mtime is the end
@@ -57,7 +78,7 @@ watchdog=$!
 status=0
 docker run --rm --name scbench-run --cpus=8 --memory="$mem" --memory-swap="$memswap" --shm-size="${SHM:-64m}" \
   -e LOAD_ONLY="${LOAD_ONLY:-0}" -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8 -e RAYON_NUM_THREADS=8 -e NUMBA_NUM_THREADS=8 -e INPUT="${INPUT:-mtx}" -e CHUNK="${CHUNK:-50000}" -e BIX_CSC_GB="${BIX_CSC_GB:-8}" -e BIX_KNN="${BIX_KNN:-nndescent}" -e BIX_TSNE_KNN="${BIX_TSNE_KNN:-kmknn}" -e BRISC_HOGWILD="${BRISC_HOGWILD:-0}" -e DGE_METHOD="${DGE_METHOD:-}" \
-  -v "$root/data/$dataset:/data:ro" \
+  -v "$data_src:/data:ro" \
   -v "$out:/out" \
   -v "$root/pipelines:/bench/pipelines:ro" \
   -v scbench-scratch:/scratch \
