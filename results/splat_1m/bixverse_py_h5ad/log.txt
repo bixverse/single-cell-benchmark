@@ -1,7 +1,7 @@
-bixverse 0.3.1, manifolds-rs 0.6.1
+bixverse 0.4.0, manifolds-rs 0.7.1
 Step 1/3: Analysing data structure and calculating QC metrics...
   Reading CSR matrix structure (shape: 1_000_000 x 19_273 )...
-First pass - gene expression statistics:
+Quality pass - gene and cell statistics:
   Processed 10% of chunks (10/100)
   Processed 20% of chunks (20/100)
   Processed 30% of chunks (30/100)
@@ -13,150 +13,122 @@ First pass - gene expression statistics:
   Processed 90% of chunks (90/100)
   Processed 100% of chunks (100/100)
   Gene expression stats: min = 0 | max = 988_153 | avg = 55_662 cells per gene
-First pass done: 4.40s
   Genes passing filter: 19_021 / 19_273
-Second pass - cell statistics:
-  Processed 10% of chunks (10/100)
-  Processed 20% of chunks (20/100)
-  Processed 30% of chunks (30/100)
-  Processed 40% of chunks (40/100)
-  Processed 50% of chunks (50/100)
-  Processed 60% of chunks (60/100)
-  Processed 70% of chunks (70/100)
-  Processed 80% of chunks (80/100)
-  Processed 90% of chunks (90/100)
-  Processed 100% of chunks (100/100)
   Cell stats: genes per cell: min = 84 | max = 6_632
   Cell stats: library size: min = 138 | max = 39965
-Second pass done: 3.92s
+Quality pass done: 5.75s
   Cells passing filter: 999_877 / 1_000_000
 Step 2/3: QC Results:
   Genes passing QC: 19_021 / 19_273
   Cells passing QC: 999_877 / 1_000_000
 Step 3/3: Writing cells to CSR format...
-  Processing 999_877 cells in batches of 1_000...
-  Processed 1_000 / 999_877 cells
-  Processed 101_000 / 999_877 cells
-  Processed 201_000 / 999_877 cells
-  Processed 301_000 / 999_877 cells
-  Processed 401_000 / 999_877 cells
-  Processed 501_000 / 999_877 cells
-  Processed 601_000 / 999_877 cells
-  Processed 701_000 / 999_877 cells
-  Processed 801_000 / 999_877 cells
-  Processed 901_000 / 999_877 cells
+  Processing 999_877 cells in batches of 8_192...
+  Processed 8_192 / 999_877 cells
+  Processed 106_496 / 999_877 cells
+  Processed 204_800 / 999_877 cells
+  Processed 303_104 / 999_877 cells
+  Processed 401_408 / 999_877 cells
+  Processed 499_712 / 999_877 cells
+  Processed 598_016 / 999_877 cells
+  Processed 696_320 / 999_877 cells
+  Processed 794_624 / 999_877 cells
+  Processed 892_928 / 999_877 cells
+  Processed 991_232 / 999_877 cells
   Processed 999_877 / 999_877 cells
-  Writing complete in 6.94s
+  Writing complete in 5.13s
 Converting the cell-based data into the gene-based format.
-  Counted 1_072_761_768 non-zeros over 19_021 genes in 273.91ms; converting in 2 phase(s).
-  Phase 1/2: genes 0-17717, scatter 6.28s, compress + write 1.79s
-  Phase 2/2: genes 17717-19021, scatter 299.35ms, compress + write 133.09ms
-  Conversion into gene-friendly format done: 8.82s
->>> load: 28.2 s <<<
+  Counted 1_072_761_768 non-zeros over 19_021 genes in 324.26ms; converting in 2 phase(s).
+  Phase 1/2: genes 0-17717, scatter 2.82s, compress + write 1.34s
+  Phase 2/2: genes 17717-19021, scatter 278.05ms, compress + write 136.21ms
+  Conversion into gene-friendly format done: 4.91s
+>>> load: 21.0 s <<<
 >>> qc: 0.4 s <<<
 HVG (VST): 19_021 genes, 1 batches, 20 disk block(s)
-HVG (VST): Calculated gene statistics in 578.58ms
-HVG (VST): Fitted Loess in 1.70ms
-HVG (VST): Standardised variance in 1.87ms (24 gene(s) re-read for the clip)
-HVG (VST): Total run time -> 583.49ms
->>> hvg: 1.4 s <<<
+HVG (VST): Calculated gene statistics in 579.91ms
+HVG (VST): Fitted Loess in 1.67ms
+HVG (VST): Standardised variance in 899.21µs (24 gene(s) re-read for the clip)
+HVG (VST): Total run time -> 583.41ms
+>>> hvg: 0.8 s <<<
 Using sparse SVD solving on scaled data on 2000 HVG.
-Sparse PCA: Loaded in data in 598.47ms
-Sparse PCA: finished the data preparations in 32.18ms
-Sparse PCA: finished calculations in 2.52s
-Sparse PCA: total run time -> 3.19s
->>> pca: 3.5 s <<<
+Sparse PCA: Loaded in data in 559.40ms
+Sparse PCA: finished the data preparations in 31.46ms
+Sparse PCA: finished calculations in 2.53s
+Sparse PCA: total run time -> 3.23s
+>>> pca: 3.4 s <<<
 Auto-determined number of Harmony clusters: 100
 Harmony v2: 964_763 cells, 30 dims, 1 variable(s), 100 clusters
   Variable 0: 24 levels
- Initial data preparation done in 50.73ms
+ Initial data preparation done in 42.32ms
 Running initial k-means...
-Initial objective: 1394.1913
+Initial objective: 1415.1891
 
 === Harmony v2 iteration 1 ===
   Running k-means clustering...
   Applying ridge regression correction...
-  Harmony objective: 1213.3087
-   Finished iteration in 303.31ms / Total runtime 1.03s
+  Harmony objective: 1222.6405
+   Finished iteration in 214.75ms / Total runtime 1.02s
 
 === Harmony v2 iteration 2 ===
   Running k-means clustering...
   Applying ridge regression correction...
-  Harmony objective: 725.6371
-   Finished iteration in 300.21ms / Total runtime 1.33s
+  Harmony objective: 734.1133
+   Finished iteration in 201.43ms / Total runtime 1.22s
 
 === Harmony v2 iteration 3 ===
   Running k-means clustering...
   Applying ridge regression correction...
-  Harmony objective: 698.6740
-   Finished iteration in 304.58ms / Total runtime 1.64s
+  Harmony objective: 704.6724
+   Finished iteration in 203.77ms / Total runtime 1.42s
 
 === Harmony v2 iteration 4 ===
   Running k-means clustering...
   Applying ridge regression correction...
-  Harmony objective: 687.2263
-   Finished iteration in 305.75ms / Total runtime 1.94s
+  Harmony objective: 694.3304
+   Finished iteration in 205.51ms / Total runtime 1.63s
 
 === Harmony v2 iteration 5 ===
   Running k-means clustering...
   Applying ridge regression correction...
-  Harmony objective: 682.3834
-   Finished iteration in 298.48ms / Total runtime 2.24s
+  Harmony objective: 689.5429
+   Finished iteration in 205.43ms / Total runtime 1.83s
 
 Harmony v2 converged at iteration 5
- Finished Harmony 2.24s
->>> harmony: 2.9 s <<<
+ Finished Harmony 1.83s
+>>> harmony: 2.3 s <<<
 Generating kNN data with nndescent method.
 Building NNDescent kNN graph ...
-... built NNDescent kNN graph in 8.40s
-Generated NNDescent graph: 8.58s
+... built NNDescent kNN graph in 5.64s
+Generated NNDescent graph: 5.83s
 Generating the snn graph.
 Added 0 edges to reconnect components that pruning cut off.
-Built the Snn { similarity: Jaccard, prune: 0.0625, rescue: true } graph: 2.98s
->>> knn_snn: 11.8 s <<<
->>> cluster: 6.6 s <<<
->>> cluster_fast: 48.3 s <<<
->>> umap: 48.0 s <<<
->>> dge: 3.2 s <<<
->>> tsne_default: 512.3 s <<<
->>> tsne_fft: 105.1 s <<<
->>> tsne_quick: 68.0 s <<<
-cells after QC: 964763, clusters: 12, fast clusters: 12 (res 1), 17 (res 2)
-nanobind: leaked 27 instances!
-nanobind: leaked 2 types!
- - leaked type "_duckdb._sqltypes.DuckDBPyType"
- - leaked type "ExplainType"
-nanobind: leaked 10 functions!
- - leaked function "__repr__"
- - leaked function "__hash__"
- - leaked function ""
- - leaked function "__getattr__"
- - leaked function "__getitem__"
- - leaked function "df"
- - leaked function "__eq__"
- - leaked function "__init__"
- - leaked function "__new__"
- - leaked function ""
- - ... skipped remainder
-nanobind: this is likely caused by a reference counting issue in the binding code.
-See https://nanobind.readthedocs.io/en/latest/refleaks.html	Command being timed: "python /bench/pipelines/bixverse_pipeline.py /data /out /scratch"
-	User time (seconds): 6058.80
-	System time (seconds): 46.93
-	Percent of CPU this job got: 648%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 15:41.62
+Built the Snn { similarity: Jaccard, prune: 0.0625, rescue: true } graph: 2.85s
+>>> knn_snn: 8.9 s <<<
+>>> cluster: 3.7 s <<<
+>>> cluster_fast: 4.3 s <<<
+>>> umap: 49.4 s <<<
+>>> dge: 4.6 s <<<
+>>> tsne_default: 582.1 s <<<
+>>> tsne_fft: 166.5 s <<<
+>>> tsne_quick: 127.8 s <<<
+cells after QC: 964763, clusters: 12, fast clusters: 12 (res 1), 16 (res 2)
+	Command being timed: "python /bench/pipelines/bixverse_pipeline.py /data /out /scratch"
+	User time (seconds): 7209.51
+	System time (seconds): 41.11
+	Percent of CPU this job got: 686%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 17:36.79
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 9888084
+	Maximum resident set size (kbytes): 9921920
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 19
-	Minor (reclaiming a frame) page faults: 18729911
-	Voluntary context switches: 614561
-	Involuntary context switches: 101396
+	Major (requiring I/O) page faults: 31
+	Minor (reclaiming a frame) page faults: 18060439
+	Voluntary context switches: 557205
+	Involuntary context switches: 107146
 	Swaps: 0
 	File system inputs: 0
-	File system outputs: 5906744
+	File system outputs: 5909256
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

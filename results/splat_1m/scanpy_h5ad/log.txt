@@ -1,35 +1,13 @@
->>> load: 76.8 s <<<
->>> qc: 15.7 s <<<
->>> normalise: 10.2 s <<<
->>> hvg: 10.3 s <<<
->>> pca: 23.1 s <<<
-2026-11-12 00:20:09,701 - harmonypy - INFO - Running Harmony
-2026-11-12 00:20:09,702 - harmonypy - INFO -   Parameters:
-2026-11-12 00:20:09,703 - harmonypy - INFO -     max_iter_harmony: 10
-2026-11-12 00:20:09,703 - harmonypy - INFO -     max_iter_kmeans: 4
-2026-11-12 00:20:09,703 - harmonypy - INFO -     epsilon_cluster: 0.001
-2026-11-12 00:20:09,703 - harmonypy - INFO -     epsilon_harmony: 0.01
-2026-11-12 00:20:09,703 - harmonypy - INFO -     nclust: 100
-2026-11-12 00:20:09,703 - harmonypy - INFO -     block_size: 0.05
-2026-11-12 00:20:09,703 - harmonypy - INFO -     lamb: dynamic (alpha=0.2)
-2026-11-12 00:20:09,704 - harmonypy - INFO -     theta: [2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2.]
-2026-11-12 00:20:09,704 - harmonypy - INFO -     sigma: [0.1 0.1 0.1 0.1 0.1]...
-2026-11-12 00:20:09,705 - harmonypy - INFO -     verbose: True
-2026-11-12 00:20:09,705 - harmonypy - INFO -     random_state: 0
-2026-11-12 00:20:09,705 - harmonypy - INFO -   Data: 30 PCs × 964763 cells
-2026-11-12 00:20:09,705 - harmonypy - INFO -   Batch variables: ['sample']
-2026-11-12 00:20:09,869 - harmonypy - INFO - Computing initial centroids...
-2026-11-12 00:20:10,840 - harmonypy - INFO - Initialization complete.
-2026-11-12 00:20:10,841 - harmonypy - INFO - Iteration 1 of 10
-2026-11-12 00:20:11,507 - harmonypy - INFO - Iteration 2 of 10
-2026-11-12 00:20:12,270 - harmonypy - INFO - Iteration 3 of 10
-2026-11-12 00:20:13,022 - harmonypy - INFO - Iteration 4 of 10
-2026-11-12 00:20:13,771 - harmonypy - INFO - Converged after 4 iterations
->>> harmony: 4.8 s <<<
->>> knn_snn: 68.3 s <<<
->>> cluster: 50.5 s <<<
->>> umap: 555.8 s <<<
->>> dge: 1592.6 s <<<
-/bench/pipelines/scanpy_pipeline.py:151: UserWarning: In previous versions of scanpy, calling tsne with `n_jobs` > 1 would use MulticoreTSNE. Now this uses the scikit-learn version of TSNE by default. If you’d like the old behaviour (which is deprecated), pass `use_fast_tsne=True`. Note, MulticoreTSNE is not actually faster anymore.
-  sc.tl.tsne(adata, use_rep="X_pca_harmony", perplexity=30, n_jobs=THREADS)
+>>> load: 64.1 s <<<
+>>> qc: 10.9 s <<<
+>>> hvg: 12.2 s <<<
+>>> normalise: 5.2 s <<<
+>>> pca: 20.5 s <<<
+>>> harmony: 10.1 s <<<
+>>> knn_snn: 75.3 s <<<
+>>> cluster: 53.5 s <<<
+>>> umap: 114.8 s <<<
+2026-11-23 06:07:08.496 | INFO     | illico.asymptotic_wilcoxon:asymptotic_wilcoxon:464 - Found 12 unique groups (min size: 9128 cells; max size: 209593 cells), with reference group: None
+  0%|          | 0.00/228k [00:00<?, ?it/s]  1%|▏         | 2.86k/228k [00:01<02:10, 1.73kit/s]  5%|▌         | 11.4k/228k [00:01<00:34, 6.37kit/s]  9%|▉         | 20.0k/228k [00:01<00:19, 10.6kit/s] 13%|█▎        | 28.6k/228k [00:03<00:23, 8.48kit/s] 16%|█▋        | 37.1k/228k [00:03<00:18, 10.2kit/s] 20%|██        | 45.7k/228k [00:03<00:15, 12.1kit/s] 24%|██▍       | 54.3k/228k [00:05<00:17, 9.92kit/s] 29%|██▉       | 65.7k/228k [00:05<00:14, 11.6kit/s] 34%|███▍      | 77.1k/228k [00:07<00:14, 10.5kit/s] 39%|███▉      | 88.5k/228k [00:07<00:11, 11.7kit/s] 44%|████▍     | 100k/228k [00:09<00:11, 10.9kit/s]  49%|████▉     | 111k/228k [00:09<00:10, 11.7kit/s] 54%|█████▍    | 123k/228k [00:11<00:09, 11.1kit/s] 59%|█████▉    | 134k/228k [00:11<00:07, 11.8kit/s] 64%|██████▍   | 146k/228k [00:12<00:07, 11.3kit/s] 69%|██████▉   | 157k/228k [00:13<00:06, 11.7kit/s] 74%|███████▍  | 169k/228k [00:14<00:05, 11.5kit/s] 80%|████████  | 183k/228k [00:15<00:03, 11.8kit/s] 88%|████████▊ | 200k/228k [00:16<00:02, 11.8kit/s] 95%|█████████▌| 217k/228k [00:18<00:00, 11.6kit/s]100%|██████████| 228k/228k [00:19<00:00, 12.0kit/s]
+>>> dge: 37.3 s <<<
 exit=124

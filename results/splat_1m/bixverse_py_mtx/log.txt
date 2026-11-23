@@ -1,6 +1,6 @@
-bixverse 0.3.1, manifolds-rs 0.6.1
+bixverse 0.4.0, manifolds-rs 0.7.1
 Text pass (gzip, integer): 128 buckets, ~7813 cells/bucket
-Text pass done: 21.39s (cell-major order)
+Text pass done: 14.82s (cell-major order)
 Genes passing QC: 19_021 / 19_273
 Cells passing QC: 999_877 / 1_000_000
 Writing pass: 128 buckets, no sort
@@ -15,117 +15,100 @@ Writing pass: 128 buckets, no sort
   Wrote bucket 108/128 (84%)
   Wrote bucket 120/128 (93%)
   Wrote bucket 128/128 (100%)
-Writing pass done: 23.20s
+Writing pass done: 16.31s
 Converting the cell-based data into the gene-based format.
-  Counted 1_072_761_768 non-zeros over 19_021 genes in 283.71ms; converting in 2 phase(s).
-  Phase 1/2: genes 0-17717, scatter 6.85s, compress + write 1.67s
-  Phase 2/2: genes 17717-19021, scatter 286.57ms, compress + write 114.77ms
-  Conversion into gene-friendly format done: 9.25s
->>> load: 57.1 s <<<
->>> qc: 0.4 s <<<
+  Counted 1_072_761_768 non-zeros over 19_021 genes in 333.29ms; converting in 2 phase(s).
+  Phase 1/2: genes 0-17717, scatter 3.70s, compress + write 1.34s
+  Phase 2/2: genes 17717-19021, scatter 279.59ms, compress + write 124.73ms
+  Conversion into gene-friendly format done: 5.79s
+>>> load: 39.9 s <<<
+>>> qc: 0.3 s <<<
 HVG (VST): 19_021 genes, 1 batches, 20 disk block(s)
-HVG (VST): Calculated gene statistics in 570.31ms
-HVG (VST): Fitted Loess in 1.41ms
-HVG (VST): Standardised variance in 548.71µs (24 gene(s) re-read for the clip)
-HVG (VST): Total run time -> 573.27ms
->>> hvg: 0.8 s <<<
+HVG (VST): Calculated gene statistics in 548.57ms
+HVG (VST): Fitted Loess in 2.13ms
+HVG (VST): Standardised variance in 1.32ms (24 gene(s) re-read for the clip)
+HVG (VST): Total run time -> 553.05ms
+>>> hvg: 0.7 s <<<
 Using sparse SVD solving on scaled data on 2000 HVG.
-Sparse PCA: Loaded in data in 565.82ms
-Sparse PCA: finished the data preparations in 32.21ms
-Sparse PCA: finished calculations in 2.50s
-Sparse PCA: total run time -> 3.13s
->>> pca: 3.4 s <<<
+Sparse PCA: Loaded in data in 559.13ms
+Sparse PCA: finished the data preparations in 31.36ms
+Sparse PCA: finished calculations in 2.43s
+Sparse PCA: total run time -> 3.12s
+>>> pca: 3.3 s <<<
 Auto-determined number of Harmony clusters: 100
 Harmony v2: 964_763 cells, 30 dims, 1 variable(s), 100 clusters
   Variable 0: 24 levels
- Initial data preparation done in 49.52ms
+ Initial data preparation done in 38.47ms
 Running initial k-means...
-Initial objective: 1394.1913
+Initial objective: 1415.1891
 
 === Harmony v2 iteration 1 ===
   Running k-means clustering...
   Applying ridge regression correction...
-  Harmony objective: 1213.3087
-   Finished iteration in 299.50ms / Total runtime 1.02s
+  Harmony objective: 1222.6405
+   Finished iteration in 211.94ms / Total runtime 1.01s
 
 === Harmony v2 iteration 2 ===
   Running k-means clustering...
   Applying ridge regression correction...
-  Harmony objective: 725.6371
-   Finished iteration in 298.88ms / Total runtime 1.32s
+  Harmony objective: 734.1133
+   Finished iteration in 203.43ms / Total runtime 1.21s
 
 === Harmony v2 iteration 3 ===
   Running k-means clustering...
   Applying ridge regression correction...
-  Harmony objective: 698.6740
-   Finished iteration in 295.34ms / Total runtime 1.61s
+  Harmony objective: 704.6724
+   Finished iteration in 203.41ms / Total runtime 1.42s
 
 === Harmony v2 iteration 4 ===
   Running k-means clustering...
   Applying ridge regression correction...
-  Harmony objective: 687.2263
-   Finished iteration in 297.09ms / Total runtime 1.91s
+  Harmony objective: 694.3304
+   Finished iteration in 205.74ms / Total runtime 1.62s
 
 === Harmony v2 iteration 5 ===
   Running k-means clustering...
   Applying ridge regression correction...
-  Harmony objective: 682.3834
-   Finished iteration in 299.53ms / Total runtime 2.21s
+  Harmony objective: 689.5429
+   Finished iteration in 215.93ms / Total runtime 1.84s
 
 Harmony v2 converged at iteration 5
- Finished Harmony 2.21s
->>> harmony: 2.8 s <<<
+ Finished Harmony 1.84s
+>>> harmony: 2.2 s <<<
 Generating kNN data with nndescent method.
 Building NNDescent kNN graph ...
-... built NNDescent kNN graph in 8.02s
-Generated NNDescent graph: 8.19s
+... built NNDescent kNN graph in 5.62s
+Generated NNDescent graph: 5.79s
 Generating the snn graph.
-Added 0 edges to reconnect components that pruning cut off.
-Built the Snn { similarity: Jaccard, prune: 0.0625, rescue: true } graph: 2.67s
->>> knn_snn: 11.1 s <<<
->>> cluster: 6.7 s <<<
->>> cluster_fast: 47.1 s <<<
->>> umap: 47.7 s <<<
->>> dge: 3.2 s <<<
->>> tsne_default: 515.9 s <<<
->>> tsne_fft: 101.6 s <<<
->>> tsne_quick: 70.8 s <<<
-cells after QC: 964763, clusters: 13, fast clusters: 13 (res 1), 17 (res 2)
-nanobind: leaked 27 instances!
-nanobind: leaked 2 types!
- - leaked type "_duckdb._sqltypes.DuckDBPyType"
- - leaked type "ExplainType"
-nanobind: leaked 10 functions!
- - leaked function "__repr__"
- - leaked function ""
- - leaked function "__hash__"
- - leaked function "__getitem__"
- - leaked function "__eq__"
- - leaked function "df"
- - leaked function "__getattr__"
- - leaked function ""
- - leaked function "__init__"
- - leaked function "__new__"
- - ... skipped remainder
-nanobind: this is likely caused by a reference counting issue in the binding code.
-See https://nanobind.readthedocs.io/en/latest/refleaks.html	Command being timed: "python /bench/pipelines/bixverse_pipeline.py /data /out /scratch"
-	User time (seconds): 6056.76
-	System time (seconds): 59.22
-	Percent of CPU this job got: 641%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 15:53.22
+Added 2 edges to reconnect components that pruning cut off.
+Built the Snn { similarity: Jaccard, prune: 0.0625, rescue: true } graph: 2.63s
+>>> knn_snn: 8.7 s <<<
+>>> cluster: 3.8 s <<<
+>>> cluster_fast: 4.3 s <<<
+>>> umap: 48.4 s <<<
+>>> dge: 4.7 s <<<
+>>> tsne_default: 558.7 s <<<
+>>> tsne_fft: 170.6 s <<<
+>>> tsne_quick: 130.6 s <<<
+cells after QC: 964763, clusters: 12, fast clusters: 12 (res 1), 17 (res 2)
+	Command being timed: "python /bench/pipelines/bixverse_pipeline.py /data /out /scratch"
+	User time (seconds): 7074.26
+	System time (seconds): 64.30
+	Percent of CPU this job got: 674%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 17:37.65
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 9931432
+	Maximum resident set size (kbytes): 9922664
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 36
-	Minor (reclaiming a frame) page faults: 25899750
-	Voluntary context switches: 514173
-	Involuntary context switches: 96442
+	Major (requiring I/O) page faults: 245
+	Minor (reclaiming a frame) page faults: 23001181
+	Voluntary context switches: 677324
+	Involuntary context switches: 114539
 	Swaps: 0
-	File system inputs: 0
-	File system outputs: 31000624
+	File system inputs: 144
+	File system outputs: 31003592
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0
