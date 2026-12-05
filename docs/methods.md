@@ -60,9 +60,9 @@
 - **bixverse-py**: the same Rust through the Python bindings
   (`pipelines/bixverse_pipeline.py`), same steps and parameters as the R
   pipeline, UMAP with `randomised = False` as manifoldsR's default. Its own
-  image (`docker/bixverse-py.Dockerfile`, Python 3.12): PyPI only ships
-  x86_64 Linux wheels, so bixverse-rs and manifolds-rs are built from source
-  for linux/arm64. Against the R rows it runs 2% to 11% faster without tSNE
+  image (`docker/bixverse-py.Dockerfile`, Python 3.12): bixverse from the
+  PyPI wheel; manifolds-rs built from source, because its manylinux2014
+  aarch64 wheel fails to import (undefined symbol `vaddvq_f32`). Against the R rows it runs 2% to 11% faster without tSNE
   (load and DGE, under 3 s at 1M; every other step level). Same Rust, so
   that is the R and Python glue or the build profiles; not investigated.
 - **Scanpy Dask**: X read lazily from the h5ad in 50k cell CSR chunks, threaded
@@ -155,7 +155,7 @@ Every row, PBMC and simulation, runs on the same stack.
 | framework | versions |
 |---|---|
 | bixverse | bixverse 0.9.0 (`feat-bixverse-rs-updates` 8a64c261a, bixverse-r crates 0.10.1), manifoldsR 0.6.0 (r-universe) |
-| bixverse-py | bixverse 0.3.1 (bixverse-rs `main` 85c6f5a), manifolds-rs 0.6.1 (`main` 9fb0257), Python 3.12 |
+| bixverse-py | bixverse 0.5.1 (PyPI), manifolds-rs 0.8.0 (tag `py-v0.8.0` c60cea2), Python 3.12 |
 | bixverse GPU / MLX (native) | bixverse 0.8.4, bixverse.gpu 0.6.2 (`remove-igraph` b36befe), manifoldsR 0.5.0; not rerun yet |
 | Scanpy | 1.12.5 (anndata 0.13.4, dask 2026.8.0, harmonypy 2.1.0, umap-learn 0.5.12, pynndescent 0.7.0, numba 0.68.1, openTSNE 1.0.4, scikit-learn 1.9.1) |
 | scrapper | 1.6.3 |
@@ -165,7 +165,7 @@ Every row, PBMC and simulation, runs on the same stack.
 
 bixverse (R) is built from a `git archive` of the commit in the table
 (`docker/r-local.Dockerfile` on top of `scbench-r`, crates from crates.io);
-bixverse-py and manifolds-rs from the commits in the table
+manifolds-rs for bixverse-py from the tag in the table
 (`docker/bixverse-py.Dockerfile`). The commits are in `vendor/SHAS`. Scanpy
 pins umap-learn 0.5.12: 0.6.0 breaks `sc.pp.neighbors` (numba `TypingError`
 on `knn_dists`). The newer pynndescent and numba that come with Scanpy 1.12.5
