@@ -69,6 +69,14 @@ with step("qc"):
 with step("hvg"):
     bv.pp.find_hvg(sc, hvg_no=2000)
 
+# The GPU PCA holds the HVG matrix in one device CSR with a u32 indptr; MLX also
+# casts nnz to i32, so past 2^31 it wraps instead of erroring. no_cells_exp
+# counts before the QC cut, so this is an upper bound.
+hvg_nnz = int(sc.var(indices=sc.map.hvg, cols=["no_cells_exp"])["no_cells_exp"].sum())
+print(f"HVG nnz (upper bound): {hvg_nnz:_}", flush=True)
+if GPU and hvg_nnz >= 2**31:
+    sys.exit(f"HVG nnz {hvg_nnz:_} past the GPU PCA's 2^31 limit")
+
 with step("pca"):
     if GPU:
         bvg.pp.calculate_pca(sc, 30, backend=BACKEND)
