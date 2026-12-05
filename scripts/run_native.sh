@@ -27,7 +27,8 @@ cmd=(Rscript "$root/pipelines/$script")
 if [ "${TOOL:-r}" = py ]; then
   run="${run/bixverse_/bixverse_py_}"
   venv="$root/pyenv"; [ "$backend" = mlx ] && venv="$root/pyenv-mlx"
-  cmd=("$venv/bin/python" "$root/pipelines/bixverse_pipeline.py")
+  py=bixverse_pipeline.py; [ "$dataset" = parse_10m ] && py=bixverse_10m.py
+  cmd=("$venv/bin/python" "$root/pipelines/$py")
 fi
 out="$root/results/$dataset/$run"
 scratch="$root/scratch_native"
