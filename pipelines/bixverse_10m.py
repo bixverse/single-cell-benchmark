@@ -83,6 +83,10 @@ with step("pca"):
     else:
         bv.pp.calculate_pca(sc, 30)
 
+# PCA=1 keeps the PCs for comparing builds (not timed)
+if os.environ.get("PCA") == "1":
+    np.save(out / "pca.npy", sc.cache.pca_factors)
+
 with step("harmony"):
     if GPU:
         bvg.integrate.harmony(sc, "donor", backend=BACKEND)
