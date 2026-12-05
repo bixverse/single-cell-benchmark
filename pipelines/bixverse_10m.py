@@ -53,9 +53,13 @@ def step(name):
 
 qc_params = MinQualityParams(min_unique_genes=100, min_lib_size=250, min_cells=5, target_size=1e4)
 
+# WARM=1 reopens the store a KEEP_SCRATCH=1 run left behind instead of loading
 with step("load"):
-    h5ad = next(data.glob("*.h5ad"))
-    sc = bv.io.load_h5ad(scratch / "bixverse", h5ad, qc=qc_params, csc_mem_gb=CSC_MEM_GB)
+    if os.environ.get("WARM") == "1":
+        sc = bv.io.load_existing(scratch / "bixverse")
+    else:
+        h5ad = next(data.glob("*.h5ad"))
+        sc = bv.io.load_h5ad(scratch / "bixverse", h5ad, qc=qc_params, csc_mem_gb=CSC_MEM_GB)
 
 with step("qc"):
     mt = [g for g in sc.gene_ids().astype(str).tolist() if g.startswith("MT-")]
@@ -158,4 +162,5 @@ print(f"cells after QC: {len(ids)}, clusters: {obs['leiden'].n_unique()}, fast c
 # SIGALRM without a Python handler terminates the process, even inside Rust
 signal.alarm(MARKER_BUDGET)
 with step("markers_cell_type"):
-    bv.de.find_all_markers(sc, "cell_type", verbose=False)
+    markers = bv.de.find_all_markers(sc, "cell_type", verbose=False)
+markers.write_csv(out / "markers_cell_type.csv")

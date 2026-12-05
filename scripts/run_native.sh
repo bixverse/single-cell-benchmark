@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: [COLD=1|0] [KEEP_SCRATCH=0|1] [PYENV=<venv>] [TOOL=r|py] [BACKEND=wgpu|mlx|cpu] [BIX_KNN=kmknn] [BIX_TSNE_KNN=kmknn] scripts/run_native.sh <dataset>
+# Usage: [COLD=1|0] [KEEP_SCRATCH=0|1] [WARM=0|1] [PYENV=<venv>] [TOOL=r|py] [BACKEND=wgpu|mlx|cpu] [BIX_KNN=kmknn] [BIX_TSNE_KNN=kmknn] scripts/run_native.sh <dataset>
 # Runs bixverse on the host: bixverse_gpu.R on Metal via wgpu or, with
 # BACKEND=mlx, MLX (needs bixverse.gpu built against mlx-c); BACKEND=cpu runs
 # the Docker CPU pipeline bixverse.R natively, the control for the GPU rows.
@@ -12,7 +12,8 @@
 #   bixverse-rs python/gpu at py-v0.5.1:
 #   VIRTUAL_ENV=<root>/pyenv-mlx uvx maturin develop --release --features mlx
 # PYENV overrides the venv. KEEP_SCRATCH=1 leaves the store in scratch_native/
-# after the run; the next run still clears it first.
+# after the run; WARM=1 (bixverse_10m.py only) reopens it instead of loading,
+# and keeps it.
 # No memory cap on macOS. RSS of the R or Python process is sampled once a second instead
 # of cgroup anon memory; it includes resident file-mapped pages, so the tables
 # take the peak footprint that /usr/bin/time -l reports instead.
@@ -35,7 +36,7 @@ if [ "${TOOL:-r}" = py ]; then
 fi
 out="$root/results/$dataset/$run"
 scratch="$root/scratch_native"
-rm -rf "$out" "$scratch"; mkdir -p "$out" "$scratch"
+rm -rf "$out"; [ "${WARM:-0}" = 1 ] || rm -rf "$scratch"; mkdir -p "$out" "$scratch"
 
 # cold read: empty the macOS file cache (COLD=0 skips it).
 # Needs a sudoers entry: <user> ALL=(root) NOPASSWD: /usr/sbin/purge
@@ -57,4 +58,4 @@ done
 wait "$pid"; status=$?
 echo "exit=$status" >> "$out/log.txt"
 du -sk "$scratch" | cut -f1 > "$out/scratch_kb"
-[ "${KEEP_SCRATCH:-0}" = 1 ] || rm -rf "$scratch"
+[ "${KEEP_SCRATCH:-0}" = 1 ] || [ "${WARM:-0}" = 1 ] || rm -rf "$scratch"

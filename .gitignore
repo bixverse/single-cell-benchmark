@@ -22,7 +22,9 @@ tahoe/results/tahoe_pilot/bixverse_csc32/
 pyenv/
 pyenv-mlx/
 results/**/dge_*.csv
+results/**/markers_*.csv
 results/**/pca.npy
 scratch_native/
 pyenv-blocked/
 __pycache__/
+pyenv-dge/
