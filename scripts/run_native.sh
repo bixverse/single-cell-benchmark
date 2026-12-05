@@ -1,9 +1,17 @@
 #!/usr/bin/env bash
-# Usage: [COLD=1|0] [BACKEND=wgpu|mlx|cpu] [BIX_KNN=kmknn] [BIX_TSNE_KNN=kmknn] scripts/run_native.sh <dataset>
+# Usage: [COLD=1|0] [TOOL=r|py] [BACKEND=wgpu|mlx|cpu] [BIX_KNN=kmknn] [BIX_TSNE_KNN=kmknn] scripts/run_native.sh <dataset>
 # Runs bixverse on the host: bixverse_gpu.R on Metal via wgpu or, with
 # BACKEND=mlx, MLX (needs bixverse.gpu built against mlx-c); BACKEND=cpu runs
 # the Docker CPU pipeline bixverse.R natively, the control for the GPU rows.
-# No memory cap on macOS. RSS of the R process is sampled once a second instead
+# TOOL=py runs bixverse_pipeline.py with the same backends instead, from two
+# venvs (PyPI wheels; the MLX twins are never in a wheel, so pyenv-mlx carries
+# bixverse-gpu built from the py-v0.5.1 tag with --features mlx):
+#   uv venv pyenv --python 3.12
+#   uv pip install --python pyenv "bixverse[embed]==0.5.1" bixverse-gpu==0.5.1 manifolds-rs==0.8.0
+#   uv venv pyenv-mlx --python 3.12 && <same install into pyenv-mlx>, then from
+#   bixverse-rs python/gpu at py-v0.5.1:
+#   VIRTUAL_ENV=<root>/pyenv-mlx uvx maturin develop --release --features mlx
+# No memory cap on macOS. RSS of the R or Python process is sampled once a second instead
 # of cgroup anon memory; it includes resident file-mapped pages, so the tables
 # take the peak footprint that /usr/bin/time -l reports instead.
 set -uo pipefail
@@ -15,6 +23,12 @@ case "$backend" in
   cpu) run=bixverse_native; script=bixverse.R ;;
   *)   run=bixverse_gpu; script=bixverse_gpu.R ;;
 esac
+cmd=(Rscript "$root/pipelines/$script")
+if [ "${TOOL:-r}" = py ]; then
+  run="${run/bixverse_/bixverse_py_}"
+  venv="$root/pyenv"; [ "$backend" = mlx ] && venv="$root/pyenv-mlx"
+  cmd=("$venv/bin/python" "$root/pipelines/bixverse_pipeline.py")
+fi
 out="$root/results/$dataset/$run"
 scratch="$root/scratch_native"
 rm -rf "$out" "$scratch"; mkdir -p "$out" "$scratch"
@@ -27,12 +41,12 @@ fi
 
 BACKEND="$backend" BIX_CSC_GB="${BIX_CSC_GB:-8}" BIX_KNN="${BIX_KNN:-nndescent}" BIX_TSNE_KNN="${BIX_TSNE_KNN:-kmknn}" \
   R_LIBS="$root/rlib" RAYON_NUM_THREADS=8 OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 BENCH_DIR="$root" /usr/bin/time -l \
-  Rscript "$root/pipelines/$script" "$root/data/$dataset" "$out" "$scratch" \
+  "${cmd[@]}" "$root/data/$dataset" "$out" "$scratch" \
   > "$out/log.txt" 2>&1 &
 pid=$!
 echo "t,anon_bytes,file_bytes,swap_bytes" > "$out/mem.csv"
 while kill -0 "$pid" 2> /dev/null; do
-  rss=$(ps -o rss= -p "$(pgrep -P "$pid" -n R 2>/dev/null || echo "$pid")" 2>/dev/null | tr -d ' ')
+  rss=$(ps -o rss= -p "$(pgrep -P "$pid" -n 2>/dev/null || echo "$pid")" 2>/dev/null | tr -d ' ')
   echo "$(python3 -c 'import time; print(time.time())'),$(( ${rss:-0} * 1024 )),0,0" >> "$out/mem.csv"
   sleep 1
 done

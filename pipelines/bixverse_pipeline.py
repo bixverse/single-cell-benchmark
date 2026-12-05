@@ -1,4 +1,7 @@
 """bixverse (Python) pipeline, the steps and settings of bixverse.R.
+BACKEND=cpu (default), or wgpu / mlx for the bixverse_gpu twins of
+bixverse_gpu.R (native macOS only). Under mlx, UMAP and tSNE stay on wgpu:
+the Python GPU embeddings have no MLX path.
 Usage: bixverse_pipeline.py <data_dir> <out_dir> <scratch_dir>"""
 
 import gzip
@@ -18,7 +21,15 @@ import bixverse.embed
 from bixverse.params import FastClusterParams, MinQualityParams, MtxIoParams, NeighboursParams
 
 data, out, scratch = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
-print(f"bixverse {version('bixverse')}, manifolds-rs {version('manifolds-rs')}", flush=True)
+BACKEND = os.environ.get("BACKEND", "cpu")
+GPU = BACKEND != "cpu"
+if GPU:
+    import bixverse_gpu as bvg
+    from bixverse_gpu.params import FastClusterGpuParams, KnnGpuDefaults
+
+    if BACKEND == "mlx":
+        assert bvg.mlx_available()
+print(f"bixverse {version('bixverse')}, manifolds-rs {version('manifolds-rs')}, backend {BACKEND}", flush=True)
 
 steps = open(out / "steps.csv", "w")
 steps.write("step,start,end\n")
@@ -79,38 +90,69 @@ with step("qc"):
 with step("hvg"):
     bv.pp.find_hvg(sc, hvg_no=2000)
 
+# the GPU Harmony writes harmony_gpu
+HARMONY = "harmony_gpu" if GPU else "harmony"
+
 with step("pca"):
-    bv.pp.calculate_pca(sc, 30)
+    if GPU:
+        bvg.pp.calculate_pca(sc, 30, backend=BACKEND)
+    else:
+        bv.pp.calculate_pca(sc, 30)
 
 with step("harmony"):
-    bv.integrate.harmony(sc, "sample")
+    if GPU:
+        bvg.integrate.harmony(sc, "sample", backend=BACKEND)
+    else:
+        bv.integrate.harmony(sc, "sample")
 
 with step("knn_snn"):
-    bv.graph.find_neighbours(
-        sc, embd_to_use="harmony", neighbours_params=NeighboursParams(knn_method=KNN_METHOD)
-    )
+    if GPU:
+        # GPU NNDescent without CAGRA's beam search; k = 0 would mean sqrt(n) / 2
+        bvg.graph.find_neighbours(
+            sc,
+            embd_to_use=HARMONY,
+            knn_params=KnnGpuDefaults(k=15, knn_method="nndescent"),
+            backend=BACKEND,
+        )
+    else:
+        bv.graph.find_neighbours(
+            sc, embd_to_use=HARMONY, neighbours_params=NeighboursParams(knn_method=KNN_METHOD)
+        )
 
 with step("cluster"):
     bv.graph.find_clusters(sc, res=1.0, name="leiden")
 
 with step("cluster_fast"):
-    n = sc.cache.embeddings["harmony"].shape[0]
-    fc = bv.graph.fast_cluster(
-        sc,
-        embd_to_use="harmony",
-        resolutions=(1.0, 2.0),
-        fc_params=FastClusterParams(n_centroids=int(4 * np.sqrt(n)), algorithm="leiden"),
-        verbose=False,
-    )
+    n_centroids = int(4 * np.sqrt(sc.cache.embeddings[HARMONY].shape[0]))
+    if GPU:
+        fc = bvg.graph.fast_cluster(
+            sc,
+            embd_to_use=HARMONY,
+            resolutions=(1.0, 2.0),
+            fc_params=FastClusterGpuParams(n_centroids=n_centroids, algorithm="leiden"),
+            verbose=False,
+            backend=BACKEND,
+        )
+    else:
+        fc = bv.graph.fast_cluster(
+            sc,
+            embd_to_use=HARMONY,
+            resolutions=(1.0, 2.0),
+            fc_params=FastClusterParams(n_centroids=n_centroids, algorithm="leiden"),
+            verbose=False,
+        )
     # one res_<value> column per resolution, in resolution order
     res_cols = [c for c in fc.memberships.columns if c != "cell_idx"]
     sc.add_obs(fc.memberships.rename(dict(zip(res_cols, ["leiden_fast", "leiden_fast_r2"]))))
 
 with step("umap"):
-    # randomised = FALSE is the manifoldsR default bixverse.R runs with
-    bv.embed.umap(
-        sc, embd_to_use="harmony", params=bv.embed.umap_defaults().set_params(randomised=False)
-    )
+    if GPU:
+        bvg.embed.umap(sc, embd_to_use=HARMONY)
+    else:
+        # randomised = FALSE is the manifoldsR default bixverse.R runs with
+        bv.embed.umap(
+            sc, embd_to_use=HARMONY, params=bv.embed.umap_defaults().set_params(randomised=False)
+        )
 
 # obs names may come back lowercased on load, as in R
 dge_col = next(c for c in sc.obs_columns() if c.lower() == DGE_COL.lower())
@@ -134,8 +176,8 @@ def write_emb(name, emb):
 if TRUTH:
     pl.DataFrame({"gene": sc.gene_ids(sc.map.hvg).astype(str)}).write_csv(out / "hvg.csv")
     write_emb("pca", sc.cache.pca_factors)
-    for name in ["harmony", "umap"]:
-        write_emb(name, sc.cache.embeddings[name])
+    write_emb("harmony", sc.cache.embeddings[HARMONY])
+    write_emb("umap", sc.cache.embeddings["umap"])
     markers.select(
         pl.col("grp").cast(pl.String).alias("group"),
         pl.col("gene_id").cast(pl.String).alias("gene"),
@@ -143,8 +185,12 @@ if TRUTH:
     ).write_csv(out / "markers.csv")
 
 
+# GPU: the default IVF kNN, as tsne_gpu_sc
 def tsne_params(approx, **optim):
-    p = bv.embed.tsne_defaults().set_params(perplexity=30.0, approx=approx, ann=TSNE_KNN_METHOD)
+    if GPU:
+        p = bvg.embed.tsne_defaults().set_params(perplexity=30.0, approx=approx)
+    else:
+        p = bv.embed.tsne_defaults().set_params(perplexity=30.0, approx=approx, ann=TSNE_KNN_METHOD)
     if optim:
         o = p.get_params()["optim_params"]
         p = p.set_params(
@@ -159,19 +205,26 @@ def tsne_params(approx, **optim):
     return p
 
 
+tsne = bvg.embed.tsne if GPU else bv.embed.tsne
+
 with step("tsne_default"):
-    bv.embed.tsne(sc, embd_to_use="harmony", params=tsne_params("bh"))
+    tsne(sc, embd_to_use=HARMONY, params=tsne_params("bh"))
 if TRUTH:
     write_emb("tsne", sc.cache.embeddings["tsne"])
 
 with step("tsne_fft"):
-    bv.embed.tsne(sc, embd_to_use="harmony", slot_name="tsne_fft", params=tsne_params("fft_3k"))
+    tsne(
+        sc,
+        embd_to_use=HARMONY,
+        slot_name="tsne_fft",
+        params=tsne_params("fft_3k_gpu" if GPU else "fft_3k"),
+    )
 
 # tsne_quick: qdtsne's depth-capped Barnes-Hut at the scrapper row's settings
 with step("tsne_quick"):
-    bv.embed.tsne(
+    tsne(
         sc,
-        embd_to_use="harmony",
+        embd_to_use=HARMONY,
         slot_name="tsne_quick",
         params=tsne_params("bh_qd", n_epochs=500, theta=1.0, max_depth=7),
     )
