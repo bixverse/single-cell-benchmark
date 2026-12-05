@@ -25,3 +25,4 @@ results/**/dge_*.csv
 results/**/pca.npy
 scratch_native/
 pyenv-blocked/
+__pycache__/
