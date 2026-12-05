@@ -1,0 +1,101 @@
+bixverse 0.5.1, manifolds-rs 0.8.0, backend wgpu
+Step 1/3: Analysing data structure and calculating QC metrics...
+  Reading CSR matrix structure (shape: 9_697_974 x 40_352 )...
+Quality pass - gene and cell statistics:
+  Processed 10% of chunks (97/970)
+  Processed 20% of chunks (194/970)
+  Processed 30% of chunks (291/970)
+  Processed 40% of chunks (388/970)
+  Processed 50% of chunks (485/970)
+  Processed 60% of chunks (582/970)
+  Processed 70% of chunks (679/970)
+  Processed 80% of chunks (776/970)
+  Processed 90% of chunks (873/970)
+  Processed 100% of chunks (970/970)
+  Gene expression stats: min = 103 | max = 9_697_894 | avg = 466_658 cells per gene
+  Genes passing filter: 40_352 / 40_352
+  Cell stats: genes per cell: min = 399 | max = 7_000
+  Cell stats: library size: min = 436 | max = 70055
+Quality pass done: 59.34s
+  Cells passing filter: 9_697_974 / 9_697_974
+Step 2/3: QC Results:
+  Genes passing QC: 40_352 / 40_352
+  Cells passing QC: 9_697_974 / 9_697_974
+Step 3/3: Writing cells to CSR format...
+  Processing 9_697_974 cells in batches of 8_192...
+  Processed 8_192 / 9_697_974 cells
+  Processed 974_848 / 9_697_974 cells
+  Processed 1_941_504 / 9_697_974 cells
+  Processed 2_908_160 / 9_697_974 cells
+  Processed 3_874_816 / 9_697_974 cells
+  Processed 4_841_472 / 9_697_974 cells
+  Processed 5_808_128 / 9_697_974 cells
+  Processed 6_774_784 / 9_697_974 cells
+  Processed 7_741_440 / 9_697_974 cells
+  Processed 8_708_096 / 9_697_974 cells
+  Processed 9_674_752 / 9_697_974 cells
+  Processed 9_697_974 / 9_697_974 cells
+  Writing complete in 69.39s
+Converting the cell-based data into the gene-based format.
+  Counted 18_830_591_942 non-zeros over 40_352 genes in 15.24s; converting in 19 phase(s).
+  Phase 1/19: genes 0-737, scatter 4.50s, compress + write 844.37ms
+  Phase 2/19: genes 737-1412, scatter 4.32s, compress + write 736.79ms
+  Phase 3/19: genes 1412-2212, scatter 4.30s, compress + write 747.95ms
+  Phase 4/19: genes 2212-3186, scatter 4.40s, compress + write 953.78ms
+  Phase 5/19: genes 3186-4001, scatter 4.35s, compress + write 777.96ms
+  Phase 6/19: genes 4001-4754, scatter 4.35s, compress + write 725.20ms
+  Phase 7/19: genes 4754-5703, scatter 4.35s, compress + write 970.08ms
+  Phase 8/19: genes 5703-6721, scatter 4.39s, compress + write 771.44ms
+  Phase 9/19: genes 6721-7539, scatter 4.32s, compress + write 770.60ms
+  Phase 10/19: genes 7539-8471, scatter 4.33s, compress + write 1.07s
+  Phase 11/19: genes 8471-9405, scatter 4.33s, compress + write 743.57ms
+  Phase 12/19: genes 9405-10489, scatter 4.33s, compress + write 737.79ms
+  Phase 13/19: genes 10489-11639, scatter 4.36s, compress + write 1.10s
+  Phase 14/19: genes 11639-12916, scatter 4.35s, compress + write 1.06s
+  Phase 15/19: genes 12916-14499, scatter 4.49s, compress + write 1.32s
+  Phase 16/19: genes 14499-16212, scatter 4.69s, compress + write 1.22s
+  Phase 17/19: genes 16212-18040, scatter 4.30s, compress + write 1.08s
+  Phase 18/19: genes 18040-28366, scatter 4.40s, compress + write 1.11s
+  Phase 19/19: genes 28366-40352, scatter 4.40s, compress + write 1.04s
+  Conversion into gene-friendly format done: 116.43s
+>>> load: 267.7 s <<<
+Using a streaming approach for gene set percentage calculation.
+Finished the gene set proportion calculations: 14.56s
+>>> qc: 20.5 s <<<
+HVG (VST): 40_352 genes, 1 batches, 41 disk block(s)
+HVG (VST): Calculated gene statistics in 18.57s
+HVG (VST): Fitted Loess in 3.68ms
+HVG (VST): Standardised variance in 4.49ms (145 gene(s) re-read for the clip)
+HVG (VST): Total run time -> 18.58s
+>>> hvg: 18.8 s <<<
+HVG nnz (upper bound): 1_257_924_094
+Using GPU-accelerated sparse SVD (block Lanczos, wgpu) with 2000 HVG.
+Sparse PCA (GPU-accelerated): Loaded in data in 7.29s
+Sparse PCA (GPU-accelerated): finished the data preparations in 824.31ms
+Traceback (most recent call last):
+  File "/Users/gregorlueg/repos/shared/single-cell-benchmark/.claude/worktrees/cosmic-pondering-scone/pipelines/bixverse_10m.py", line 82, in <module>
+    bvg.pp.calculate_pca(sc, 30, backend=BACKEND)
+  File "<@beartype(bixverse_gpu.pp.calculate_pca) at 0x109191300>", line 171, in calculate_pca
+  File "/Users/gregorlueg/repos/shared/single-cell-benchmark/.claude/worktrees/cosmic-pondering-scone/pyenv/lib/python3.12/site-packages/bixverse_gpu/pp.py", line 85, in calculate_pca
+    scores, loadings, sv = pick("pca", backend)(
+                           ^^^^^^^^^^^^^^^^^^^^^
+_bixverse.BixverseError: GPU: A GPU buffer of 4905779144 bytes exceeds this device's per-binding limit of 4294967292 bytes.
+      320.05 real      1834.69 user        96.58 sys
+         38533513216  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            17667955  page reclaims
+              746331  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              618550  voluntary context switches
+             3124002  involuntary context switches
+      22466754593707  instructions retired
+       5827578078702  cycles elapsed
+         26764511840  peak memory footprint
+exit=1
