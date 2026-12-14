@@ -8,7 +8,7 @@ framework (load, QC, normalise, HVG, PCA, Harmony, kNN/sNN, Leiden, UMAP, DGE,
 tSNE), in Docker capped at 24 GB and 8 cores to mimic a small laptop.
 
 The main data are Splat simulations of 100k, 500k and 1M cells with
-[splatter-sc](https://github.com/GregorLueg/splatter-sc), fitted to real PBMC
+[splatter-sc](https://github.com/bixverse/splatter-sc), fitted to real PBMC
 data: 24 batches, 12 groups, a rare group in a quarter of the batches. The
 truth is known, so every run is scored on clustering, embeddings, batch
 integration, HVGs and markers, not just timed. The Parse Biosciences 1M PBMC
@@ -164,7 +164,7 @@ MLX. Plan and status in [results_10m](docs/results_10m.md).
 Details in [methods](docs/methods.md).
 
 Think a framework is run the wrong way here, or along a slower path than it
-should be? Please [open an issue](https://github.com/GregorLueg/single-cell-benchmark/issues)
+should be? Please [open an issue](https://github.com/bixverse/single-cell-benchmark/issues)
 with the call you'd use instead. The pipelines are in `pipelines/`.
 
 ## Docs
@@ -195,3 +195,14 @@ uv run scripts/score.py results/splat_100k data/splat_100k
 
 Options, the native GPU run and the Harmony comparison:
 [methods](docs/methods.md#running-it).
+
+---
+
+<p align="center">
+  <a href="https://github.com/bixverse">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bixverse/.github/main/profile/assets/bixverse-dark.png">
+      <img alt="Part of bixverse" src="https://raw.githubusercontent.com/bixverse/.github/main/profile/assets/bixverse-light.png" width="240">
+    </picture>
+  </a>
+</p>

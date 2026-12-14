@@ -94,7 +94,7 @@
 
 ## Data
 
-**Simulation**: [splatter-sc](https://github.com/GregorLueg/splatter-sc)
+**Simulation**: [splatter-sc](https://github.com/bixverse/splatter-sc)
 v0.1.1, a streaming Rust port of splatter's Splat simulator. It writes the
 Parse layout (`DGE.mtx.gz` with `parse_gzip`) and an h5ad, plus the truth
 (`cells_truth.tsv.gz`: batch and group per cell; `genes_truth.tsv.gz`: DE
