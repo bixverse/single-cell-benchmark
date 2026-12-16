@@ -32,7 +32,7 @@ column_order <- c(
   "Scanpy mtx", "Scanpy h5ad", "Scanpy dask",
   "scrapper mtx", "scrapper h5ad",
   "Seurat std mtx", "Seurat std h5ad", "Seurat BPCells",
-  "CyteArc mtx", "CyteArc h5ad", "brisc h5ad", "brisc h5ad hogwild"
+  "CyteArc mtx", "CyteArc h5ad", "brisc h5ad"
 )
 step_order <- c(
   "load", "qc", "normalise", "hvg", "pca", "harmony", "knn_snn", "cluster",
