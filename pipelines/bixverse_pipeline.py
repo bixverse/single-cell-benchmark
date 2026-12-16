@@ -57,8 +57,9 @@ qc_params = MinQualityParams(min_unique_genes=100, min_lib_size=250, min_cells=5
 # load includes the pre-filter and the log-normalisation, as in bixverse.R
 with step("load"):
     store = scratch / "bixverse"
-    if os.environ.get("INPUT", "mtx") == "h5ad":
-        sc = bv.io.load_h5ad(store, data / "DGE.h5ad", qc=qc_params, csc_mem_gb=CSC_MEM_GB)
+    if (inp := os.environ.get("INPUT", "mtx")) in ("h5ad", "zarr"):
+        path = data / ("DGE.zarr" if inp == "zarr" else "DGE.h5ad")
+        sc = bv.io.load_h5ad(store, path, qc=qc_params, csc_mem_gb=CSC_MEM_GB)
     else:
         mtx_params = MtxIoParams(
             path_mtx=str(data / "DGE.mtx.gz"),

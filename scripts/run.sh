@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: [COLD=1|0] [DATA_MOUNT=bind|volume] [DATA_REFRESH=0|1] [INPUT=mtx|h5ad|dask] [BIX_KNN=kmknn] [BIX_TSNE_KNN=nndescent] [TAG=suffix] [STEP_TIMEOUT=2700] [R_IMAGE=scbench-r] scripts/run.sh <tool> <dataset>
+# Usage: [COLD=1|0] [DATA_MOUNT=bind|volume] [DATA_REFRESH=0|1] [INPUT=mtx|h5ad|zarr|dask|dask_zarr] [BIX_KNN=kmknn] [BIX_TSNE_KNN=nndescent] [TAG=suffix] [STEP_TIMEOUT=2700] [R_IMAGE=scbench-r] scripts/run.sh <tool> <dataset>
 #   tool: scanpy | cytearc | brisc | bixverse_py | seurat_bpcells | seurat_standard | scrapper | bixverse
 # WARM=1 reconnects to the on-disk data the last cold run left in the scratch
 # volume (bixverse | seurat_bpcells | cytearc only), so run the cold run first.
@@ -64,7 +64,8 @@ fi
 step_timeout="${STEP_TIMEOUT:-2700}"
 (
   start=$(date +%s)
-  while sleep 10; do
+  # $$ is run.sh: stop once it has exited, in case the kill below misses
+  while sleep 10 && kill -0 $$ 2> /dev/null; do
     last=$(date -r "$out/steps.csv" +%s 2> /dev/null || echo "$start")
     if [ $(( $(date +%s) - last )) -gt "$step_timeout" ]; then
       touch "$out/TIMEOUT"

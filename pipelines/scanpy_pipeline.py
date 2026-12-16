@@ -12,6 +12,7 @@ import h5py
 import numpy as np
 import pandas as pd
 import scanpy as sc
+import zarr
 from openTSNE import TSNE
 
 data, out = Path(sys.argv[1]), Path(sys.argv[2])
@@ -35,6 +36,8 @@ def step(name):
 
 
 INPUT = os.environ.get("INPUT", "mtx")
+# dask_zarr: the dask path over DGE.zarr instead of DGE.h5ad
+DASK = INPUT in ("dask", "dask_zarr")
 # simulated data: DGE on the true groups, plus the outputs score.py needs.
 # Real data: DGE one-vs-rest over samples, a workload that is the same for
 # every tool, unlike their clusters.
@@ -44,6 +47,13 @@ DGE_COL = "Group" if TRUTH else "sample"
 with step("load"):
     if INPUT == "h5ad":
         adata = sc.io.read_h5ad(data / "DGE.h5ad")
+    elif INPUT == "zarr":
+        adata = ad.read_zarr(data / "DGE.zarr")
+    elif INPUT == "dask_zarr":
+        chunk = int(os.environ.get("CHUNK", "50000"))
+        f = zarr.open_group(data / "DGE.zarr", mode="r")
+        adata = ad.AnnData(obs=ad.io.read_elem(f["obs"]), var=ad.io.read_elem(f["var"]))
+        adata.X = ad.experimental.read_elem_lazy(f["X"], chunks=(chunk, adata.n_vars))
     elif INPUT == "dask":
         # X stays on disk as a dask array of CSR row chunks; obs and var are small
         chunk = int(os.environ.get("CHUNK", "50000"))
@@ -63,7 +73,7 @@ with step("qc"):
     # the simulated h5ad has no gene_name column; its ids are the names
     names = adata.var["gene_name"] if "gene_name" in adata.var else adata.var_names.to_series()
     adata.var["mt"] = names.str.startswith("MT-").values
-    if INPUT == "dask":
+    if DASK:
         # calculate_qc_metrics peaks at 16.6 GB transiently on 500k cells under
         # dask (independent of chunk size); the three per-cell sums QC needs,
         # as per-block reductions, peak at 6.2 GB
@@ -104,7 +114,7 @@ with step("normalise"):
 
 with step("pca"):
     sc.pp.pca(adata, n_comps=30)
-    if INPUT == "dask":
+    if DASK:
         # the projection stays lazy until computed
         adata.obsm["pca"] = np.asarray(adata.obsm["pca"].compute())
 
