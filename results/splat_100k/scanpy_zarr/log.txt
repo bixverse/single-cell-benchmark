@@ -1,0 +1,39 @@
+>>> load: 2.5 s <<<
+>>> qc: 0.6 s <<<
+>>> hvg: 2.1 s <<<
+>>> normalise: 1.5 s <<<
+>>> pca: 2.1 s <<<
+>>> harmony: 6.0 s <<<
+>>> knn_snn: 70.3 s <<<
+>>> cluster: 3.1 s <<<
+>>> umap: 14.6 s <<<
+2026-12-16 15:20:04.627 | INFO     | illico.asymptotic_wilcoxon:asymptotic_wilcoxon:464 - Found 12 unique groups (min size: 883 cells; max size: 20886 cells), with reference group: None
+  0%|          | 0.00/223k [00:00<?, ?it/s]  1%|▏         | 2.80k/223k [00:00<00:12, 17.7kit/s] 11%|█▏        | 25.1k/223k [00:00<00:02, 86.4kit/s] 23%|██▎       | 50.2k/223k [00:00<00:01, 103kit/s]  34%|███▍      | 75.3k/223k [00:00<00:01, 116kit/s] 45%|████▌     | 100k/223k [00:00<00:01, 119kit/s]  56%|█████▋    | 125k/223k [00:01<00:00, 124kit/s] 68%|██████▊   | 150k/223k [00:01<00:00, 126kit/s] 79%|███████▉  | 175k/223k [00:01<00:00, 126kit/s] 90%|█████████ | 201k/223k [00:01<00:00, 127kit/s]100%|██████████| 223k/223k [00:01<00:00, 128kit/s]
+>>> dge: 8.9 s <<<
+>>> tsne_default: 151.8 s <<<
+>>> tsne_fft: 36.6 s <<<
+cells after QC: 96342, clusters: 10
+	Command being timed: "python /bench/pipelines/scanpy_pipeline.py /data /out"
+	User time (seconds): 1114.55
+	System time (seconds): 7.00
+	Percent of CPU this job got: 349%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:20.83
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3916976
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 1630193
+	Voluntary context switches: 366127
+	Involuntary context switches: 6108
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 139784
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit=0
