@@ -11,6 +11,10 @@
 set -euo pipefail
 tool="$1"; dataset="$2"
 root="$(cd "$(dirname "$0")/.." && pwd)"
+# Rosetta in Docker Desktop slows paired vector loads in arm64 containers about 20x
+if grep -q '"UseVirtualizationFrameworkRosetta": *true' "$HOME/Library/Group Containers/group.com.docker/settings-store.json" 2> /dev/null; then
+  echo "Rosetta is on in Docker Desktop: switch it off before timing anything" >&2; exit 1
+fi
 mem="${MEM:-24g}"; memswap="${MEMSWAP:-32g}"
 warm="${WARM:-0}"; suffix=""; [ "$warm" = 1 ] && suffix="_warm"
 out="$root/results/$dataset/$tool${suffix}${TAG:+_$TAG}"
