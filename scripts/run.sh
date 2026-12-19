@@ -2,7 +2,7 @@
 # Usage: [COLD=1|0] [DATA_MOUNT=bind|volume] [DATA_REFRESH=0|1] [INPUT=mtx|h5ad|zarr|dask|dask_zarr] [BIX_KNN=kmknn] [BIX_TSNE_KNN=nndescent] [TAG=suffix] [STEP_TIMEOUT=2700] [R_IMAGE=scbench-r] scripts/run.sh <tool> <dataset>
 #   tool: scanpy | cytearc | brisc | bixverse_py | seurat_bpcells | seurat_standard | scrapper | bixverse
 # WARM=1 reconnects to the on-disk data the last cold run left in the scratch
-# volume (bixverse | seurat_bpcells | cytearc only), so run the cold run first.
+# volume (bixverse | bixverse_py | seurat_bpcells | cytearc only), so run the cold run first.
 # DATA_MOUNT=volume reads the input from a named volume inside the VM
 # (scbench-data-<dataset>, filled on first use, DATA_REFRESH=1 refills it)
 # instead of the virtiofs bind mount.
@@ -23,7 +23,9 @@ rm -rf "$out"; mkdir -p "$out"
 case "$tool" in
   scanpy) image=scbench-py; cmd=(python /bench/pipelines/scanpy_pipeline.py /data /out) ;;
   brisc)  image=scbench-brisc; cmd=(python /bench/pipelines/brisc_pipeline.py /data /out) ;;
-  bixverse_py) image=scbench-bixverse-py; cmd=(python /bench/pipelines/bixverse_pipeline.py /data /out /scratch) ;;
+  bixverse_py)
+    image=scbench-bixverse-py; script=bixverse_pipeline.py; [ "$warm" = 1 ] && script=bixverse_py_warm.py
+    cmd=(python "/bench/pipelines/$script" /data /out /scratch) ;;
   cytearc)
     image=scbench-cytearc; script=cytearc_pipeline.py; [ "$warm" = 1 ] && script=cytearc_warm.py
     cmd=(python "/bench/pipelines/$script" /data /out /scratch) ;;
@@ -60,6 +62,11 @@ if [ "${COLD:-1}" = 1 ]; then
   if [ "$data_mount" = volume ]; then
     docker run --rm -v "$data_src:/data:ro" --entrypoint sh "$image" \
       -c 'for f in /data/*; do dd if="$f" iflag=nocache count=0 status=none; done'
+  fi
+  # the store a warm run reopens sits in the VM's page cache too
+  if [ "$warm" = 1 ]; then
+    docker run --rm -v scbench-scratch:/s --entrypoint sh "$image" \
+      -c 'sync; find /s -type f -exec dd if={} iflag=nocache count=0 status=none \;'
   fi
 fi
 
