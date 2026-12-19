@@ -66,18 +66,25 @@ def family(name):
     return next(k for k in TOOL_STEPS if name.startswith(k))
 
 
+def read_mem(d):
+    """mem.csv with ram_bytes, anon plus shared memory. Older runs did not log shmem."""
+    mem = pl.read_csv(d / "mem.csv")
+    shmem = pl.col("shmem_bytes") if "shmem_bytes" in mem.columns else 0
+    return mem.with_columns(ram_bytes=pl.col("anon_bytes") + shmem)
+
+
 def load_run(d):
     log = (d / "log.txt").read_text(errors="ignore")
     m = re.findall(r"^exit=(\d+)", log, re.M)
     status = int(m[-1]) if m else None
-    mem = pl.read_csv(d / "mem.csv")
+    mem = read_mem(d)
     steps = {}
     if (d / "steps.csv").stat().st_size > 20:
         for r in pl.read_csv(d / "steps.csv").iter_rows(named=True):
             steps[r["step"]] = r["end"] - r["start"]
     # native runs: /usr/bin/time -l's peak footprint; their sampled RSS counts the mapped store
     fp = re.search(r"^\s*(\d+)\s+peak memory footprint", log, re.M)
-    peak = (int(fp.group(1)) if fp else mem["anon_bytes"].max()) / GB
+    peak = (int(fp.group(1)) if fp else mem["ram_bytes"].max()) / GB
     swap = mem["swap_bytes"].max() / GB
     failed_at = None
     if status not in (0, None):
@@ -99,10 +106,10 @@ def load_run(d):
 
 
 def step_peaks(d):
-    """Peak anon GB per step from the 1 s memory samples. A step with no
+    """Peak anon plus shared GB per step from the 1 s memory samples. A step with no
     sample inside its window (under ~1 s) reads the sample nearest its middle;
     a failed run's last, unfinished step runs from the last end to the kill."""
-    mem = pl.read_csv(d / "mem.csv")
+    mem = read_mem(d)
     windows = []
     if (d / "steps.csv").stat().st_size > 20:
         windows = [(r["step"], r["start"], r["end"]) for r in pl.read_csv(d / "steps.csv").iter_rows(named=True)]
@@ -110,11 +117,11 @@ def step_peaks(d):
     windows.append((None, last, mem["t"][-1]))
     peaks = {}
     for name, start, end in windows:
-        inside = mem.filter(pl.col("t").is_between(start, end))["anon_bytes"]
+        inside = mem.filter(pl.col("t").is_between(start, end))["ram_bytes"]
         if inside.len():
             peak = inside.max()
         else:
-            peak = mem.sort((pl.col("t") - (start + end) / 2).abs())["anon_bytes"][0]
+            peak = mem.sort((pl.col("t") - (start + end) / 2).abs())["ram_bytes"][0]
         peaks[name] = peak / GB
     return peaks
 
