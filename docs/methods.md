@@ -28,7 +28,7 @@
 - **Memory**: cgroup `anon` sampled once a second (`docker/monitor.sh`). Page
   cache is excluded, so streaming tools are not charged for their files. This
   favours the out-of-core rows (bixverse, Seurat BPCells, Scanpy Dask,
-  CyteArc): the file pages they read or map do not count, while an
+  CyteArc, omicverse disk): the file pages they read or map do not count, while an
   in-memory row pays for every byte it holds. The cgroup cap counts cached
   pages too and reclaims them under pressure, so it still bounds every run.
   The monitor also logs `shmem` and `file_mapped`, to catch tools that hold
@@ -91,6 +91,14 @@
   copy the warm load at 100k drops from 0.7 to 0.4 s. Since the gzip switch
   every h5ad is chunked, the Parse ones included. All rows read the same
   file, so the harness keeps it.
+- **omicverse**: two rows from the same h5ad. `omicverse h5ad` reads it into
+  memory; `omicverse disk` (`INPUT=disk`, `ov.read(storage="disk")`) streams X
+  from it through anndataoom. Simulation only, not run on PBMC. Its own Python
+  3.12 image (`docker/omicverse.Dockerfile`) with CPU torch, which its Harmony
+  imports, and anndataoom built from its v0.1.9 tag, as it has no linux/arm64
+  wheel. omicverse sends the user's IP address, location and a machine hash to
+  its server on import (see the README), so the image sets the opt-out and
+  `run.sh` gives the container no network.
 
 ## Data
 
@@ -162,6 +170,7 @@ Every row, PBMC and simulation, runs on the same stack.
 | Seurat | 6.0.0 (SeuratObject 5.4.0, BPCells 0.3.1, harmony 2.0.5, presto 1.1.0, uwot 0.2.5) |
 | CyteArc | 1.3.0 (PyPI), Python 3.13 |
 | brisc | 0.2.5 (PyPI), Python 3.12, OpenBLAS |
+| omicverse | 2.5.0 (anndataoom 0.1.9, anndataoom-fast 0.1.6), Python 3.12 |
 
 bixverse (R) is built from a `git archive` of the commit in the table
 (`docker/r-local.Dockerfile` on top of `scbench-r`, crates from crates.io);
@@ -198,31 +207,41 @@ scrapper's batch correction via `block =` plus MNN, Seurat's sketching.
    library size to 1000 over the HVGs and log1p, computed lazily, so it runs
    after HVG selection and its cost lands in PCA. brisc's default, log1pPF
    (Ahlmann-Eltze and Huber 2023), after HVG selection, since its HVGs come
-   from the raw counts.
+   from the raw counts. omicverse has no separate step: `ov.pp.preprocess`
+   normalises and picks the HVGs in one call, timed as hvg. Its default is a
+   library size of 5e5 without the highly expressed genes, then log1p.
 4. **hvg**: 2000 genes, each framework's default method. brisc: Seurat v3 on
    raw counts, genes in at least 5 cells, no batch column (as for Scanpy; its
    tutorial passes one for multi-batch data).
+   omicverse: Pearson residuals on the raw counts (`shiftlog|pearson`), with
+   `identify_robust = False`, as its gene filter would drop genes from the DGE
+   ranking.
 5. **pca**: 30 components on the HVGs (scrapper via `runPca(subset =)`, as in
    its vignette). Scanpy and scrapper centre only; Seurat, bixverse and
-   CyteArc also scale to unit variance. brisc runs its `pca` at its defaults
-   otherwise; whether it scales is not checked.
+   CyteArc also scale to unit variance. So does brisc, with a floor on the
+   standard deviation (read from the 0.2.6 source). omicverse follows its
+   tutorials: subset to the HVGs, scale to unit variance clipped at 10, PCA on
+   the scaled layer. Scaling and subsetting are timed here.
 6. **harmony**: by sample. Scanpy runs harmonypy with `ncores = 8`, the CPU
    cap; Seurat calls `setThreads(8)`, as its threaded kernels (from 5.6.0)
    default to one thread. bixverse runs `harmony_sc`, its v2 Harmony. CyteArc
    runs its own Harmony2 (`reduction.harmony`), brisc its own `harmonize`.
+   omicverse runs its bundled NumPy Harmony, which follows harmonypy 0.2.0.
 7. **knn_snn**: k = 15. scrapper builds the kNN once (`findKNN` with Annoy)
    and hands it to both `buildSnnGraph` and `runUmap`, as
    `runAllNeighborSteps` in its vignette does; the harness calls the steps one
    by one to keep the per-step times. CyteArc: hnswlib index, k = 15
    neighbours and its fuzzy connectivity graph. brisc: its approximate
    `neighbors` at k = 15 (its default is 20), then `shared_neighbors`.
+   omicverse: inverted-file kNN from anndataoom-fast and the UMAP-style
+   connectivity graph.
 8. **cluster**: Leiden, resolution 1. The graphs differ, so the cluster counts
-   do not compare: Scanpy and CyteArc cluster a UMAP-style fuzzy graph, Seurat and bixverse a
-   Jaccard sNN pruned at 1/15 and 1/16, scrapper a rank-weighted sNN
+   do not compare: Scanpy, CyteArc and omicverse cluster a UMAP-style fuzzy
+   graph, Seurat and bixverse a Jaccard sNN pruned at 1/15 and 1/16, scrapper a rank-weighted sNN
    without pruning, brisc an sNN that keeps pairs sharing at least 3
    neighbours. brisc's default minimum cluster size is 5, so tiny fragments
    survive: at 1M it reports 76 clusters, of which 65 hold 393 cells between
-   them.
+   them. omicverse's default Leiden is a C++ port of brisc's, not leidenalg.
    - `cluster_fast (qd)`: k-means on the Harmony embedding down to
      4 x sqrt(n) centroids, a graph over the centroids (k = 15), Leiden at
      resolutions 1 and 2 on the same k-means, and each cell takes its
@@ -236,13 +255,15 @@ scrapper's batch correction via `block =` plus MNN, Seurat's sketching.
      package's defaults otherwise. scrapper has no single call for it, so the
      harness composes `clusterKmeans`, `buildSnnGraph` on the centroids and
      `clusterGraph`, as bluster's `TwoStepParam` does. An extra row: not in
-     the totals. CyteArc and brisc have no equivalent.
+     the totals. CyteArc and brisc have no equivalent; omicverse is not run
+     with one.
 9. **umap**: defaults. CyteArc's step includes its k-means initialisation
    (`embeddings.initialization`) on the Harmony coordinates, as its recipe does.
    brisc's default optimiser is single-threaded (`hogwild = False`). The
    `brisc h5ad hogwild` column (`BRISC_HOGWILD=1`) switches on its
    multi-threaded Hogwild optimiser, which brisc documents as not
    reproducible between runs. A column of its own, totals included.
+   omicverse's default is a multi-threaded C++ port of umap-learn's.
 10. **dge**: one-vs-rest markers, each framework's default test: bixverse
     `find_all_markers_sc` (Wilcoxon, `min_prop = 0.05`; `find_all_markers`
     in bixverse-py), Scanpy `rank_genes_groups` (Wilcoxon; the t-test on
@@ -263,7 +284,11 @@ scrapper's batch correction via `block =` plus MNN, Seurat's sketching.
     5 cells and ranks on that fold change; a gene detected only in the group
     has an infinite fold change and is set just above the largest finite
     one. Ranking on detection rate instead scored worse at 100k (DGE AUROC
-    0.69 against 0.95). On the simulation the groups are
+    0.69 against 0.95). omicverse's `find_markers` runs COSG, its default and
+    the only method that streams from disk. COSG is a specificity score, not a
+    test, and gives no p-values. The tutorials would run it on the HVG subset
+    and rank only those 2,000 genes, so the harness passes the full gene set.
+    On the simulation the groups are
     the true ones, so this tests the DE engine rather than the clustering. On
     PBMC they are the 24 samples, the same workload for everyone.
 11. **tsne**: perplexity 30, each tSNE builds its own kNN at k = 3 x
@@ -284,6 +309,7 @@ scrapper's batch correction via `block =` plus MNN, Seurat's sketching.
       connectivity graph (no perplexity), comparable to none of the above, and
       its `sgtsnepi` dependency has no linux/arm64 wheel.
     - brisc has no tSNE.
+    - omicverse `tsne_default` is scikit-learn's, with `n_jobs = 8`.
 
 On the simulation the score inputs (clusters, HVGs, embeddings, markers) are
 written right after DGE, so a tSNE timeout only loses the tSNE rows.
@@ -408,6 +434,29 @@ harmonypy.
   marked * in the step heatmaps. The t-test also pushes the Dask row to the
   24 GB cap at 1M cells: it OOMs in DGE on the 1M simulation and peaks at
   24.0 GB on PBMC full.
+- **omicverse's markers are not a test either.** Its 0.2 to 3.5 s DGE step is
+  a COSG score and does not compare with the Wilcoxon rows. R-precision on the
+  shared genes is 0.83 at all three sizes, against 0.98 for Scanpy h5ad.
+- **omicverse's disk row needs a workaround.** Its disk tutorial subsets to the
+  HVGs and then scales, which crashes in 2.5.0 (`RuntimeError: no original
+  implementation recorded for chunked_mean_var`). The harness passes
+  `backend = "python"` to `ov.pp.scale` in disk mode, which
+  may be slower than the C++ kernel; not measured. Everything else
+  runs its default backend.
+- **omicverse in memory stops at 100k.** It OOMs at 500k in PCA and at 1M in
+  HVG selection. Our full gene copy for the markers adds to the 500k peak, but
+  dropping its counts layer did not save the run. The 1M run dies before that
+  copy exists.
+- **omicverse's disk tSNE needs the whole object in memory**, although it only
+  uses the Harmony embedding. At 100k it fits. At 500k and 1M omicverse refuses
+  (it estimates 43 and 87 GB), so those runs exit with an error after DGE.
+  That is what a standard caller gets, and it is left in.
+- **The gzip h5ads count against omicverse's disk row.** It streams X from the
+  compressed file instead of its own store, so it can pay for decompression on
+  each pass. How much is not measured.
+- **omicverse's clustering varies between runs.** At 100k the disk row gave 13
+  clusters in one run and 15 in another. Its ARI is lower than Scanpy's (0.70
+  against 0.96 at 100k) at similar Harmony purity; the cause is not checked.
 - **`cluster_fast` on the CPU is slower than the Leiden it replaces** from
   500k (bixverse 15 against 3 s at 500k, 47 against 6 s at 1M; scrapper 192
   against 114 s). It is in the tables as an option, not in the totals.
@@ -442,19 +491,21 @@ harmonypy.
   rates are not matched; `sc.tl.tsne` hard-codes `learning_rate = 1000`.
 - **UMAP settings are each framework's own.** Epochs, optimiser and graph
   weights are not matched.
-- **UMAP optimisation is single-threaded outside bixverse.** umap-learn under
-  Scanpy, uwot under Seurat (`n_sgd_threads = 0`) and scrapper's `runUmap`
+- **UMAP optimisation is single-threaded outside bixverse and omicverse.**
+  umap-learn under Scanpy, uwot under Seurat (`n_sgd_threads = 0`) and scrapper's `runUmap`
   (`parallel.optimization = FALSE`) run the SGD on one thread by default;
   bixverse's default optimiser (`adam_parallel`) uses all 8. CyteArc's
   `embeddings.umap` and brisc's `umap` default to one thread as well. This
-  favours bixverse. Only brisc gets an extra parallel column (Hogwild); at
+  favours bixverse and omicverse. Only brisc gets an extra parallel column (Hogwild); at
   100k it cut UMAP from 27.2 to 5.6 s and at 1M from 278 to 64 s (one run
   each). The other four stay on one thread.
 - **Harmony is not one implementation.** Seurat runs the R harmony package
   (with `project.dim = TRUE`), Scanpy harmonypy, scrapper, bixverse,
-  CyteArc and brisc their own. The same-input comparison covers bixverse and harmonypy only.
+  CyteArc and brisc their own, omicverse a bundled port of an older harmonypy.
+  On omicverse's disk row it takes 70% to 76% of the time without tSNE. The
+  same-input comparison covers bixverse and harmonypy only.
 - **Per-step times of the lazy rows shift work between steps.** Scanpy Dask,
-  BPCells and CyteArc defer computation, so a step can pay for work
+  BPCells, CyteArc and omicverse defer computation, so a step can pay for work
   queued earlier. Compare their totals, not single steps.
 - **brisc runs on OpenBLAS.** MKL is x86-only and Accelerate macOS-only, so
   linux/arm64 gets OpenBLAS, which brisc's docs call slower. This works
@@ -483,6 +534,7 @@ docker build -f docker/r.Dockerfile -t scbench-r .
 docker build -f docker/py.Dockerfile -t scbench-py .
 docker build -f docker/cytearc.Dockerfile -t scbench-cytearc .
 docker build -f docker/brisc.Dockerfile -t scbench-brisc .
+docker build -f docker/omicverse.Dockerfile -t scbench-omicverse .
 docker build -f docker/bixverse-py.Dockerfile -t scbench-bixverse-py .
 # bixverse and manifoldsR sources packed into vendor/ (see the
 # header of docker/r-local.Dockerfile)
@@ -496,13 +548,15 @@ BIXVERSE_GPU_MLX=true R_LIBS=rlib R CMD INSTALL -l rlib bixverse.gpu
 # Once, in a real terminal:  sudo visudo -f /etc/sudoers.d/purge
 #   and add:                 <user> ALL=(root) NOPASSWD: /usr/sbin/purge
 
-# tool: bixverse | bixverse_py | scanpy | cytearc | brisc | scrapper | seurat_standard | seurat_bpcells
-# INPUT: mtx | h5ad | dask (scanpy only); brisc h5ad only. DGE_METHOD overrides Scanpy's test
+# tool: bixverse | bixverse_py | scanpy | cytearc | brisc | omicverse | scrapper | seurat_standard | seurat_bpcells
+# INPUT: mtx | h5ad | dask (scanpy only); brisc h5ad only; omicverse h5ad | disk.
+# DGE_METHOD overrides Scanpy's and omicverse's marker method
 [COLD=0] [INPUT=h5ad] [BIX_KNN=nndescent] [BIX_TSNE_KNN=ivf] [TAG=suffix] [STEP_TIMEOUT=2700] [R_IMAGE=scbench-r:local] scripts/run.sh <tool> <dataset>
 [BACKEND=mlx] scripts/run_native.sh <dataset>       # bixverse.gpu on Metal: wgpu, or MLX
 BACKEND=cpu BIX_KNN=nndescent [BIX_TSNE_KNN=ivf] scripts/run_native.sh <dataset>   # native CPU control
 LOAD_ONLY=1 TAG=disk scripts/run.sh bixverse <dataset>   # on-disk store only
 INPUT=h5ad TAG=h5ad scripts/run.sh brisc <dataset>
+INPUT=disk TAG=disk scripts/run.sh omicverse <dataset>   # streams the h5ad; INPUT=h5ad TAG=h5ad reads it into memory
 BRISC_HOGWILD=1 INPUT=h5ad TAG=h5ad_hogwild scripts/run.sh brisc <dataset>   # multi-threaded UMAP
 
 # warm start: reconnect to what the last cold run left in the scratch volume
