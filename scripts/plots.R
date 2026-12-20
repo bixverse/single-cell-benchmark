@@ -20,7 +20,8 @@ family_cols <- c(
   scrapper = "#17A769",
   Seurat = "#852F88",
   CyteArc = "#D98E04",
-  brisc = "#5C6B73"
+  brisc = "#5C6B73",
+  omicverse = "#B5477D"
 )
 surface <- "#fcfcfb"
 ink <- "#0b0b0b"
@@ -32,7 +33,8 @@ column_order <- c(
   "Scanpy mtx", "Scanpy h5ad", "Scanpy zarr", "Scanpy dask", "Scanpy dask zarr",
   "scrapper mtx", "scrapper h5ad",
   "Seurat std mtx", "Seurat std h5ad", "Seurat BPCells",
-  "CyteArc mtx", "CyteArc h5ad", "brisc h5ad"
+  "CyteArc mtx", "CyteArc h5ad", "brisc h5ad",
+  "omicverse h5ad", "omicverse disk"
 )
 step_order <- c(
   "load", "qc", "normalise", "hvg", "pca", "harmony", "knn_snn", "cluster",
@@ -130,7 +132,7 @@ scaling_bars <- function(labels, title, file) {
       subtitle = "Under a 24 GB, 8 core cap. One repeat per run; a run that died shows where.",
       caption = paste(
         "Docker runs only; the native bixverse runs (CPU, wgpu, MLX) are in their own table in docs/results_1m.md.",
-        "Scanpy dask runs a t-test for DGE, brisc a detection-rate ranking with no test. A run that timed out in tSNE keeps its time without tSNE.",
+        "Scanpy dask runs a t-test for DGE, brisc a detection-rate ranking and omicverse a COSG score with no test. A run that timed out in tSNE keeps its time without tSNE.",
         sep = "\n"
       ),
       theme = theme_bench(14)
@@ -161,7 +163,8 @@ no_step <- list(
   Seurat = c("cluster_fast", "tsne_quick"),
   scrapper = c("tsne_default", "tsne_fft"),
   CyteArc = c("cluster_fast", "tsne_default", "tsne_fft", "tsne_quick"),
-  brisc = c("cluster_fast", "tsne_default", "tsne_fft", "tsne_quick")
+  brisc = c("cluster_fast", "tsne_default", "tsne_fft", "tsne_quick"),
+  omicverse = c("normalise", "cluster_fast", "tsne_fft", "tsne_quick")
 )
 total_step <- c(time = "total (no tSNE)", memory = "peak (whole run)")
 ratio_cap <- log2(32)
@@ -201,7 +204,7 @@ step_heatmap <- function(labels, title, file, height, width = 13, base_size = 10
   )]
   # * marks a DGE step that is not a Wilcoxon or AUC test
   if (metric == "time") {
-    d[step == "dge" & (column == "Scanpy dask" | family == "brisc") & !lab %in% c("n/a", "-"),
+    d[step == "dge" & (column == "Scanpy dask" | family %in% c("brisc", "omicverse")) & !lab %in% c("n/a", "-"),
       lab := paste0(lab, "*")]
   }
   d[!is.na(status) & status != "ok", value := NA_real_]
@@ -244,7 +247,7 @@ step_heatmap <- function(labels, title, file, height, width = 13, base_size = 10
       },
       caption = paste(
         "Black: n/a (step not in that framework), OOM or TIMEOUT where the run died, - not reached.",
-        "DGE*: Scanpy dask runs a t-test (Wilcoxon fails on Dask arrays), brisc ranks by detection rate with no test; the rest run Wilcoxon or AUC.",
+        "DGE*: Scanpy dask runs a t-test (Wilcoxon fails on Dask arrays), brisc ranks by detection rate and omicverse by COSG score with no test; the rest run Wilcoxon or AUC.",
         "Docker runs only; the native bixverse runs are in their own table.",
         "bixverse CPU tSNE builds its kNN with IVF from 500k (kmknn at 100k). (qd) steps are not in the total.",
         if (metric == "memory") "Steps under ~1 s read the sample nearest their midpoint." else NULL,
@@ -345,7 +348,7 @@ speedup_plot(
   subtitle = "The largest size in-memory Scanpy survives. Only runs that completed at 500k.",
   caption = paste(
     "bixverse normalises during load. bixverse CPU tSNE builds its kNN with IVF.",
-    "DGE: Scanpy dask runs a t-test, brisc ranks by detection rate with no test; the rest run Wilcoxon or AUC.",
+    "DGE: Scanpy dask runs a t-test, brisc ranks by detection rate and omicverse by COSG score with no test; the rest run Wilcoxon or AUC.",
     "tsne_quick (qdtsne) and cluster_fast (Leiden on k-means centroids) are not shown and not in the total.",
     sep = "\n"
   ),
@@ -359,7 +362,7 @@ speedup_plot(
   subtitle = "In-memory Scanpy dies at load here; Dask is the Scanpy path that finishes. Only runs that completed.",
   caption = paste(
     "bixverse normalises during load; Dask defers normalisation, so the normalise column carries no fold change.",
-    "DGE: Dask runs a t-test (Wilcoxon fails on Dask arrays), brisc ranks by detection rate with no test; the rest run Wilcoxon or AUC.",
+    "DGE: Dask runs a t-test (Wilcoxon fails on Dask arrays), brisc ranks by detection rate and omicverse by COSG score with no test; the rest run Wilcoxon or AUC.",
     "bixverse CPU tSNE builds its kNN with IVF.",
     sep = "\n"
   ),

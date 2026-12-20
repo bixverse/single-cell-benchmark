@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Usage: [COLD=1|0] [DATA_MOUNT=bind|volume] [DATA_REFRESH=0|1] [INPUT=mtx|h5ad|zarr|dask|dask_zarr] [BIX_KNN=kmknn] [BIX_TSNE_KNN=nndescent] [TAG=suffix] [STEP_TIMEOUT=2700] [R_IMAGE=scbench-r] scripts/run.sh <tool> <dataset>
-#   tool: scanpy | scanpy_scbix | cytearc | brisc | bixverse_py | seurat_bpcells | seurat_standard | scrapper | bixverse
+# Usage: [COLD=1|0] [DATA_MOUNT=bind|volume] [DATA_REFRESH=0|1] [INPUT=mtx|h5ad|zarr|dask|dask_zarr|disk] [BIX_KNN=kmknn] [BIX_TSNE_KNN=nndescent] [TAG=suffix] [STEP_TIMEOUT=2700] [R_IMAGE=scbench-r] scripts/run.sh <tool> <dataset>
+#   tool: scanpy | scanpy_scbix | cytearc | brisc | omicverse | bixverse_py | seurat_bpcells | seurat_standard | scrapper | bixverse
+# omicverse takes INPUT=h5ad (in memory) or INPUT=disk (streams the h5ad).
 # WARM=1 reconnects to the on-disk data the last cold run left in the scratch
 # volume (bixverse | bixverse_py | seurat_bpcells | cytearc only), so run the cold run first.
 # DATA_MOUNT=volume reads the input from a named volume inside the VM
@@ -24,6 +25,7 @@ case "$tool" in
   scanpy) image=scbench-py; cmd=(python /bench/pipelines/scanpy_pipeline.py /data /out) ;;
   scanpy_scbix) image=scbench-scbix; cmd=(python /bench/pipelines/scanpy_pipeline.py /data /out) ;;
   brisc)  image=scbench-brisc; cmd=(python /bench/pipelines/brisc_pipeline.py /data /out) ;;
+  omicverse) image=scbench-omicverse; cmd=(python /bench/pipelines/omicverse_pipeline.py /data /out) ;;
   bixverse_py)
     image=scbench-bixverse-py; script=bixverse_pipeline.py; [ "$warm" = 1 ] && script=bixverse_py_warm.py
     cmd=(python "/bench/pipelines/$script" /data /out /scratch) ;;

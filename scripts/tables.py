@@ -28,6 +28,8 @@ TOOL_STEPS = {
     "seurat": [s for s in STEPS if s not in ("cluster_fast", "tsne_quick")],
     "cytearc": [s for s in STEPS if s != "cluster_fast" and not s.startswith("tsne")],
     "brisc": [s for s in STEPS if s != "cluster_fast" and not s.startswith("tsne")],
+    # preprocess normalises and picks the HVGs in one call, timed as hvg
+    "omicverse": [s for s in STEPS if s not in ("normalise", "cluster_fast", "tsne_fft", "tsne_quick")],
 }
 # alternative takes on a step: listed, but not in the totals
 EXTRA = ("tsne", "cluster_fast")
@@ -52,6 +54,8 @@ COLUMNS = {
     "CyteArc mtx": ["cytearc"],
     "CyteArc h5ad": ["cytearc_h5ad"],
     "brisc h5ad": ["brisc_h5ad"],
+    "omicverse h5ad": ["omicverse_h5ad"],
+    "omicverse disk": ["omicverse_disk"],
 }
 # native macOS runs (scripts/run_native.sh): another environment and memory
 # metric (peak footprint), so they get their own tables
