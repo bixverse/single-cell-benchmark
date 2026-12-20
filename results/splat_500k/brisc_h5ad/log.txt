@@ -1,33 +1,33 @@
-brisc 0.2.6, BLAS: openblas
->>> load: 4.4 s <<<
+brisc 0.3.0, BLAS: openblas
+>>> load: 4.5 s <<<
 >>> qc: 0.1 s <<<
 >>> hvg: 0.3 s <<<
->>> normalise: 0.5 s <<<
->>> pca: 1.9 s <<<
->>> harmony: 1.0 s <<<
->>> knn_snn: 6.6 s <<<
->>> cluster: 0.8 s <<<
->>> umap: 137.2 s <<<
+>>> normalise: 0.2 s <<<
+>>> pca: 2.0 s <<<
+>>> harmony: 0.9 s <<<
+>>> knn_snn: 6.3 s <<<
+>>> cluster: 0.7 s <<<
+>>> umap: 3.1 s <<<
 >>> dge: 0.1 s <<<
-cells after QC: 482409, clusters: 19
+cells after QC: 482409, clusters: 17
 	Command being timed: "python /bench/pipelines/brisc_pipeline.py /data /out"
-	User time (seconds): 263.66
-	System time (seconds): 7.58
-	Percent of CPU this job got: 141%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:12.04
+	User time (seconds): 146.51
+	System time (seconds): 4.00
+	Percent of CPU this job got: 262%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:57.36
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 6521836
+	Maximum resident set size (kbytes): 6673240
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 32774
-	Minor (reclaiming a frame) page faults: 2185119
-	Voluntary context switches: 35292
-	Involuntary context switches: 2204
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1331085
+	Voluntary context switches: 34767
+	Involuntary context switches: 6092
 	Swaps: 0
 	File system inputs: 0
-	File system outputs: 8413856
+	File system outputs: 350054
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

@@ -1,0 +1,40 @@
+>>> load: 17.9 s <<<
+>>> qc: 3.0 s <<<
+>>> hvg: 14.6 s <<<
+>>> normalise: 0.0 s <<<
+>>> pca: 9.2 s <<<
+>>> harmony: 7.6 s <<<
+>>> knn_snn: 71.4 s <<<
+>>> cluster: 20.0 s <<<
+>>> umap: 60.6 s <<<
+2026-12-19 17:40:13.946 | INFO     | illico.asymptotic_wilcoxon:asymptotic_wilcoxon:464 - Found 12 unique groups (min size: 4559 cells; max size: 104896 cells), with reference group: None
+2026-12-19 17:40:13.946 | INFO     | illico.asymptotic_wilcoxon:asymptotic_wilcoxon:471 - Number of threads is limited when using Dask to avoid oversubscription. Never more than one concurrent thread will be loading data.
+  0%|          | 0.00/227k [00:00<?, ?it/s]  1%|▏         | 2.84k/227k [00:04<06:06, 612it/s]  3%|▎         | 5.69k/227k [00:08<05:23, 684it/s]  4%|▍         | 8.53k/227k [00:12<05:07, 710it/s]  5%|▌         | 11.4k/227k [00:15<04:55, 730it/s]  6%|▋         | 14.2k/227k [00:19<04:57, 716it/s]  8%|▊         | 17.1k/227k [00:24<04:56, 709it/s]  9%|▉         | 19.9k/227k [00:28<04:52, 708it/s] 10%|█         | 22.8k/227k [00:31<04:44, 720it/s] 11%|█▏        | 25.6k/227k [00:35<04:37, 726it/s] 13%|█▎        | 28.4k/227k [00:39<04:34, 723it/s] 14%|█▍        | 31.3k/227k [00:42<04:28, 729it/s] 15%|█▌        | 34.1k/227k [00:46<04:23, 731it/s] 16%|█▋        | 37.0k/227k [00:50<04:19, 734it/s] 18%|█▊        | 39.8k/227k [00:54<04:16, 731it/s] 19%|█▉        | 42.7k/227k [00:58<04:11, 734it/s] 20%|██        | 45.5k/227k [01:01<04:06, 737it/s] 21%|██▏       | 48.3k/227k [01:05<04:02, 737it/s] 23%|██▎       | 51.2k/227k [01:09<03:57, 741it/s] 24%|██▍       | 54.0k/227k [01:13<03:53, 740it/s] 25%|██▌       | 56.9k/227k [01:16<03:49, 742it/s] 26%|██▋       | 59.7k/227k [01:20<03:45, 744it/s] 28%|██▊       | 62.6k/227k [01:24<03:42, 738it/s] 29%|██▉       | 65.4k/227k [01:28<03:38, 740it/s] 30%|███       | 68.3k/227k [01:32<03:34, 741it/s] 31%|███▏      | 71.1k/227k [01:35<03:29, 745it/s] 33%|███▎      | 73.9k/227k [01:39<03:25, 746it/s] 34%|███▍      | 76.8k/227k [01:43<03:22, 744it/s] 35%|███▌      | 79.6k/227k [01:47<03:18, 743it/s] 36%|███▋      | 82.5k/227k [01:50<03:14, 745it/s] 38%|███▊      | 85.3k/227k [01:54<03:10, 745it/s] 39%|███▉      | 88.2k/227k [01:58<03:06, 745it/s] 40%|████      | 91.0k/227k [02:01<03:02, 747it/s] 41%|████▏     | 93.9k/227k [02:05<02:58, 748it/s] 43%|████▎     | 96.7k/227k [02:08<02:53, 750it/s] 44%|████▍     | 99.5k/227k [02:13<02:50, 748it/s] 45%|████▌     | 102k/227k [02:16<02:46, 750it/s]  46%|████▋     | 105k/227k [02:20<02:42, 750it/s] 48%|████▊     | 108k/227k [02:23<02:38, 751it/s] 49%|████▉     | 111k/227k [02:27<02:34, 753it/s] 50%|█████     | 114k/227k [02:31<02:30, 752it/s] 51%|█████▏    | 117k/227k [02:34<02:26, 753it/s] 53%|█████▎    | 119k/227k [02:38<02:22, 754it/s] 54%|█████▍    | 122k/227k [02:42<02:18, 755it/s] 55%|█████▌    | 125k/227k [02:45<02:15, 754it/s] 56%|█████▋    | 128k/227k [02:49<02:11, 755it/s] 58%|█████▊    | 131k/227k [02:53<02:07, 755it/s] 60%|██████    | 136k/227k [03:00<02:00, 755it/s] 63%|██████▎   | 142k/227k [03:08<01:52, 755it/s] 65%|██████▌   | 148k/227k [03:15<01:44, 756it/s] 68%|██████▊   | 153k/227k [03:23<01:37, 755it/s] 70%|███████   | 159k/227k [03:29<01:29, 759it/s] 73%|███████▎  | 165k/227k [03:37<01:22, 758it/s] 75%|███████▌  | 170k/227k [03:44<01:14, 759it/s] 78%|███████▊  | 176k/227k [03:52<01:07, 759it/s] 80%|████████  | 182k/227k [03:59<00:59, 759it/s] 83%|████████▎ | 187k/227k [04:07<00:52, 759it/s] 85%|████████▌ | 193k/227k [04:14<00:44, 759it/s] 88%|████████▊ | 199k/227k [04:21<00:37, 759it/s] 90%|█████████ | 204k/227k [04:29<00:29, 760it/s] 93%|█████████▎| 210k/227k [04:36<00:22, 760it/s] 95%|█████████▌| 216k/227k [04:44<00:14, 760it/s] 98%|█████████▊| 221k/227k [04:51<00:07, 759it/s]100%|██████████| 227k/227k [04:58<00:00, 761it/s]100%|██████████| 227k/227k [04:58<00:00, 761it/s]
+>>> dge: 313.2 s <<<
+>>> tsne_default: 1288.0 s <<<
+>>> tsne_fft: 151.4 s <<<
+cells after QC: 482409, clusters: 10
+	Command being timed: "python /bench/pipelines/scanpy_pipeline.py /data /out"
+	User time (seconds): 10159.47
+	System time (seconds): 280.00
+	Percent of CPU this job got: 514%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 33:50.81
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 16083012
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 18496976
+	Voluntary context switches: 4835688
+	Involuntary context switches: 236681
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 591620
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit=0

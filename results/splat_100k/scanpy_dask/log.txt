@@ -1,37 +1,37 @@
->>> load: 17.8 s <<<
->>> qc: 3.0 s <<<
->>> hvg: 13.0 s <<<
+>>> load: 17.2 s <<<
+>>> qc: 2.9 s <<<
+>>> hvg: 12.5 s <<<
 >>> normalise: 0.0 s <<<
->>> pca: 7.9 s <<<
->>> harmony: 6.3 s <<<
->>> knn_snn: 70.6 s <<<
->>> cluster: 2.9 s <<<
->>> umap: 13.1 s <<<
-2026-11-22 22:45:18.626 | INFO     | illico.asymptotic_wilcoxon:asymptotic_wilcoxon:464 - Found 12 unique groups (min size: 883 cells; max size: 20886 cells), with reference group: None
-2026-11-22 22:45:18.626 | INFO     | illico.asymptotic_wilcoxon:asymptotic_wilcoxon:471 - Number of threads is limited when using Dask to avoid oversubscription. Never more than one concurrent thread will be loading data.
-  0%|          | 0.00/223k [00:00<?, ?it/s]  1%|▏         | 2.80k/223k [00:03<04:25, 829it/s]  3%|▎         | 5.59k/223k [00:06<04:17, 845it/s]  4%|▍         | 8.39k/223k [00:09<04:11, 852it/s]  6%|▋         | 14.0k/223k [00:16<04:03, 857it/s]  9%|▉         | 19.6k/223k [00:22<03:57, 857it/s] 13%|█▎        | 27.9k/223k [00:32<03:46, 860it/s] 18%|█▊        | 39.1k/223k [00:45<03:34, 857it/s] 19%|█▉        | 41.8k/223k [00:48<03:31, 857it/s] 20%|██        | 44.6k/223k [00:52<03:28, 857it/s] 21%|██▏       | 47.4k/223k [00:55<03:24, 857it/s] 23%|██▎       | 50.2k/223k [00:58<03:21, 858it/s] 24%|██▍       | 53.0k/223k [01:01<03:17, 858it/s] 25%|██▌       | 55.8k/223k [01:04<03:14, 859it/s] 26%|██▋       | 58.5k/223k [01:08<03:11, 860it/s] 28%|██▊       | 61.3k/223k [01:11<03:07, 861it/s] 29%|██▉       | 64.1k/223k [01:14<03:04, 862it/s] 30%|███       | 66.9k/223k [01:17<03:00, 862it/s] 31%|███▏      | 69.7k/223k [01:20<02:57, 862it/s] 33%|███▎      | 72.5k/223k [01:24<02:54, 862it/s] 34%|███▍      | 75.3k/223k [01:27<02:50, 863it/s] 35%|███▌      | 78.0k/223k [01:30<02:47, 863it/s] 36%|███▋      | 80.8k/223k [01:33<02:44, 863it/s] 38%|███▊      | 83.6k/223k [01:36<02:41, 864it/s] 39%|███▉      | 86.4k/223k [01:39<02:37, 864it/s] 40%|████      | 89.2k/223k [01:43<02:34, 864it/s] 41%|████▏     | 92.0k/223k [01:46<02:31, 864it/s] 43%|████▎     | 94.7k/223k [01:49<02:28, 864it/s] 44%|████▍     | 97.5k/223k [01:52<02:24, 864it/s] 45%|████▌     | 100k/223k [01:56<02:21, 865it/s]  46%|████▋     | 103k/223k [01:59<02:18, 865it/s] 48%|████▊     | 106k/223k [02:02<02:15, 865it/s] 49%|████▉     | 109k/223k [02:05<02:11, 865it/s] 50%|█████     | 111k/223k [02:08<02:08, 865it/s] 51%|█████▏    | 114k/223k [02:12<02:05, 865it/s] 53%|█████▎    | 117k/223k [02:15<02:02, 865it/s] 54%|█████▍    | 120k/223k [02:18<01:59, 865it/s] 55%|█████▌    | 123k/223k [02:21<01:55, 865it/s] 56%|█████▋    | 125k/223k [02:24<01:52, 865it/s] 58%|█████▊    | 128k/223k [02:28<01:49, 865it/s] 59%|█████▉    | 131k/223k [02:31<01:46, 865it/s] 60%|██████    | 134k/223k [02:34<01:42, 865it/s] 61%|██████▏   | 136k/223k [02:37<01:39, 865it/s] 63%|██████▎   | 139k/223k [02:41<01:36, 865it/s] 64%|██████▍   | 142k/223k [02:44<01:33, 865it/s] 65%|██████▌   | 145k/223k [02:47<01:30, 865it/s] 66%|██████▋   | 148k/223k [02:50<01:26, 865it/s] 68%|██████▊   | 150k/223k [02:53<01:23, 865it/s] 69%|██████▉   | 153k/223k [02:57<01:20, 865it/s] 70%|███████   | 156k/223k [03:00<01:17, 865it/s] 71%|███████▏  | 159k/223k [03:03<01:13, 865it/s] 73%|███████▎  | 162k/223k [03:06<01:10, 865it/s] 74%|███████▍  | 164k/223k [03:09<01:07, 865it/s] 75%|███████▌  | 167k/223k [03:13<01:04, 865it/s] 76%|███████▋  | 170k/223k [03:16<01:01, 865it/s] 78%|███████▊  | 173k/223k [03:19<00:57, 865it/s] 79%|███████▉  | 175k/223k [03:22<00:54, 865it/s] 80%|████████  | 178k/223k [03:26<00:51, 865it/s] 81%|████████▏ | 181k/223k [03:29<00:48, 865it/s] 83%|████████▎ | 184k/223k [03:32<00:45, 865it/s] 84%|████████▍ | 187k/223k [03:35<00:41, 865it/s] 85%|████████▌ | 189k/223k [03:38<00:38, 866it/s] 86%|████████▋ | 192k/223k [03:42<00:35, 865it/s] 88%|████████▊ | 195k/223k [03:45<00:32, 865it/s] 89%|████████▉ | 198k/223k [03:48<00:28, 865it/s] 90%|█████████ | 201k/223k [03:51<00:25, 865it/s] 91%|█████████▏| 203k/223k [03:54<00:22, 865it/s] 93%|█████████▎| 206k/223k [03:58<00:19, 865it/s] 94%|█████████▍| 209k/223k [04:01<00:16, 865it/s] 95%|█████████▌| 212k/223k [04:04<00:12, 865it/s] 96%|█████████▋| 214k/223k [04:07<00:09, 865it/s] 98%|█████████▊| 217k/223k [04:11<00:06, 865it/s] 99%|█████████▉| 220k/223k [04:14<00:03, 865it/s]100%|██████████| 223k/223k [04:17<00:00, 865it/s]100%|██████████| 223k/223k [04:17<00:00, 865it/s]
->>> dge: 269.6 s <<<
->>> tsne_default: 146.0 s <<<
->>> tsne_fft: 35.1 s <<<
-cells after QC: 96342, clusters: 11
+>>> pca: 7.5 s <<<
+>>> harmony: 5.6 s <<<
+>>> knn_snn: 64.9 s <<<
+>>> cluster: 2.7 s <<<
+>>> umap: 12.6 s <<<
+2026-12-19 13:05:32.807 | INFO     | illico.asymptotic_wilcoxon:asymptotic_wilcoxon:464 - Found 12 unique groups (min size: 883 cells; max size: 20886 cells), with reference group: None
+2026-12-19 13:05:32.807 | INFO     | illico.asymptotic_wilcoxon:asymptotic_wilcoxon:471 - Number of threads is limited when using Dask to avoid oversubscription. Never more than one concurrent thread will be loading data.
+  0%|          | 0.00/223k [00:00<?, ?it/s]  1%|▏         | 2.80k/223k [00:03<04:19, 848it/s]  3%|▎         | 5.59k/223k [00:06<04:10, 868it/s]  4%|▍         | 8.39k/223k [00:09<04:05, 873it/s]  5%|▌         | 11.2k/223k [00:12<04:02, 873it/s]  6%|▋         | 14.0k/223k [00:15<03:58, 876it/s]  9%|▉         | 19.6k/223k [00:22<03:51, 880it/s] 11%|█▏        | 25.1k/223k [00:28<03:44, 879it/s] 15%|█▌        | 33.5k/223k [00:38<03:34, 881it/s] 19%|█▉        | 41.8k/223k [00:47<03:25, 881it/s] 23%|██▎       | 50.2k/223k [00:56<03:15, 882it/s] 26%|██▋       | 58.5k/223k [01:06<03:06, 882it/s] 30%|███       | 66.9k/223k [01:15<02:56, 883it/s] 34%|███▍      | 75.3k/223k [01:25<02:47, 883it/s] 38%|███▊      | 83.6k/223k [01:34<02:37, 882it/s] 41%|████▏     | 92.0k/223k [01:44<02:28, 882it/s] 45%|████▌     | 100k/223k [01:53<02:18, 883it/s]  49%|████▉     | 109k/223k [02:03<02:09, 883it/s] 53%|█████▎    | 117k/223k [02:12<01:59, 883it/s] 56%|█████▋    | 125k/223k [02:21<01:50, 883it/s] 60%|██████    | 134k/223k [02:31<01:40, 883it/s] 64%|██████▍   | 142k/223k [02:40<01:31, 883it/s] 68%|██████▊   | 150k/223k [02:50<01:21, 883it/s] 71%|███████▏  | 159k/223k [02:59<01:12, 883it/s] 75%|███████▌  | 167k/223k [03:09<01:03, 883it/s] 79%|███████▉  | 175k/223k [03:18<00:53, 884it/s] 83%|████████▎ | 184k/223k [03:28<00:44, 884it/s] 86%|████████▋ | 192k/223k [03:37<00:34, 884it/s] 90%|█████████ | 201k/223k [03:46<00:25, 884it/s] 94%|█████████▍| 209k/223k [03:56<00:15, 884it/s] 98%|█████████▊| 217k/223k [04:05<00:06, 883it/s]100%|██████████| 223k/223k [04:12<00:00, 884it/s]
+>>> dge: 264.1 s <<<
+>>> tsne_default: 143.4 s <<<
+>>> tsne_fft: 35.9 s <<<
+cells after QC: 96342, clusters: 10
 	Command being timed: "python /bench/pipelines/scanpy_pipeline.py /data /out"
-	User time (seconds): 1382.96
-	System time (seconds): 33.47
-	Percent of CPU this job got: 233%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:05.84
+	User time (seconds): 1363.97
+	System time (seconds): 24.45
+	Percent of CPU this job got: 235%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:48.96
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 5660784
+	Maximum resident set size (kbytes): 5911924
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 35
-	Minor (reclaiming a frame) page faults: 3237532
-	Voluntary context switches: 408919
-	Involuntary context switches: 20298
+	Major (requiring I/O) page faults: 4
+	Minor (reclaiming a frame) page faults: 3160220
+	Voluntary context switches: 404113
+	Involuntary context switches: 203832
 	Swaps: 0
-	File system inputs: 2088
-	File system outputs: 148216
+	File system inputs: 9264
+	File system outputs: 246035
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

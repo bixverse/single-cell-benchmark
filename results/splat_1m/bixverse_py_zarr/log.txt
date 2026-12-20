@@ -1,0 +1,118 @@
+bixverse 0.6.0, manifolds-rs 0.10.0, backend cpu
+Reading CSR h5ad: gene pass, then QC while writing the cells...
+  Gene pass: 19_021 / 19_273 genes in at least 5 cells, 2.54s
+  Processing 1_000_000 cells in batches of 8_192...
+  Processed 8_192 / 1_000_000 cells
+  Processed 106_496 / 1_000_000 cells
+  Processed 204_800 / 1_000_000 cells
+  Processed 303_104 / 1_000_000 cells
+  Processed 401_408 / 1_000_000 cells
+  Processed 499_712 / 1_000_000 cells
+  Processed 598_016 / 1_000_000 cells
+  Processed 696_320 / 1_000_000 cells
+  Processed 794_624 / 1_000_000 cells
+  Processed 892_928 / 1_000_000 cells
+  Processed 991_232 / 1_000_000 cells
+  Processed 1_000_000 / 1_000_000 cells
+  Writing complete in 6.49s
+  Genes passing QC: 19_021 / 19_273
+  Cells passing QC: 999_877 / 1_000_000
+Converting the cell-based data into the gene-based format.
+  Counted 1_072_761_768 non-zeros over 19_021 genes in 318.68ms; converting in 2 phase(s).
+  Phase 1/2: genes 0-17717, scatter 1.32s, compress + write 832.97ms
+  Phase 2/2: genes 17717-19021, scatter 283.08ms, compress + write 82.09ms
+  Conversion into gene-friendly format done: 2.84s
+>>> load: 14.1 s <<<
+>>> qc: 0.3 s <<<
+HVG (VST): 19_021 genes, 1 batches, 20 disk block(s)
+HVG (VST): Calculated gene statistics in 538.42ms
+HVG (VST): Fitted Loess in 1.32ms
+HVG (VST): Standardised variance in 196.71µs (24 gene(s) re-read for the clip)
+HVG (VST): Total run time -> 540.43ms
+>>> hvg: 0.6 s <<<
+Using sparse SVD solving on scaled data on 2000 HVG.
+Sparse PCA: Loaded in data in 430.18ms
+Sparse PCA: finished the data preparations in 29.82ms
+Sparse PCA: finished calculations in 1.55s
+Sparse PCA: total run time -> 2.03s
+>>> pca: 2.1 s <<<
+Auto-determined number of Harmony clusters: 100
+Harmony v2: 964_763 cells, 30 dims, 1 variable(s), 100 clusters
+  Variable 0: 24 levels
+ Initial data preparation done in 24.45ms
+Running initial k-means...
+Initial objective: 1420.3126
+
+=== Harmony v2 iteration 1 ===
+  Running k-means clustering...
+  Applying ridge regression correction...
+  Harmony objective: 1223.9097
+   Finished iteration in 225.52ms / Total runtime 1.09s
+
+=== Harmony v2 iteration 2 ===
+  Running k-means clustering...
+  Applying ridge regression correction...
+  Harmony objective: 729.3625
+   Finished iteration in 224.16ms / Total runtime 1.31s
+
+=== Harmony v2 iteration 3 ===
+  Running k-means clustering...
+  Applying ridge regression correction...
+  Harmony objective: 699.5137
+   Finished iteration in 226.22ms / Total runtime 1.54s
+
+=== Harmony v2 iteration 4 ===
+  Running k-means clustering...
+  Applying ridge regression correction...
+  Harmony objective: 687.3375
+   Finished iteration in 244.95ms / Total runtime 1.79s
+
+=== Harmony v2 iteration 5 ===
+  Running k-means clustering...
+  Applying ridge regression correction...
+  Harmony objective: 681.3766
+   Finished iteration in 225.27ms / Total runtime 2.01s
+
+Harmony v2 converged at iteration 5
+ Finished Harmony 2.01s
+>>> harmony: 2.2 s <<<
+Generating kNN data with nndescent method.
+Building NNDescent kNN graph ...
+... built NNDescent kNN graph in 5.67s
+Generated NNDescent graph: 5.80s
+Generating the snn graph.
+Added 0 edges to reconnect components that pruning cut off.
+Built the Snn { similarity: Jaccard, prune: 0.0625, rescue: true } graph: 1.64s
+>>> knn_snn: 7.6 s <<<
+>>> cluster: 3.5 s <<<
+>>> cluster_fast: 4.2 s <<<
+>>> umap: 5.5 s <<<
+>>> dge: 5.1 s <<<
+>>> tsne_default: 525.4 s <<<
+>>> tsne_fft: 138.8 s <<<
+>>> tsne_quick: 105.1 s <<<
+cells after QC: 964763, clusters: 13, fast clusters: 11 (res 1), 18 (res 2)
+	Command being timed: "python /bench/pipelines/bixverse_pipeline.py /data /out /scratch"
+	User time (seconds): 6026.69
+	System time (seconds): 20.36
+	Percent of CPU this job got: 674%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:56.08
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 9974864
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 1295832
+	Voluntary context switches: 784168
+	Involuntary context switches: 83124
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 6644646
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit=0

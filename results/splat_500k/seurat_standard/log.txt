@@ -1,25 +1,25 @@
->>> load: 222.7 s <<<
->>> qc: 12.8 s <<<
->>> normalise: 0.9 s <<<
->>> hvg: 22.5 s <<<
+>>> load: 182.7 s <<<
+>>> qc: 8.7 s <<<
+>>> normalise: 0.7 s <<<
+>>> hvg: 15.4 s <<<
 Command terminated by signal 9
 	Command being timed: "Rscript /bench/pipelines/seurat_standard.R /data /out /scratch"
-	User time (seconds): 238.05
-	System time (seconds): 54.90
-	Percent of CPU this job got: 108%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:29.38
+	User time (seconds): 212.70
+	System time (seconds): 18.67
+	Percent of CPU this job got: 107%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:35.78
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 25133204
+	Maximum resident set size (kbytes): 25131192
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 84381
-	Minor (reclaiming a frame) page faults: 35935306
-	Voluntary context switches: 88826
-	Involuntary context switches: 61294
+	Major (requiring I/O) page faults: 89920
+	Minor (reclaiming a frame) page faults: 1428449
+	Voluntary context switches: 177563
+	Involuntary context switches: 14175
 	Swaps: 0
-	File system inputs: 1376496
+	File system inputs: 1746128
 	File system outputs: 0
 	Socket messages sent: 0
 	Socket messages received: 0

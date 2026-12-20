@@ -1,37 +1,37 @@
->>> load: 4.4 s <<<
+>>> load: 4.1 s <<<
 >>> qc: 0.7 s <<<
->>> hvg: 4.0 s <<<
+>>> hvg: 3.6 s <<<
 >>> normalise: 0.0 s <<<
->>> pca: 3.5 s <<<
->>> harmony: 6.0 s <<<
->>> knn_snn: 67.6 s <<<
->>> cluster: 3.0 s <<<
->>> umap: 13.5 s <<<
-2026-12-16 15:25:27.150 | INFO     | illico.asymptotic_wilcoxon:asymptotic_wilcoxon:464 - Found 12 unique groups (min size: 883 cells; max size: 20886 cells), with reference group: None
-2026-12-16 15:25:27.150 | INFO     | illico.asymptotic_wilcoxon:asymptotic_wilcoxon:471 - Number of threads is limited when using Dask to avoid oversubscription. Never more than one concurrent thread will be loading data.
-  0%|          | 0.00/223k [00:00<?, ?it/s]  1%|          | 2.78k/223k [00:01<01:34, 2.33kit/s]  3%|▎         | 5.58k/223k [00:02<01:26, 2.50kit/s]  4%|▍         | 8.38k/223k [00:03<01:31, 2.35kit/s]  5%|▌         | 11.2k/223k [00:04<01:29, 2.36kit/s]  6%|▋         | 14.0k/223k [00:05<01:26, 2.41kit/s]  8%|▊         | 16.8k/223k [00:06<01:24, 2.44kit/s]  9%|▉         | 19.6k/223k [00:07<01:22, 2.47kit/s] 10%|█         | 22.4k/223k [00:08<01:20, 2.49kit/s] 13%|█▎        | 27.9k/223k [00:10<01:16, 2.54kit/s] 15%|█▌        | 33.5k/223k [00:13<01:13, 2.57kit/s] 18%|█▊        | 39.1k/223k [00:15<01:10, 2.60kit/s] 20%|██        | 44.6k/223k [00:17<01:08, 2.62kit/s] 23%|██▎       | 50.2k/223k [00:19<01:05, 2.63kit/s] 25%|██▌       | 55.8k/223k [00:21<01:03, 2.64kit/s] 28%|██▊       | 61.3k/223k [00:23<01:00, 2.65kit/s] 30%|███       | 66.9k/223k [00:25<00:58, 2.66kit/s] 33%|███▎      | 72.5k/223k [00:27<00:56, 2.67kit/s] 35%|███▌      | 78.0k/223k [00:29<00:54, 2.66kit/s] 38%|███▊      | 83.6k/223k [00:31<00:52, 2.66kit/s] 40%|████      | 89.2k/223k [00:33<00:50, 2.67kit/s] 43%|████▎     | 94.7k/223k [00:35<00:47, 2.68kit/s] 45%|████▌     | 100k/223k [00:37<00:45, 2.68kit/s]  48%|████▊     | 106k/223k [00:39<00:43, 2.68kit/s] 50%|█████     | 111k/223k [00:41<00:41, 2.68kit/s] 53%|█████▎    | 117k/223k [00:43<00:39, 2.69kit/s] 55%|█████▌    | 123k/223k [00:45<00:37, 2.67kit/s] 58%|█████▊    | 128k/223k [00:47<00:35, 2.68kit/s] 60%|██████    | 134k/223k [00:49<00:33, 2.68kit/s] 63%|██████▎   | 139k/223k [00:51<00:31, 2.68kit/s] 65%|██████▌   | 145k/223k [00:53<00:29, 2.69kit/s] 68%|██████▊   | 150k/223k [00:56<00:26, 2.69kit/s] 70%|███████   | 156k/223k [00:58<00:24, 2.69kit/s] 73%|███████▎  | 162k/223k [01:00<00:22, 2.69kit/s] 75%|███████▌  | 167k/223k [01:02<00:20, 2.69kit/s] 78%|███████▊  | 173k/223k [01:04<00:18, 2.70kit/s] 80%|████████  | 178k/223k [01:06<00:16, 2.69kit/s] 83%|████████▎ | 184k/223k [01:08<00:14, 2.70kit/s] 85%|████████▌ | 189k/223k [01:10<00:12, 2.70kit/s] 88%|████████▊ | 195k/223k [01:12<00:10, 2.70kit/s] 90%|█████████ | 201k/223k [01:14<00:08, 2.70kit/s] 93%|█████████▎| 206k/223k [01:16<00:06, 2.70kit/s] 95%|█████████▌| 212k/223k [01:18<00:04, 2.70kit/s] 98%|█████████▊| 217k/223k [01:20<00:02, 2.70kit/s]100%|██████████| 223k/223k [01:22<00:00, 2.70kit/s]100%|██████████| 223k/223k [01:22<00:00, 2.70kit/s]
->>> dge: 90.6 s <<<
->>> tsne_default: 148.9 s <<<
->>> tsne_fft: 35.9 s <<<
+>>> pca: 3.1 s <<<
+>>> harmony: 5.7 s <<<
+>>> knn_snn: 65.5 s <<<
+>>> cluster: 2.8 s <<<
+>>> umap: 13.2 s <<<
+2026-12-19 13:17:04.289 | INFO     | illico.asymptotic_wilcoxon:asymptotic_wilcoxon:464 - Found 12 unique groups (min size: 883 cells; max size: 20886 cells), with reference group: None
+2026-12-19 13:17:04.290 | INFO     | illico.asymptotic_wilcoxon:asymptotic_wilcoxon:471 - Number of threads is limited when using Dask to avoid oversubscription. Never more than one concurrent thread will be loading data.
+  0%|          | 0.00/223k [00:00<?, ?it/s]  1%|▏         | 2.80k/223k [00:01<01:24, 2.59kit/s]  3%|▎         | 5.59k/223k [00:02<01:19, 2.72kit/s]  4%|▍         | 8.39k/223k [00:03<01:18, 2.75kit/s]  6%|▋         | 14.0k/223k [00:05<01:19, 2.62kit/s]  9%|▉         | 19.6k/223k [00:07<01:15, 2.68kit/s] 13%|█▎        | 27.9k/223k [00:10<01:10, 2.75kit/s] 18%|█▊        | 39.1k/223k [00:13<01:05, 2.79kit/s] 23%|██▎       | 50.2k/223k [00:17<01:01, 2.82kit/s] 28%|██▊       | 61.3k/223k [00:21<00:56, 2.84kit/s] 33%|███▎      | 72.5k/223k [00:25<00:52, 2.85kit/s] 38%|███▊      | 83.6k/223k [00:29<00:48, 2.85kit/s] 43%|████▎     | 94.7k/223k [00:33<00:45, 2.83kit/s] 48%|████▊     | 106k/223k [00:37<00:41, 2.83kit/s]  53%|█████▎    | 117k/223k [00:41<00:37, 2.84kit/s] 58%|█████▊    | 128k/223k [00:45<00:33, 2.84kit/s] 63%|██████▎   | 139k/223k [00:49<00:29, 2.84kit/s] 68%|██████▊   | 150k/223k [00:52<00:25, 2.84kit/s] 73%|███████▎  | 162k/223k [00:56<00:21, 2.84kit/s] 78%|███████▊  | 173k/223k [01:01<00:17, 2.83kit/s] 83%|████████▎ | 184k/223k [01:04<00:13, 2.83kit/s] 88%|████████▊ | 195k/223k [01:08<00:09, 2.84kit/s] 93%|█████████▎| 206k/223k [01:12<00:05, 2.83kit/s] 98%|█████████▊| 217k/223k [01:16<00:01, 2.83kit/s]100%|██████████| 223k/223k [01:18<00:00, 2.84kit/s]
+>>> dge: 86.0 s <<<
+>>> tsne_default: 160.1 s <<<
+>>> tsne_fft: 36.0 s <<<
 cells after QC: 96342, clusters: 10
 	Command being timed: "python /bench/pipelines/scanpy_pipeline.py /data /out"
-	User time (seconds): 1243.15
-	System time (seconds): 53.72
-	Percent of CPU this job got: 325%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:38.46
+	User time (seconds): 1234.54
+	System time (seconds): 37.60
+	Percent of CPU this job got: 317%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:40.26
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 5416344
+	Maximum resident set size (kbytes): 5388104
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 2
-	Minor (reclaiming a frame) page faults: 3428782
-	Voluntary context switches: 1104154
-	Involuntary context switches: 26366
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3239965
+	Voluntary context switches: 1010915
+	Involuntary context switches: 21149
 	Swaps: 0
 	File system inputs: 0
-	File system outputs: 148240
+	File system outputs: 246070
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0
