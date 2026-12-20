@@ -71,9 +71,13 @@ with step("hvg"):
     adata = ov.pp.preprocess(adata, mode="shiftlog|pearson", n_HVGs=2000, identify_robust=False)
 
 with step("pca"):
-    # the tutorials subset to the HVGs before scale, but COSG then only ranks
-    # those. Keeping the scaled layer implicit gives the same PCA on all genes
-    ov.pp.scale(adata, use_implicit_centering=True)
+    # the tutorials' route: everything but the markers runs on the HVG subset.
+    # COSG would only rank those 2,000 genes, so it gets the full object
+    full = adata
+    adata = adata[:, adata.var["highly_variable_features"].to_numpy(dtype=bool)].copy()
+    # anndataoom-fast 0.1.6 crashes scaling a disk-backed gene subset, which is
+    # what the disk tutorial does, so that call takes the Python backend
+    ov.pp.scale(adata, backend="python" if STORAGE == "disk" else None)
     ov.pp.pca(adata, layer="scaled", n_pcs=30)
 
 with step("harmony"):
@@ -91,9 +95,7 @@ with step("umap"):
 # COSG is find_markers' default and the only method that streams from disk.
 # DGE_METHOD=wilcoxon runs its port of Scanpy's test instead
 with step("dge"):
-    ov.single.find_markers(
-        adata, groupby=DGE_COL, method=os.environ.get("DGE_METHOD") or "cosg", n_genes=adata.n_vars
-    )
+    ov.single.find_markers(full, groupby=DGE_COL, method=os.environ.get("DGE_METHOD") or "cosg", n_genes=full.n_vars)
 
 ids = pl.Series("cell_id", np.asarray(adata.obs_names, dtype=str))
 clusters = pl.Series("leiden", np.asarray(adata.obs["leiden"], dtype=str))
@@ -109,7 +111,7 @@ def write_emb(name, key):
 
 # all score.py inputs before the tSNE step, so a tSNE timeout only loses its rows
 if TRUTH:
-    res = adata.uns["rank_genes_groups"]
+    res = full.uns["rank_genes_groups"]
     # a DataFrame from COSG, a record array from the tests
     groups = res["names"].dtype.names if isinstance(res["names"], np.ndarray) else list(res["names"].columns)
     pl.concat(
@@ -122,7 +124,7 @@ if TRUTH:
         )
         for g in groups
     ).write_csv(out / "markers.csv")
-    hvg = np.asarray(adata.var_names, dtype=str)[adata.var["highly_variable"].to_numpy(dtype=bool)]
+    hvg = np.asarray(adata.var_names, dtype=str)
     pl.DataFrame({"gene": hvg}).write_csv(out / "hvg.csv")
     for name, key in [("pca", "X_pca"), ("harmony", "X_pca_harmony"), ("umap", "X_umap")]:
         write_emb(name, key)

@@ -144,6 +144,10 @@ before the import:
 export OMICVERSE_DISABLE_ANALYTICS=1
 ```
 
+That only works from 2.5.0: earlier releases don't know the variable. We've
+reported it in
+[omicverse#1139](https://github.com/omicverse/omicverse/issues/1139).
+
 `docker/omicverse.Dockerfile` sets it, so the benchmark runs don't send
 anything.
 
