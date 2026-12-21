@@ -201,7 +201,7 @@ with the call you'd use instead. The pipelines are in `pipelines/`.
 ## Docs
 
 - [Results up to 1M](docs/results_1m.md): per-step tables, memory heatmaps
-  and quality scores for every size, the same-input Harmony comparison, the
+  and quality scores for every size, the
   native GPU runs, and what they show.
 - [Results at 10M](docs/results_10m.md): the Parse 10M PBMC run, in progress.
 - [Methods](docs/methods.md): setup, versions, the simulation, workflow

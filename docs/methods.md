@@ -359,19 +359,6 @@ Probe ARI from a single Leiden run swings by up to 0.1 on near-identical
 embeddings, as does native ARI between Seurat standard and BPCells, which run
 the same code. Purity and batch mixing are the stable scores.
 
-## Same-input Harmony
-
-`scripts/harmony_bench/` times Harmony on its own: every implementation gets
-the same input, bixverse's 30 PC PCA of the 100k and 1M simulations plus
-the true batch labels. Each run is its own process, 8 threads (Rayon for
-bixverse, `ncores = 8` for harmonypy), native, 3 repeats. The time covers the
-Harmony call only; extra memory is the peak RSS over a load-only run.
-bixverse v1 (`rs_harmony`), v2 (`rs_harmony_v2`) and the GPU path
-(`rs_harmony_v2_gpu`) are called with the same preprocessing as their
-wrappers. Defaults throughout; v2 at harmonypy's `block_size = 0.05` is a
-matched extra. The outputs go through `score.py` and a kNN overlap against
-harmonypy.
-
 ## Caveats
 
 - **Written by bixverse's author.** The harness, the parameter choices and
@@ -402,9 +389,8 @@ harmonypy.
   keep well-expressed genes (scrapper) see more of Splat's per-gene
   batch effect, as well as more of the group signal.
 - **GPU and MLX keep less of the rare group at 1M.** Harmony rare purity
-  on the GPU rows is about 0.23 against 0.29 on the CPU at 1M, and Harmony
-  itself is not the cause (same-input comparison); which step is, is not
-  checked.
+  on the GPU rows is about 0.23 against 0.29 on the CPU at 1M. Which step
+  causes it is not checked.
 - **Cluster counts flip between 11, 12 and 13.** Across rows and reruns with
   the same embedding quality, Leiden returns a different count, and ARI moves
   with it (about 0.87 with 12 clusters against 0.79 with 13 at 1M; 0.98 with
@@ -497,8 +483,7 @@ harmonypy.
 - **Harmony is not one implementation.** Seurat runs the R harmony package
   (with `project.dim = TRUE`), Scanpy harmonypy, scrapper, bixverse,
   CyteArc and brisc their own, omicverse a bundled port of an older harmonypy.
-  On omicverse's disk row it takes 70% to 76% of the time without tSNE. The
-  same-input comparison covers bixverse and harmonypy only.
+  On omicverse's disk row it takes 70% to 76% of the time without tSNE.
 - **Per-step times of the lazy rows shift work between steps.** Scanpy Dask,
   BPCells, CyteArc and omicverse defer computation, so a step can pay for work
   queued earlier. Compare their totals, not single steps.
@@ -558,14 +543,6 @@ WARM=1 scripts/run.sh bixverse parse_100k          # or seurat_bpcells, cytearc
 
 uv run scripts/tables.py results
 uv run scripts/score.py results/splat_100k data/splat_100k   # writes quality.csv
-
-# same-input Harmony
-uv venv scripts/harmony_bench/.venv && uv pip install --python scripts/harmony_bench/.venv/bin/python harmonypy==2.1.0 pandas
-uv run scripts/harmony_bench/prep.py results/harmony_bench
-bash scripts/harmony_bench/drive.sh
-uv run scripts/harmony_bench/summarise.py stage
-uv run scripts/score.py results/harmony_bench/score_splat_100k data/splat_100k   # and score_splat_1m
-uv run scripts/harmony_bench/summarise.py report
 
 # figures in docs/figures (ggplot2, patchwork)
 uv run scripts/tables.py --long results > docs/figures/results_long.csv

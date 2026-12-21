@@ -178,30 +178,6 @@ score inputs are written. Definitions in [methods](methods.md#quality-scores).
 | brisc | 39 | 0.877 | 0.932 | 0.336 | - | - | 0.436 | 0.974 | 0.358 | 0.975 | 0.979 | - | - | 0.336 | 0.987 |
 | brisc hogwild | 39 | 0.877 | 0.932 | 0.336 | - | - | 0.436 | 0.974 | 0.358 | 0.975 | 0.980 | - | - | 0.336 | 0.987 |
 
-### Harmony on the same input (old stack)
-
-Measured with bixverse 0.8.4 and bixverse.gpu 0.6.2; not rerun on 0.9.0.
-
-bixverse's PCA (30 PCs) and the true batch labels for every
-implementation, native, 8 threads, median of 3 runs. Extra GB is peak RSS over
-a load-only run. kNN overlap is the share of the 15 nearest neighbours each
-cell keeps against harmonypy; purity, rare purity and batch mix as in the
-quality tables. The input PCA scores purity 0.964, rare purity 0.516 and batch
-mix 0.156 at 1M (0.965, 0.487, 0.183 at 100k).
-
-| implementation | 100k s | 1M s | 100k extra GB | 1M extra GB | kNN overlap 100k / 1M | purity 1M | rare purity 1M | batch mix 1M |
-|---|---|---|---|---|---|---|---|---|
-| bixverse v2 | **0.24** | 2.11 | 0.27 | 2.50 | 0.966 / 0.971 | 0.969 | 0.292 | 0.982 |
-| bixverse v2, `block_size = 0.05` | 0.29 | 2.28 | 0.27 | 2.56 | 0.966 / 0.971 | 0.969 | 0.292 | 0.982 |
-| bixverse GPU (wgpu) | 0.30 | 1.66 | 0.25 | 1.71 | 0.967 / 0.969 | 0.969 | 0.291 | 0.982 |
-| bixverse MLX | 0.25 | **1.00** | 0.20 | 1.35 | 0.967 / 0.971 | 0.969 | 0.292 | 0.982 |
-| bixverse v1 | 0.38 | 3.33 | 0.26 | 2.47 | 0.753 / 0.712 | 0.966 | 0.256 | 1.005 |
-| harmonypy 2.1.0 | 0.44 | 4.16 | 0.15 | 1.44 | 1 / 1 | 0.968 | 0.282 | 0.982 |
-
-Inside the current pipeline (Docker, bixverse 0.9.0) `harmony_sc` takes 0.7 s
-at 100k, 1.6 s at 500k and 3.0 s at 1M; the gap to the standalone numbers is
-the R wrapper plus the VM, not split further.
-
 ### What it shows
 
 - **bixverse and brisc are in a league of their own.** From h5ad without
