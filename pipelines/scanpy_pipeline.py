@@ -38,6 +38,11 @@ def step(name):
 INPUT = os.environ.get("INPUT", "mtx")
 # dask_zarr: the dask path over DGE.zarr instead of DGE.h5ad
 DASK = INPUT in ("dask", "dask_zarr")
+# scbix (scbench-scbix image) swaps in ann-search NNDescent for the kNN,
+# manifolds-rs UMAP and tSNE, and its Wilcoxon DGE; every other step is Scanpy's
+SCBIX = os.environ.get("SCBIX") == "1"
+if SCBIX:
+    import scbix as sb
 # simulated data: DGE on the true groups, plus the outputs score.py needs.
 # Real data: DGE one-vs-rest over samples, a workload that is the same for
 # every tool, unlike their clusters.
@@ -122,19 +127,30 @@ with step("harmony"):
     sc.pp.harmony_integrate(adata, "obs.sample")
 
 with step("knn_snn"):
-    sc.pp.neighbors(adata, n_neighbors=15, use="obsm.pca_harmony")
+    if SCBIX:
+        sc.pp.neighbors(
+            adata, use="obsm.pca_harmony", transformer=sb.knn.NNDescentIndex(n_neighbors=15)
+        )
+    else:
+        sc.pp.neighbors(adata, n_neighbors=15, use="obsm.pca_harmony")
 
 with step("cluster"):
     sc.tl.leiden(adata, resolution=1.0, n_iterations=2)
 
 with step("umap"):
-    sc.tl.umap(adata)
+    if SCBIX:
+        sb.tl.umap(adata, key_added="umap")
+    else:
+        sc.tl.umap(adata)
 
 # the preset's illico wilcoxon, which also runs on dask (the legacy one does not)
 dge_method = os.environ.get("DGE_METHOD")
 with step("dge"):
     kw = {"method": dge_method} if dge_method else {}
-    sc.tl.rank_genes_groups(adata, f"obs.{DGE_COL}", n_genes=adata.n_vars, **kw)
+    if SCBIX:
+        sb.tl.rank_genes_groups(adata, DGE_COL, n_genes=adata.n_vars)
+    else:
+        sc.tl.rank_genes_groups(adata, f"obs.{DGE_COL}", n_genes=adata.n_vars, **kw)
 
 
 def write_emb(name, key):
@@ -157,14 +173,21 @@ if TRUTH:
         write_emb(name, key)
 
 with step("tsne_default"):
-    sc.tl.tsne(adata, use="obsm.pca_harmony", perplexity=30, n_jobs=THREADS)
+    if SCBIX:
+        # same engine and settings as bixverse-py's tsne_default
+        sb.tl.tsne(adata, use_rep="pca_harmony", approx="barnes_hut", ann="kmknn", key_added="tsne")
+    else:
+        sc.tl.tsne(adata, use="obsm.pca_harmony", perplexity=30, n_jobs=THREADS)
 if TRUTH:
     write_emb("tsne", "tsne")
 
 with step("tsne_fft"):
-    emb = TSNE(perplexity=30, negative_gradient_method="fft", n_jobs=THREADS, random_state=42).fit(
-        adata.obsm["pca_harmony"]
-    )
-    adata.obsm["tsne_fft"] = np.asarray(emb)
+    if SCBIX:
+        sb.tl.tsne(adata, use_rep="pca_harmony", approx="fft_3k", ann="kmknn", key_added="tsne_fft")
+    else:
+        emb = TSNE(
+            perplexity=30, negative_gradient_method="fft", n_jobs=THREADS, random_state=42
+        ).fit(adata.obsm["pca_harmony"])
+        adata.obsm["tsne_fft"] = np.asarray(emb)
 
 print(f"cells after QC: {adata.n_obs}, clusters: {adata.obs['leiden'].nunique()}")
