@@ -163,13 +163,13 @@ Every row, PBMC and simulation, runs on the same stack.
 | framework | versions |
 |---|---|
 | bixverse | bixverse 0.9.0 (`feat-bixverse-rs-updates` 8a64c261a, bixverse-r crates 0.10.1), manifoldsR 0.6.0 (r-universe) |
-| bixverse-py | bixverse 0.5.1 (PyPI), manifolds-rs 0.8.0 (tag `py-v0.8.0` c60cea2), Python 3.12 |
+| bixverse-py | bixverse 0.6.1 (PyPI), manifolds-rs 0.10.0 (tag `py-v0.10.0` 57b6ec6, built from source), Python 3.12 |
 | bixverse GPU / MLX (native) | bixverse 0.8.4, bixverse.gpu 0.6.2 (`remove-igraph` b36befe), manifoldsR 0.5.0; not rerun yet |
 | Scanpy | 1.12.5 (anndata 0.13.4, dask 2026.8.0, harmonypy 2.1.0, umap-learn 0.5.12, pynndescent 0.7.0, numba 0.68.1, openTSNE 1.0.4, scikit-learn 1.9.1) |
 | scrapper | 1.6.3 |
 | Seurat | 6.0.0 (SeuratObject 5.4.0, BPCells 0.3.1, harmony 2.0.5, presto 1.1.0, uwot 0.2.5) |
 | CyteArc | 1.3.0 (PyPI), Python 3.13 |
-| brisc | 0.2.5 (PyPI), Python 3.12, OpenBLAS |
+| brisc | 0.3.0 (PyPI), Python 3.12, OpenBLAS |
 | omicverse | 2.5.0 (anndataoom 0.1.9, anndataoom-fast 0.1.6), Python 3.12 |
 
 bixverse (R) is built from a `git archive` of the commit in the table
@@ -259,10 +259,7 @@ scrapper's batch correction via `block =` plus MNN, Seurat's sketching.
      with one.
 9. **umap**: defaults. CyteArc's step includes its k-means initialisation
    (`embeddings.initialization`) on the Harmony coordinates, as its recipe does.
-   brisc's default optimiser is single-threaded (`hogwild = False`). The
-   `brisc h5ad hogwild` column (`BRISC_HOGWILD=1`) switches on its
-   multi-threaded Hogwild optimiser, which brisc documents as not
-   reproducible between runs. A column of its own, totals included.
+   brisc's default follows umap-learn 0.6: Adam, on all 8 threads.
    omicverse's default is a multi-threaded C++ port of umap-learn's.
 10. **dge**: one-vs-rest markers, each framework's default test: bixverse
     `find_all_markers_sc` (Wilcoxon, `min_prop = 0.05`; `find_all_markers`
@@ -491,14 +488,12 @@ harmonypy.
   rates are not matched; `sc.tl.tsne` hard-codes `learning_rate = 1000`.
 - **UMAP settings are each framework's own.** Epochs, optimiser and graph
   weights are not matched.
-- **UMAP optimisation is single-threaded outside bixverse and omicverse.**
+- **UMAP optimisation is single-threaded outside bixverse, omicverse and brisc.**
   umap-learn under Scanpy, uwot under Seurat (`n_sgd_threads = 0`) and scrapper's `runUmap`
   (`parallel.optimization = FALSE`) run the SGD on one thread by default;
-  bixverse's default optimiser (`adam_parallel`) uses all 8. CyteArc's
-  `embeddings.umap` and brisc's `umap` default to one thread as well. This
-  favours bixverse and omicverse. Only brisc gets an extra parallel column (Hogwild); at
-  100k it cut UMAP from 27.2 to 5.6 s and at 1M from 278 to 64 s (one run
-  each). The other four stay on one thread.
+  bixverse's default optimiser (`adam_parallel`) and brisc's Adam use all 8.
+  CyteArc's `embeddings.umap` defaults to one thread as well. This favours
+  bixverse, omicverse and brisc.
 - **Harmony is not one implementation.** Seurat runs the R harmony package
   (with `project.dim = TRUE`), Scanpy harmonypy, scrapper, bixverse,
   CyteArc and brisc their own, omicverse a bundled port of an older harmonypy.
@@ -557,7 +552,6 @@ BACKEND=cpu BIX_KNN=nndescent [BIX_TSNE_KNN=ivf] scripts/run_native.sh <dataset>
 LOAD_ONLY=1 TAG=disk scripts/run.sh bixverse <dataset>   # on-disk store only
 INPUT=h5ad TAG=h5ad scripts/run.sh brisc <dataset>
 INPUT=disk TAG=disk scripts/run.sh omicverse <dataset>   # streams the h5ad; INPUT=h5ad TAG=h5ad reads it into memory
-BRISC_HOGWILD=1 INPUT=h5ad TAG=h5ad_hogwild scripts/run.sh brisc <dataset>   # multi-threaded UMAP
 
 # warm start: reconnect to what the last cold run left in the scratch volume
 WARM=1 scripts/run.sh bixverse parse_100k          # or seurat_bpcells, cytearc
