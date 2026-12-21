@@ -30,7 +30,7 @@ grid_col <- "#e4e3df"
 
 column_order <- c(
   "bixverse mtx", "bixverse h5ad", "bixverse-py mtx", "bixverse-py h5ad", "bixverse-py zarr",
-  "Scanpy mtx", "Scanpy h5ad", "Scanpy zarr", "Scanpy dask", "Scanpy dask zarr",
+  "Scanpy mtx", "Scanpy h5ad", "Scanpy zarr", "Scanpy dask", "Scanpy dask zarr", "Scanpy scbix h5ad",
   "scrapper mtx", "scrapper h5ad",
   "Seurat std mtx", "Seurat std h5ad", "Seurat BPCells",
   "CyteArc mtx", "CyteArc h5ad", "brisc h5ad",

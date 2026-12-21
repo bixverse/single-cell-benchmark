@@ -46,6 +46,7 @@ COLUMNS = {
     "Scanpy zarr": ["scanpy_zarr"],
     "Scanpy dask": ["scanpy_dask"],
     "Scanpy dask zarr": ["scanpy_dask_zarr"],
+    "Scanpy scbix h5ad": ["scanpy_scbix_h5ad"],
     "scrapper mtx": ["scrapper"],
     "scrapper h5ad": ["scrapper_h5ad"],
     "Seurat std mtx": ["seurat_standard"],
