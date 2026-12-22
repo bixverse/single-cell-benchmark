@@ -2,17 +2,17 @@
 
 ## R bixverse refresh
 
-The R bixverse rows predate the current R packages and are shown as an old
-stack until rerun. Every other row is current.
+The R bixverse rows are out of the results until the R packages are
+refreshed. Their last runs (Docker 2026-11-12 on bixverse 0.9.0; native CPU,
+wgpu and MLX 2026-10-28 on bixverse 0.8.4 and bixverse.gpu 0.6.2) are in the
+git history.
 
-- R bixverse in Docker (`bixverse` mtx and h5ad, `bixverse_warm`): last run
-  2026-11-12 (bixverse 0.9.0, manifoldsR 0.6.0), all six data sets. The warm
-  start figure uses these rows.
-- R bixverse native, wgpu and MLX (`bixverse_native`, `bixverse_gpu`,
-  `bixverse_mlx`): last run 2026-10-28 (bixverse 0.8.4, bixverse.gpu 0.6.2),
-  all six data sets. The native figures already show the bixverse-py rows.
-- Then: rescore the simulation (`score.py`), `tables.py`, `plots.R`, and the
-  R rows and "old stack" notes in the README, results and methods.
+- Rerun `bixverse` (mtx, h5ad) and its warm start in Docker on all six data
+  sets, and `scripts/run_native.sh` with the R backend on the simulation.
+- Add their columns back to `COLUMNS`, `NATIVE` and `WARM` in
+  `scripts/tables.py` and to the column order in `scripts/plots.R`.
+- Rescore the simulation (`score.py`), regenerate the figures, and add the
+  rows to the README, results and methods.
 
 ## 10M
 

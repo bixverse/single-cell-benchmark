@@ -15,9 +15,7 @@
   memory is the process's peak footprint from `/usr/bin/time -l`: dirty
   anonymous and compressed memory plus the process's Metal allocations, but
   not clean file-backed pages, so like cgroup anon it does not charge the
-  mapped bixverse store. It is not the same metric as cgroup anon. The R
-  native rows (bixverse.gpu) are an older stack, kept in the tables until
-  the R refresh.
+  mapped bixverse store. It is not the same metric as cgroup anon.
 - **MLX**: experimental, and not what a user gets from a plain install. The
   MLX backend is opt-in at build time: it needs mlx-c installed as a system
   library (`brew install mlx-c`, here mlx-c 0.7.0 against MLX 0.32.3) and
@@ -61,9 +59,10 @@
   pipeline, UMAP with `randomised = False` as manifoldsR's default. Its own
   image (`docker/bixverse-py.Dockerfile`, Python 3.12): bixverse from the
   PyPI wheel; manifolds-rs built from source, because its manylinux2014
-  aarch64 wheel fails to import (undefined symbol `vaddvq_f32`). The R rows
-  are an older stack (see Versions), so the gap between R and Python is
-  stack age, not R against Python.
+  aarch64 wheel fails to import (undefined symbol `vaddvq_f32`).
+- **bixverse in R** (`pipelines/bixverse.R`, `bixverse_gpu.R`) stays in the
+  harness but has no rows until the R packages are refreshed and rerun
+  ([todo](todo.md)).
 - **Scanpy + scbix**: Scanpy with four steps swapped for
   [scbix](https://github.com/bixverse/scbix) 0.3.0, which wraps the bixverse
   Rust around AnnData: the kNN (`sc.pp.neighbors` with
@@ -174,10 +173,8 @@ Every row, PBMC and simulation, runs on the same stack.
 
 | framework | versions |
 |---|---|
-| bixverse (R, old stack) | bixverse 0.9.0 (`feat-bixverse-rs-updates` 8a64c261a, bixverse-r crates 0.10.1), manifoldsR 0.6.0 (r-universe); run 2026-11-12, rerun after the R refresh |
 | bixverse-py | bixverse 0.6.1 (PyPI), manifolds-rs 0.10.0 (tag `py-v0.10.0` 57b6ec6, built from source), Python 3.12 |
 | bixverse-py GPU / MLX (native) | bixverse 0.6.1 and bixverse-gpu 0.6.1 (PyPI; the MLX row built from tag `py-v0.6.1` with `--features mlx`), manifolds-rs 0.10.0, Python 3.12 |
-| bixverse GPU / MLX (R native, old stack) | bixverse 0.8.4, bixverse.gpu 0.6.2 (`remove-igraph` b36befe), manifoldsR 0.5.0; run 2026-10-28 |
 | Scanpy | 1.13.0 with the `ScanpyV2Preview` preset (anndata 0.13.4, dask 2026.8.0, illico 0.7.1, umap-learn 0.6.0, pynndescent 0.7.0, numba 0.68.1, openTSNE 1.0.4, scikit-learn 1.9.1), Python 3.13 |
 | Scanpy + scbix | the Scanpy row plus scbix 0.3.0, ann-search 0.8.1 (tag `py-v0.8.1`) and manifolds-rs 0.10.0, both built from source; anndata 0.14.0 |
 | scrapper | 1.8.0 |
@@ -186,12 +183,8 @@ Every row, PBMC and simulation, runs on the same stack.
 | brisc | 0.3.0 (PyPI), Python 3.12, OpenBLAS |
 | omicverse | 2.5.0 (anndataoom 0.1.9, anndataoom-fast 0.1.6), Python 3.12 |
 
-bixverse (R) is built from a `git archive` of the commit in the table
-(`docker/r-local.Dockerfile` on top of `scbench-r`, crates from crates.io);
-manifolds-rs for bixverse-py from the tag in the table
-(`docker/bixverse-py.Dockerfile`). The commits are in `vendor/SHAS`. The R
-native GPU and MLX rows run the older stack, installed into `rlib/` with the
-MLX backend, block Lanczos PCA.
+manifolds-rs for bixverse-py is built from the tag in the table
+(`docker/bixverse-py.Dockerfile`).
 
 ## Workflow
 
@@ -334,8 +327,7 @@ load-only (`LOAD_ONLY=1`), since only the store is reopened.
 
 Inside tSNE, bixverse-py and Scanpy + scbix build their kNN with kmknn at
 every size, bixverse-py's default (`BIX_TSNE_KNN=kmknn`, the harness
-default). The R rows (old stack) used kmknn at 100k and IVF from 500k up.
-Every other tool's tSNE runs its default kNN:
+default). Every other tool's tSNE runs its default kNN:
 
 | tSNE | implementation | kNN |
 |---|---|---|
@@ -388,14 +380,9 @@ the same code. Purity and batch mixing are the stable scores.
   measured yet.
 - **Peak memory includes tSNE.** It is the whole-run peak.
 - **Docker on macOS runs in a VM.** bixverse-py from mtx runs 1.08x to 1.16x
-  faster natively without tSNE (43 against 37 s at 1M), the R pipeline on its
-  old stack 1.3x to 1.7x, most of it in load (input files reach the VM
-  through file sharing). The other frameworks likely pay a similar VM
+  faster natively without tSNE (43 against 37 s at 1M). The other frameworks likely pay a similar VM
   tax; only bixverse was run both ways. On a Linux host it should be smaller;
   not measured.
-- **The R rows are on an older stack.** R bixverse (2026-11-12) and its
-  native GPU and MLX rows (2026-10-28) predate the current R packages and get
-  rerun after the R refresh. Every other row runs the stack in Versions.
 - **Splat is the easy case.** No gene-gene structure beyond the DE, no
   continuous states, convex groups of similar density, and a multiplicative
   batch effect on every gene. The quality scores rank pipelines on that, not
@@ -403,9 +390,6 @@ the same code. Purity and batch mixing are the stable scores.
 - **Uncorrected batch mixing is not a quality score.** HVG selectors that
   keep well-expressed genes (scrapper) see more of Splat's per-gene
   batch effect, as well as more of the group signal.
-- **The R GPU and MLX rows keep less of the rare group at 1M.** Harmony rare
-  purity about 0.23 against 0.29 on the CPU (old stack). The bixverse-py GPU
-  and MLX rows do not show it (0.287 to 0.289 against 0.290).
 - **Cluster counts flip between 11, 12 and 13.** Across rows and reruns with
   the same embedding quality, Leiden returns a different count, and ARI moves
   with it (about 0.87 with 12 clusters against 0.79 with 13 at 1M; 0.98 with
@@ -460,8 +444,7 @@ the same code. Purity and batch mixing are the stable scores.
   clusters in one run and 15 in another. Its ARI is lower than Scanpy's (0.70
   against 0.96 at 100k) at similar Harmony purity; the cause is not checked.
 - **`cluster_fast` on the CPU does not beat the Leiden it replaces.**
-  bixverse-py 1.6 against 1.5 s at 500k and 4.2 against 3.3 s at 1M; the R
-  rows (old stack) 15 against 3 s at 500k; scrapper 194 against 94 s. It is
+  bixverse-py 1.6 against 1.5 s at 500k and 4.2 against 3.3 s at 1M; scrapper 194 against 94 s. It is
   in the tables as an option, not in the totals.
 - **scrapper survives 500k on swap.** Both scrapper rows reach the 24 GB cap
   at 500k (PBMC and simulation) and finish by swapping, so their 500k times
@@ -551,12 +534,12 @@ docker build -f docker/r-local.Dockerfile -t scbench-r:local .
 [COLD=0] [INPUT=h5ad] [BIX_KNN=nndescent] [BIX_TSNE_KNN=kmknn] [TAG=suffix] [STEP_TIMEOUT=2700] [R_IMAGE=scbench-r:local] scripts/run.sh <tool> <dataset>
 INPUT=h5ad TAG=h5ad scripts/run.sh scanpy_scbix <dataset>
 TOOL=py BACKEND=wgpu|mlx|cpu scripts/run_native.sh <dataset>   # bixverse-py on Metal (wgpu, MLX) and its native CPU control
-LOAD_ONLY=1 TAG=disk scripts/run.sh bixverse <dataset>   # on-disk store only
+LOAD_ONLY=1 TAG=disk scripts/run.sh bixverse_py <dataset>   # on-disk store only
 INPUT=h5ad TAG=h5ad scripts/run.sh brisc <dataset>
 INPUT=disk TAG=disk scripts/run.sh omicverse <dataset>   # streams the h5ad; INPUT=h5ad TAG=h5ad reads it into memory
 
 # warm start: reconnect to what the last cold run left in the scratch volume
-WARM=1 scripts/run.sh bixverse parse_100k          # or seurat_bpcells, cytearc
+WARM=1 scripts/run.sh bixverse_py splat_100k       # or seurat_bpcells, cytearc
 
 uv run scripts/tables.py results
 uv run scripts/score.py results/splat_100k data/splat_100k   # writes quality.csv

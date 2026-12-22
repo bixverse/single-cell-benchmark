@@ -28,15 +28,14 @@ PBMC data set, see [below](#work-in-progress-parse-10m-pbmc).
 Seconds without tSNE and peak memory (whole run, tSNE included) from h5ad, or
 where the run died, plus quality against the truth across the sizes each tool
 finished. Stack: bixverse-py 0.6.1, Scanpy 1.13.0, scbix 0.3.0, scrapper
-1.8.0, Seurat 6.0.1, CyteArc 1.5.0, brisc 0.3.0, omicverse 2.5.0. The
-bixverse R row is an older stack (bixverse 0.9.0, 2026-11-12) until the R
-refresh. One repeat, one seed.
+1.8.0, Seurat 6.0.1, CyteArc 1.5.0, brisc 0.3.0, omicverse 2.5.0. bixverse
+in R comes back after its packages are refreshed ([todo](docs/todo.md)). One
+repeat, one seed.
 
 | framework | 100k | 500k | 1M | Harmony purity | ARI | rare F1 |
 |---|---|---|---|---|---|---|
 | bixverse-py | 5 s, 1.0 GB | 19 s, 4.3 GB | 39 s, 7.9 GB | 0.969 to 0.971 | 0.87 to 0.98 | 0.25 to 0.35 |
 | brisc | 4 s, 1.2 GB | 18 s, 5.9 GB | 39 s, 16.2 GB | 0.974 to 0.975 | 0.87 to 0.98 | 0.28 to 0.34 |
-| bixverse (R, old stack) | 11 s, 1.2 GB | 50 s, 4.3 GB | 109 s, 8.1 GB | 0.969 to 0.970 | 0.86 to 0.98 | 0.26 to 0.35 |
 | Scanpy + scbix | 41 s, 2.5 GB | 97 s, 12.8 GB | 182 s, 23.9 GB | 0.953 to 0.956 | 0.96 | 0.15 to 0.16 |
 | Scanpy | 105 s, 3.2 GB | 214 s, 12.8 GB | 362 s, 23.9 GB, TIMEOUT in tSNE | 0.953 to 0.956 | 0.96 to 0.97 | 0.16 to 0.24 |
 | Scanpy dask | 390 s, 4.9 GB | 1449 s, 15.0 GB | 2703 s, 18.5 GB, TIMEOUT in tSNE | 0.952 to 0.955 | 0.95 to 0.96 | 0.15 to 0.16 |
@@ -75,7 +74,7 @@ the same CPU pipeline run natively.
   to 0.34 against 0.63 to 0.94); omicverse's COSG is no test either.
 - **CyteArc finishes every size at up to 12 GB, slowly.** 162, 729 and
   1,667 s from h5ad; UMAP is half of its time.
-- **Smallest on disk.** bixverse's store takes 2.7 GB at 1M, against 8.5 GB
+- **Smallest on disk.** bixverse-py's store takes 2.7 GB at 1M, against 8.5 GB
   for CyteArc's (counts cell- and gene-major) and 12.5 GB for BPCells (with
   the gene-major copy its DGE step writes); the gzipped h5ad is 2.8 GB.
 
@@ -89,8 +88,6 @@ subsamples, or where the run died. Same stack.
 | bixverse-py mtx | 6 s, 0.9 GB | 27 s, 4.8 GB | 52 s, 8.1 GB |
 | bixverse-py h5ad | 5 s, 0.9 GB | 17 s, 4.9 GB | 34 s, 8.2 GB |
 | brisc h5ad | 3 s, 1.3 GB | 15 s, 7.5 GB | 31 s, 17.8 GB |
-| bixverse mtx (R, old stack) | 14 s, 1.3 GB | 60 s, 5.1 GB | 123 s, 8.4 GB |
-| bixverse h5ad (R, old stack) | 11 s, 0.9 GB | 46 s, 5.3 GB | 90 s, 8.5 GB |
 | Scanpy + scbix h5ad | 39 s, 2.6 GB | 87 s, 13.0 GB | OOM at load |
 | Scanpy mtx | 120 s, 4.6 GB | OOM at load | OOM at load |
 | Scanpy h5ad | 104 s, 3.0 GB | 187 s, 12.0 GB | 316 s, 23.9 GB |
@@ -174,8 +171,7 @@ anything.
 - Docker on macOS runs in a VM: bixverse-py runs 1.08x to 1.16x faster
   natively without tSNE. The other frameworks likely pay a similar tax; only
   bixverse was run both ways.
-- The R rows (bixverse, its native GPU rows) are an older stack until the R
-  refresh; scbix is written by bixverse's author too.
+- scbix is written by bixverse's author too.
 - Defaults that favour bixverse: its UMAP optimiser (also under scbix) is
   multi-threaded where Scanpy's, Seurat's, scrapper's and CyteArc's run on
   one thread. UMAP settings (epochs, optimiser, graph weights) are each

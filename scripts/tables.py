@@ -36,8 +36,6 @@ EXTRA = ("tsne", "cluster_fast")
 LABELS = {"cluster_fast": "cluster_fast (qd)", "tsne_quick": "tsne_quick (qd)"}
 # column -> result dir name, in display order; Docker runs only
 COLUMNS = {
-    "bixverse mtx": ["bixverse_mtx"],
-    "bixverse h5ad": ["bixverse_h5ad"],
     "bixverse-py mtx": ["bixverse_py_mtx"],
     "bixverse-py h5ad": ["bixverse_py_h5ad"],
     "bixverse-py zarr": ["bixverse_py_zarr"],
@@ -64,9 +62,6 @@ NATIVE = {
     "native CPU": ["bixverse_py_native"],
     "native wgpu": ["bixverse_py_gpu"],
     "native MLX": ["bixverse_py_mlx"],
-    "R native CPU": ["bixverse_native"],
-    "R native wgpu": ["bixverse_gpu"],
-    "R native MLX": ["bixverse_mlx"],
 }
 
 
@@ -145,7 +140,7 @@ def collect(ds_dir, columns=COLUMNS):
 
 # framework -> (cold result dirs, warm result dir); the warm run is load only
 WARM = {
-    "bixverse": (["bixverse_mtx"], "bixverse_warm"),
+    "bixverse-py": (["bixverse_py_mtx"], "bixverse_py_warm"),
     "Seurat BPCells": (["seurat_bpcells"], "seurat_bpcells_warm"),
     "CyteArc": (["cytearc"], "cytearc_warm"),
 }
@@ -173,15 +168,16 @@ def warm_table(ds_dir):
 
 def warm_long(root):
     rows = ["framework,size,start,seconds,peak_gb"]
-    for ds in ["parse_100k", "parse_500k", "parse_full"]:
+    for ds in ["splat_100k", "splat_500k", "splat_1m"]:
         for name, (cold, warm) in WARM.items():
             c = next((root / ds / n for n in cold if (root / ds / n / "mem.csv").exists()), None)
             w = root / ds / warm
             for start, d in (("cold", c), ("warm", w)):
                 if d is None or not (d / "mem.csv").exists():
                     continue
+                # a cold run that died after load still has a valid load time
                 steps, peak, _, failed = load_run(d)
-                if not failed and "load" in steps:
+                if "load" in steps and (start == "cold" or not failed):
                     rows.append(f"{name},{ds},{start},{steps['load']:.2f},{peak:.2f}")
     return "\n".join(rows)
 
