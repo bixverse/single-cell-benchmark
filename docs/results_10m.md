@@ -35,7 +35,7 @@ machine (Harmony 5 h 18 min, UMAP 2 h 25 min).
   distribution), HVG, PCA, Harmony on `donor`, kNN/sNN, Leiden, DGE on a fixed
   list of cytokines against PBS, UMAP last, so a timeout only loses UMAP.
 - Scores: cluster ARI against `cell_type`, donor mixing after Harmony.
-- Frameworks: bixverse (R and Python), Scanpy dask (t-test DGE), CyteArc,
+- Frameworks: bixverse (R and Python), Scanpy dask, CyteArc,
   Seurat + BPCells, brisc. Then bixverse natively on the CPU against wgpu and
   MLX.
 
