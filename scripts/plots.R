@@ -14,14 +14,14 @@ dt <- dt_all[startsWith(size, "parse")]
 
 # one per framework family, from the lto "hat" palette
 family_cols <- c(
-  bixverse = "#0F8096",
-  `bixverse-py` = "#6FB7C4",
-  Scanpy = "#E8351E",
-  scrapper = "#17A769",
-  Seurat = "#852F88",
-  CyteArc = "#D98E04",
-  brisc = "#5C6B73",
-  omicverse = "#B5477D"
+  bixverse = "#1F5A8C",
+  `bixverse-py` = "#4FA3D1",
+  Scanpy = "#F0805C",
+  scrapper = "#00A888",
+  Seurat = "#6A4CE2",
+  CyteArc = "#D28E05",
+  brisc = "#9E3B2B",
+  omicverse = "#EE7FAC"
 )
 surface <- "#fcfcfb"
 ink <- "#0b0b0b"
@@ -91,7 +91,7 @@ scaling_bars <- function(labels, title, file) {
   r[!is.na(died), no_tsne := NA_real_]
   r[, size_label := factor(labels[size], levels = labels)]
   r[, column := factor(column, levels = rev(column_order))]
-  x_min <- 5
+  x_min <- 1
 
   p_time <- ggplot(r, aes(y = column)) +
     geom_col(aes(x = no_tsne, fill = family), width = 0.75, na.rm = TRUE) +
@@ -104,7 +104,7 @@ scaling_bars <- function(labels, title, file) {
       hjust = 0, size = 3.6, colour = ink_2, nudge_x = 0.02
     ) +
     scale_x_log10(
-      limits = c(x_min, NA), oob = scales::oob_keep, breaks = c(10, 100, 1000), labels = c("10 s", "100 s", "1,000 s"),
+      limits = c(x_min, NA), oob = scales::oob_keep, breaks = c(1, 10, 100, 1000), labels = c("1 s", "10 s", "100 s", "1,000 s"),
       expand = expansion(mult = c(0, 0.3))
     ) +
     facet_wrap(~size_label, nrow = 1) +
@@ -131,8 +131,8 @@ scaling_bars <- function(labels, title, file) {
       title = title,
       subtitle = "Under a 24 GB, 8 core cap. One repeat per run; a run that died shows where.",
       caption = paste(
-        "Docker runs only; the native bixverse runs (CPU, wgpu, MLX) are in their own table in docs/results_1m.md.",
-        "Scanpy dask runs a t-test for DGE, brisc a detection-rate ranking and omicverse a COSG score with no test. A run that timed out in tSNE keeps its time without tSNE.",
+        "Docker runs only; the native bixverse runs (CPU, wgpu, MLX) are in their own table in docs/results_1m.md. R bixverse rows are from 2026-11-12, before the R refresh.",
+        "DGE: brisc runs a detection-rate ranking and omicverse a COSG score, neither a test. A run that timed out in tSNE keeps its time without tSNE.",
         sep = "\n"
       ),
       theme = theme_bench(14)
@@ -153,9 +153,10 @@ scaling_bars(size_labels, "Parse 1M PBMC: time and memory", "scaling_pbmc")
 
 #### figure 2: per-step heatmap, each step scaled across frameworks -----------
 
-# heatmap0 without its near-black first slot, which marks missing tiles instead
-step_ramp <- c("#005F73", "#0A9396", "#94D2BD", "#E9D8A6", "#EE9B00", "#CA6702", "#AE2012", "#9B2226")
-missing_fill <- "#001219"
+# from the bixverse logo: navy to steel blue, off-white midpoint, coral to terracotta;
+# missing tiles are grey
+step_ramp <- c("#25354A", "#507590", "#76A2B4", "#EEEFEE", "#F59878", "#D9785F", "#BF655B", "#8A3B33")
+missing_fill <- "#D9D9D6"
 no_step <- list(
   bixverse = "normalise",
   `bixverse-py` = "normalise",
@@ -204,7 +205,7 @@ step_heatmap <- function(labels, title, file, height, width = 13, base_size = 10
   )]
   # * marks a DGE step that is not a Wilcoxon or AUC test
   if (metric == "time") {
-    d[step == "dge" & (column == "Scanpy dask" | family %in% c("brisc", "omicverse")) & !lab %in% c("n/a", "-"),
+    d[step == "dge" & family %in% c("brisc", "omicverse") & !lab %in% c("n/a", "-"),
       lab := paste0(lab, "*")]
   }
   d[!is.na(status) & status != "ok", value := NA_real_]
@@ -221,7 +222,7 @@ step_heatmap <- function(labels, title, file, height, width = 13, base_size = 10
   d[, size_label := factor(labels[size], levels = labels)]
   d[, column := factor(column, levels = column_order)]
   d[, step := factor(step, levels = rev(c(step_order, tot_name)))]
-  d[, light := !is.na(scaled) & scaled > 0.2 & scaled < 0.6]
+  d[, light := is.na(scaled) | (scaled > 0.2 & scaled < 0.6)]
 
   p <- ggplot(d, aes(column, step)) +
     geom_tile(aes(fill = scaled), colour = surface, linewidth = 0.8) +
@@ -246,10 +247,10 @@ step_heatmap <- function(labels, title, file, height, width = 13, base_size = 10
         )
       },
       caption = paste(
-        "Black: n/a (step not in that framework), OOM or TIMEOUT where the run died, - not reached.",
-        "DGE*: Scanpy dask runs a t-test (Wilcoxon fails on Dask arrays), brisc ranks by detection rate and omicverse by COSG score with no test; the rest run Wilcoxon or AUC.",
-        "Docker runs only; the native bixverse runs are in their own table.",
-        "bixverse CPU tSNE builds its kNN with IVF from 500k (kmknn at 100k). (qd) steps are not in the total.",
+        "Grey: n/a (step not in that framework), OOM or TIMEOUT where the run died, - not reached.",
+        "DGE*: brisc ranks by detection rate and omicverse by COSG score, with no test; the rest run Wilcoxon or AUC.",
+        "Docker runs only; the native bixverse runs are in their own table. R bixverse rows are from 2026-11-12, before the R refresh.",
+        "R bixverse tSNE builds its kNN with IVF from 500k (kmknn at 100k), bixverse-py with kmknn. (qd) steps are not in the total.",
         if (metric == "memory") "Steps under ~1 s read the sample nearest their midpoint." else NULL,
         sep = "\n"
       ),
@@ -292,7 +293,7 @@ for (m in names(metric_title)) {
 
 # normalisation is deferred in Dask, scrapper (normalizeCounts(delayed = TRUE)) and CyteArc:
 # the cost lands in later steps, so a fold change against or of it is meaningless
-lazy_cols <- c("Scanpy dask", "scrapper h5ad", "CyteArc mtx", "CyteArc h5ad")
+lazy_cols <- c("Scanpy dask", "Scanpy dask zarr", "scrapper h5ad", "CyteArc mtx", "CyteArc h5ad")
 
 speedup_plot <- function(size_key, ref_col, title, subtitle, caption, file, height) {
   d <- dt[size == size_key & status == "ok"]
@@ -347,8 +348,8 @@ speedup_plot(
   title = "Speed-up per step against in-memory Scanpy (h5ad), 500k",
   subtitle = "The largest size in-memory Scanpy survives. Only runs that completed at 500k.",
   caption = paste(
-    "bixverse normalises during load. bixverse CPU tSNE builds its kNN with IVF.",
-    "DGE: Scanpy dask runs a t-test, brisc ranks by detection rate and omicverse by COSG score with no test; the rest run Wilcoxon or AUC.",
+    "bixverse normalises during load. R bixverse tSNE builds its kNN with IVF, bixverse-py with kmknn.",
+    "DGE: brisc ranks by detection rate and omicverse by COSG score, with no test; the rest run Wilcoxon or AUC.",
     "tsne_quick (qdtsne) and cluster_fast (Leiden on k-means centroids) are not shown and not in the total.",
     sep = "\n"
   ),
@@ -357,13 +358,13 @@ speedup_plot(
 )
 
 speedup_plot(
-  "parse_full", "Scanpy dask",
-  title = "Speed-up per step against Scanpy with Dask, full data set",
-  subtitle = "In-memory Scanpy dies at load here; Dask is the Scanpy path that finishes. Only runs that completed.",
+  "parse_full", "Scanpy dask zarr",
+  title = "Speed-up per step against Scanpy with Dask on Zarr, full data set",
+  subtitle = "In-memory Scanpy from mtx and Zarr dies at load, Dask from h5ad times out in DGE. Only runs that completed.",
   caption = paste(
     "bixverse normalises during load; Dask defers normalisation, so the normalise column carries no fold change.",
-    "DGE: Dask runs a t-test (Wilcoxon fails on Dask arrays), brisc ranks by detection rate and omicverse by COSG score with no test; the rest run Wilcoxon or AUC.",
-    "bixverse CPU tSNE builds its kNN with IVF.",
+    "DGE: brisc ranks by detection rate and omicverse by COSG score, with no test; the rest run Wilcoxon or AUC.",
+    "R bixverse tSNE builds its kNN with IVF, bixverse-py with kmknn.",
     sep = "\n"
   ),
   file = "speedup_vs_scanpy_dask_full",
@@ -393,7 +394,7 @@ fig4 <- ggplot(wl, aes(size_label, seconds, fill = start)) +
   labs(
     title = "Load: cold conversion against a warm reconnect",
     subtitle = "Warm reopens what the cold run wrote to disk. One repeat each, run straight after the cold run.",
-    caption = "Cold load from mtx. BPCells warm reopens the pre-filtered, pre-QC matrix; CyteArc warm reopens its store.",
+    caption = "Cold load from mtx. bixverse is the R package, run 2026-11-12. BPCells warm reopens the pre-filtered, pre-QC matrix; CyteArc warm reopens its store.",
     x = NULL, y = NULL
   ) +
   theme_bench() +
@@ -405,7 +406,8 @@ ggsave(file.path(fig_dir, "warm_start.pdf"), fig4, width = 11, height = 3.6, bg 
 #### figure 5: native GPU against native CPU ------------------------------------
 
 # native_long.csv: uv run scripts/tables.py --native-long results > docs/figures/native_long.csv
-nl <- fread(file.path(fig_dir, "native_long.csv"))
+# bixverse-py only; the R native rows predate the R refresh
+nl <- fread(file.path(fig_dir, "native_long.csv"))[!startsWith(column, "R ")]
 native_sizes <- c(
   splat_100k = "Splat 100k", parse_100k = "PBMC 100k",
   splat_500k = "Splat 500k", parse_500k = "PBMC 500k",
@@ -454,11 +456,11 @@ fig5 <- ggplot(fc, aes(step, column)) +
   facet_wrap(~size_label, ncol = 2) +
   labs(
     title = "Native GPU against native CPU, per step",
-    subtitle = "Speed-up of bixverse.gpu (wgpu, MLX) over the same bixverse pipeline on the CPU, both native on macOS. One repeat each.",
+    subtitle = "Speed-up of bixverse-gpu 0.6.1 (wgpu, MLX) over the same bixverse-py 0.6.1 pipeline on the CPU, both native on macOS. One repeat each.",
     caption = paste(
       "(CPU): the same CPU code in every row, so these tiles show run-to-run noise. Default tSNE runs the Barnes-Hut optimiser on the CPU.",
       "Peak footprint: GPU over CPU peak (macOS /usr/bin/time -l, whole run), coloured red when the GPU row needs more.",
-      "(qd) steps tsne_quick and cluster_fast are not in the total. M1 Max, 8 threads, R 4.6.1.",
+      "(qd) steps tsne_quick and cluster_fast are not in the total. M1 Max, 8 threads, Python 3.12.",
       sep = "\n"
     ),
     x = NULL, y = NULL
@@ -475,7 +477,7 @@ ggsave(file.path(fig_dir, "native_gpu_speedup.pdf"), fig5, width = 16, height = 
 
 #### figure 6: native time and memory per size ----------------------------------
 
-native_cols_fill <- c(`native CPU` = "#0F8096", `native wgpu` = "#EE9B00", `native MLX` = "#AE2012")
+native_cols_fill <- c(`native CPU` = "#1F5A8C", `native wgpu` = "#F0805C", `native MLX` = "#9E3B2B")
 nr <- nl[, .(
   no_tsne = sum(seconds[!grepl("^tsne|^cluster_fast", step)]),
   peak_gb = peak_gb[1]
@@ -496,11 +498,10 @@ fig6 <- (native_bars("no_tsne", function(v) sprintf("%.0f s", v), "Without tSNE 
   native_bars("peak_gb", function(v) sprintf("%.1f", v), "Peak footprint (GB)")) +
   plot_layout(guides = "collect") +
   plot_annotation(
-    title = "Native bixverse: CPU against GPU, time and memory",
-    subtitle = "Same pipeline and parameters, native on macOS (M1 Max, 8 threads, R 4.6.1). One repeat per run.",
+    title = "Native bixverse-py: CPU against GPU, time and memory",
+    subtitle = "Same pipeline and parameters, native on macOS (M1 Max, 8 threads, Python 3.12). One repeat per run.",
     caption = paste(
       "Peak footprint from /usr/bin/time -l over the whole run, tSNE included; no memory cap, so it does not compare with the Docker figures.",
-      "At splat 100k the GPU rows' extra memory is CPU heap that grows in the tSNE steps, not GPU buffers; why it is not released is not checked.",
       sep = "\n"
     ),
     theme = theme_bench(14)

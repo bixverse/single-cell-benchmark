@@ -27,53 +27,55 @@ PBMC data set, see [below](#work-in-progress-parse-10m-pbmc).
 
 Seconds without tSNE and peak memory (whole run, tSNE included) from h5ad, or
 where the run died, plus quality against the truth across the sizes each tool
-finished. Stack: bixverse 0.9.0 (R) and 0.3.1 (Python), Scanpy 1.12.5,
-scrapper 1.6.3, Seurat 6.0.0, CyteArc 1.3.0, brisc 0.2.5. One repeat, one seed.
+finished. Stack: bixverse-py 0.6.1, Scanpy 1.13.0, scbix 0.3.0, scrapper
+1.8.0, Seurat 6.0.1, CyteArc 1.5.0, brisc 0.3.0, omicverse 2.5.0. The
+bixverse R row is an older stack (bixverse 0.9.0, 2026-11-12) until the R
+refresh. One repeat, one seed.
 
 | framework | 100k | 500k | 1M | Harmony purity | ARI | rare F1 |
 |---|---|---|---|---|---|---|
-| bixverse | 11 s, 1.2 GB | 50 s, 4.3 GB | 109 s, 8.1 GB | 0.969 to 0.970 | 0.86 to 0.98 | 0.26 to 0.35 |
-| bixverse-py | 9 s, 0.9 GB | 47 s, 4.2 GB | 106 s, 7.8 GB | 0.969 to 0.970 | 0.87 to 0.98 | 0.26 to 0.35 |
-| brisc | 30 s, 0.7 GB | 153 s, 3.1 GB | 317 s, 8.1 GB | 0.974 | 0.88 to 0.98 | 0.28 to 0.34 |
-| brisc hogwild | 9 s, 0.7 GB | 45 s, 4.1 GB | 100 s, 8.1 GB | 0.974 | 0.88 to 0.98 | 0.28 to 0.34 |
-| Scanpy | 157 s, 2.6 GB | 801 s, 10.8 GB | 2408 s, TIMEOUT in tSNE | 0.889 to 0.908 | 0.83 to 0.90 | 0.09 to 0.11 |
-| Scanpy dask (t-test DGE) | 140 s, 3.2 GB | 496 s, 13.4 GB | OOM at dge | 0.894 to 0.908 | 0.84 to 0.90 | 0.05 to 0.11 |
-| scrapper | 83 s, 5.5 GB | 480 s, 23.9 GB | OOM at load | 0.927 to 0.929 | 0.94 | 0.13 |
-| Seurat std | 124 s, 8.8 GB | OOM at pca | OOM at load | 0.971 | 0.81 | 0.27 |
-| Seurat BPCells | 223 s, 2.3 GB | 1163 s, 5.9 GB | 2344 s, TIMEOUT in tSNE | 0.968 to 0.971 | 0.70 to 0.79 | 0.27 to 0.35 |
-| CyteArc | 171 s, 6.8 GB | 788 s, 10.9 GB | 1640 s, 10.9 GB | 0.949 to 0.956 | 0.95 to 0.97 | 0.14 to 0.34 |
+| bixverse-py | 5 s, 1.0 GB | 19 s, 4.3 GB | 39 s, 7.9 GB | 0.969 to 0.971 | 0.87 to 0.98 | 0.25 to 0.35 |
+| brisc | 4 s, 1.2 GB | 18 s, 5.9 GB | 39 s, 16.2 GB | 0.974 to 0.975 | 0.87 to 0.98 | 0.28 to 0.34 |
+| bixverse (R, old stack) | 11 s, 1.2 GB | 50 s, 4.3 GB | 109 s, 8.1 GB | 0.969 to 0.970 | 0.86 to 0.98 | 0.26 to 0.35 |
+| Scanpy + scbix | 41 s, 2.5 GB | 97 s, 12.8 GB | 182 s, 23.9 GB | 0.953 to 0.956 | 0.96 | 0.15 to 0.16 |
+| Scanpy | 105 s, 3.2 GB | 214 s, 12.8 GB | 362 s, 23.9 GB, TIMEOUT in tSNE | 0.953 to 0.956 | 0.96 to 0.97 | 0.16 to 0.24 |
+| Scanpy dask | 390 s, 4.9 GB | 1449 s, 15.0 GB | 2703 s, 18.5 GB, TIMEOUT in tSNE | 0.952 to 0.955 | 0.95 to 0.96 | 0.15 to 0.16 |
+| scrapper | 80 s, 5.7 GB | 428 s, 23.9 GB | OOM at load | 0.946 to 0.949 | 0.86 to 0.97 | 0.22 |
+| Seurat std | 109 s, 8.9 GB | OOM at pca | OOM at load | 0.971 | 0.81 | 0.27 |
+| Seurat BPCells | 218 s, 2.4 GB | 1146 s, 6.0 GB | 2337 s, 10.9 GB, TIMEOUT in tSNE | 0.968 to 0.971 | 0.70 to 0.79 | 0.27 to 0.34 |
+| CyteArc | 162 s, 7.8 GB | 729 s, 11.2 GB | 1667 s, 12.2 GB | 0.952 to 0.958 | 0.88 to 0.97 | 0.14 to 0.34 |
+| omicverse disk | 108 s, 3.6 GB | 643 s, 4.7 GB | 1326 s, 8.9 GB | 0.947 to 0.953 | 0.69 to 0.76 | 0.09 to 0.14 |
 
-The bixverse GPU runs (wgpu and MLX) need Metal, so they run natively and sit
-in [their own tables](docs/results_1m.md#native-runs-cpu-against-gpu-old-stack),
-against the same CPU pipeline run natively. They are still on the previous
-stack and get rerun next.
+omicverse in memory finishes 100k only (100 s, 6.9 GB). The GPU runs (wgpu and
+MLX) need Metal, so they run natively and sit in
+[their own tables](docs/results_1m.md#native-runs-cpu-against-gpu), against
+the same CPU pipeline run natively.
 
-- **bixverse and brisc are in a league of their own.** bixverse is 14x to 22x
-  faster than in-memory Scanpy and 7x to 10x faster than scrapper, at a fifth
-  of scrapper's memory at 500k. brisc with its multi-threaded Hogwild UMAP is
-  level with it on the simulation and a little faster on PBMC; brisc is
-  in memory and loads faster, bixverse is out of core and wins UMAP and the
-  kNN. brisc's default single-threaded UMAP takes it to 3x the time.
+- **bixverse-py and brisc are in a league of their own.** Level with each
+  other, 9x to 21x faster than in-memory Scanpy at a third of its memory from
+  500k. brisc is in memory and loads faster; bixverse-py is out of core, wins
+  PCA and the kNN, and peaks at half brisc's memory at 1M.
+- **scbix takes Scanpy's slow steps out.** Swapping Scanpy's kNN, UMAP, DGE
+  and tSNE for scbix's makes the whole run 3x to 4x faster (284 to 88 s at
+  100k, 1,579 to 425 s at 500k, tSNE included) and gets it through 1M, where
+  Scanpy times out in tSNE. Same scores as Scanpy.
 - **At 1M the in-memory heavyweights run out of road.** scrapper and Seurat
-  standard OOM at load (Seurat already in PCA at 500k). Scanpy from h5ad
-  scrapes through DGE at the 24 GB cap with swap and times out in tSNE.
-  bixverse and brisc peak at 8.1 GB, CyteArc at 10.9 GB, BPCells at 11.5 GB.
-- **The speed doesn't cut corners.** bixverse lands within the spread of the
-  established frameworks on every score: Harmony purity 0.97 (others 0.89 to
-  0.97), ARI 0.86 to 0.98 (others 0.70 to 0.98), DGE on the shared genes level
-  with Seurat's presto. brisc has the cleanest Harmony embedding and keeps the
-  most of the rare group. Every framework runs its own defaults on one seed of
-  one simulator, so the scores are a parity check, not a ranking.
-- **DGE in seconds, with a test.** 0.5 to 4.1 s for bixverse's Wilcoxon,
-  against 3.5 to 22 s for scrapper, 6 to 24 s for CyteArc, 49 to 1,593 s for
-  Scanpy and 57 to 533 s for BPCells. brisc's 0.0 to 0.3 s ranks by detection
+  standard OOM at load (Seurat already in PCA at 500k), omicverse in memory
+  in HVG. Scanpy and Scanpy + scbix reach the 24 GB cap with swap.
+- **The speed doesn't cut corners.** bixverse-py lands within the spread of
+  the established frameworks on every score: Harmony purity 0.97 (others 0.95
+  to 0.98), ARI 0.87 to 0.98 (others 0.69 to 0.98), DGE on the shared genes
+  level with Scanpy and Seurat. brisc has the cleanest Harmony embedding and
+  keeps the most of the rare group. Every framework runs its own defaults on
+  one seed of one simulator, so the scores are a parity check, not a ranking.
+- **DGE in seconds, with a test.** 0.3 to 4.1 s for bixverse-py's Wilcoxon,
+  against 3 to 18 s for scrapper, 6 to 22 s for CyteArc, 9 to 35 s for
+  Scanpy and 62 to 612 s for BPCells. brisc's 0.0 to 0.2 s ranks by detection
   rate with no test and ranks detectable markers much worse (R-precision 0.29
-  to 0.34 against 0.88 to 0.94). Scanpy dask can only run the t-test.
-- **bixverse from Python or R, same thing.** bixverse-py runs the same Rust
-  and scores the same; it is 2% to 11% faster without tSNE (load and DGE).
-- **CyteArc finishes every size at about 10 GB, slowly.** 171, 788 and
-  1,640 s from h5ad; UMAP is about half of its analysis time.
-- **Smallest on disk.** bixverse's store takes 2.7 GB at 1M, against 8.3 GB
+  to 0.34 against 0.63 to 0.94); omicverse's COSG is no test either.
+- **CyteArc finishes every size at up to 12 GB, slowly.** 162, 729 and
+  1,667 s from h5ad; UMAP is half of its time.
+- **Smallest on disk.** bixverse's store takes 2.7 GB at 1M, against 8.5 GB
   for CyteArc's (counts cell- and gene-major) and 12.5 GB for BPCells (with
   the gene-major copy its DGE step writes); the gzipped h5ad is 2.8 GB.
 
@@ -84,29 +86,33 @@ subsamples, or where the run died. Same stack.
 
 | framework | 100k | 500k | full |
 |---|---|---|---|
-| bixverse mtx | 14 s, 1.3 GB | 60 s, 5.0 GB | 123 s, 8.4 GB |
-| bixverse h5ad | 11 s, 0.9 GB | 46 s, 5.3 GB | 90 s, 8.5 GB |
-| bixverse-py mtx | 12 s, 0.7 GB | 56 s, 5.0 GB | 120 s, 8.0 GB |
-| bixverse-py h5ad | 9 s, 0.7 GB | 41 s, 5.0 GB | 85 s, 8.1 GB |
-| brisc h5ad | 22 s, 0.7 GB | 115 s, 4.0 GB | 228 s, 8.9 GB |
-| brisc h5ad hogwild | 7 s, 0.7 GB | 39 s, 4.4 GB | 77 s, 8.9 GB |
-| Scanpy mtx | 169 s, 4.9 GB | OOM at load | OOM at load |
-| Scanpy h5ad | 148 s, 2.1 GB | 909 s, 14.2 GB | OOM at load |
-| Scanpy dask (t-test DGE) | 128 s, 2.9 GB | 410 s, 11.9 GB | 805 s, 20.2 GB |
-| scrapper mtx | 103 s, 5.5 GB | 661 s, 23.9 GB | OOM at load |
-| scrapper h5ad | 68 s, 4.8 GB | 438 s, 20.9 GB | OOM at load |
-| Seurat std mtx | 143 s, 8.8 GB | OOM at load | OOM at load |
-| Seurat std h5ad | 117 s, 7.7 GB | OOM at load | OOM at load |
-| Seurat BPCells | 284 s, 2.4 GB | 1459 s, 5.4 GB | 3045 s, 9.5 GB |
-| CyteArc mtx | 190 s, 8.1 GB | 860 s, 8.6 GB | 1606 s, 8.3 GB |
-| CyteArc h5ad | 162 s, 9.7 GB | 702 s, 9.5 GB | 1347 s, 8.9 GB |
+| bixverse-py mtx | 6 s, 0.9 GB | 27 s, 4.8 GB | 52 s, 8.1 GB |
+| bixverse-py h5ad | 5 s, 0.9 GB | 17 s, 4.9 GB | 34 s, 8.2 GB |
+| brisc h5ad | 3 s, 1.3 GB | 15 s, 7.5 GB | 31 s, 17.8 GB |
+| bixverse mtx (R, old stack) | 14 s, 1.3 GB | 60 s, 5.1 GB | 123 s, 8.4 GB |
+| bixverse h5ad (R, old stack) | 11 s, 0.9 GB | 46 s, 5.3 GB | 90 s, 8.5 GB |
+| Scanpy + scbix h5ad | 39 s, 2.6 GB | 87 s, 13.0 GB | OOM at load |
+| Scanpy mtx | 120 s, 4.6 GB | OOM at load | OOM at load |
+| Scanpy h5ad | 104 s, 3.0 GB | 187 s, 12.0 GB | 316 s, 23.9 GB |
+| Scanpy zarr | 101 s, 3.1 GB | 179 s, 12.5 GB | OOM at load |
+| Scanpy dask | 534 s, 4.9 GB | 2355 s, 14.9 GB | TIMEOUT at dge |
+| Scanpy dask zarr | 239 s, 4.4 GB | 733 s, 14.7 GB | 1473 s, 20.5 GB |
+| scrapper mtx | 99 s, 5.5 GB | 523 s, 23.9 GB | OOM at load |
+| scrapper h5ad | 68 s, 4.9 GB | 359 s, 21.6 GB | OOM at load |
+| Seurat std mtx | 129 s, 8.8 GB | OOM at load | OOM at load |
+| Seurat std h5ad | 100 s, 7.7 GB | OOM at load | OOM at load |
+| Seurat BPCells | 284 s, 2.4 GB | 1454 s, 5.1 GB | 3014 s, 9.6 GB |
+| CyteArc mtx | 197 s, 8.2 GB | 826 s, 8.9 GB | 1656 s, 8.7 GB |
+| CyteArc h5ad | 157 s, 10.7 GB | 637 s, 11.1 GB | 1266 s, 11.1 GB |
+| omicverse h5ad | 73 s, 5.5 GB | 453 s, 23.0 GB | OOM at load |
+| omicverse disk | 85 s, 1.3 GB | 510 s, 3.7 GB | 1028 s, 6.9 GB |
 
-The real data agree with the simulation. On the full set brisc with Hogwild
-is fastest (77 s), then bixverse from h5ad (85 s from Python, 90 s from R) at
-slightly less memory. The other survivors are all out of core: Scanpy dask in
-13 min, CyteArc in 22 min, Seurat with BPCells in 51 min. Every other
-in-memory path dies at load. Against in-memory Scanpy at 500k, the largest
-size it survives, bixverse is 20x faster at about a third of the memory.
+The real data agree with the simulation. On the full set brisc (31 s) and
+bixverse-py from h5ad (34 s) are level, bixverse-py at under half the memory.
+Scanpy from h5ad gets through at the 24 GB cap; the other in-memory paths die
+at load. The out-of-core survivors take 17 to 50 min: CyteArc, omicverse disk
+(to its tSNE error), Scanpy dask from Zarr and Seurat with BPCells. Against
+in-memory Scanpy at 500k bixverse-py is 11x faster at 40% of the memory.
 Per-step tables, the per-step memory heatmaps, the warm start and the scaling
 figures are in [results](docs/results_1m.md).
 
@@ -162,25 +168,25 @@ anything.
   real data.
 - Defaults differ between frameworks (scaling before PCA, normalisation,
   graph construction), so cluster counts do not compare.
-- Peak memory is cgroup anon only, which favours the out-of-core rows. The
-  native GPU rows report the macOS peak footprint without a cap, so they get
-  their own tables.
-- Docker on macOS runs in a VM: the bixverse CPU pipeline was 1.3x to 1.7x
-  faster run natively on the previous stack, mostly in load. The other
-  frameworks likely pay a similar tax; only bixverse was run both ways.
-- From 500k bixverse's CPU tSNE uses an approximate kNN (IVF), where the
-  default Barnes-Hut of Scanpy and Seurat pays for an exact one.
-- Defaults that favour bixverse: its UMAP optimiser is multi-threaded where
-  Scanpy's, Seurat's, scrapper's and CyteArc's run on one thread. UMAP
-  settings (epochs, optimiser, graph weights) are each framework's own. brisc
-  gets an extra Hogwild column, which brisc documents as not reproducible.
-  Defaults that favour Scanpy: Leiden with 2 iterations, Wilcoxon without tie
-  correction.
+- Peak memory is cgroup anon plus shared memory, without the page cache,
+  which favours the out-of-core rows. The native GPU rows report the macOS
+  peak footprint without a cap, so they get their own tables.
+- Docker on macOS runs in a VM: bixverse-py runs 1.08x to 1.16x faster
+  natively without tSNE. The other frameworks likely pay a similar tax; only
+  bixverse was run both ways.
+- The R rows (bixverse, its native GPU rows) are an older stack until the R
+  refresh; scbix is written by bixverse's author too.
+- Defaults that favour bixverse: its UMAP optimiser (also under scbix) is
+  multi-threaded where Scanpy's, Seurat's, scrapper's and CyteArc's run on
+  one thread. UMAP settings (epochs, optimiser, graph weights) are each
+  framework's own.
+- omicverse's Harmony is single-threaded NumPy on the CPU; its CUDA and MLX
+  paths can't run in Docker. That works against omicverse.
 - Seurat with BPCells transposes its data to gene-major order inside the DGE
   step, as BPCells advises for `FindAllMarkers`; the time and the extra disk
   count against it.
-- Two DGE steps are not Wilcoxon: Scanpy dask runs the t-test (Wilcoxon
-  fails on Dask arrays) and brisc ranks by detection rate with no test.
+- Two DGE steps are not tests: brisc ranks by detection rate, omicverse by
+  COSG score.
 - Harness workarounds: Scanpy dask computes its QC sums by hand, because
   `calculate_qc_metrics` blows up under Dask, and needs an h5ad; the MTX
   conversion is not timed. brisc finds MT genes by var name, so on PBMC the
@@ -204,6 +210,7 @@ with the call you'd use instead. The pipelines are in `pipelines/`.
   and quality scores for every size, the
   native GPU runs, and what they show.
 - [Results at 10M](docs/results_10m.md): the Parse 10M PBMC run, in progress.
+- [To do](docs/todo.md): the R refresh and the 10M runs.
 - [Methods](docs/methods.md): setup, versions, the simulation, workflow
   parameters, how the scores work, full caveats, how to run it.
 
@@ -219,13 +226,12 @@ uv run scripts/to_h5ad.py data/parse_100k
 
 docker build -f docker/r.Dockerfile -t scbench-r .
 docker build -f docker/py.Dockerfile -t scbench-py .
-scripts/run.sh <tool> splat_100k       # bixverse | bixverse_py | scanpy | scrapper | seurat_standard | seurat_bpcells | cytearc | brisc
+scripts/run.sh <tool> splat_100k       # bixverse | bixverse_py | scanpy | scanpy_scbix | scrapper | seurat_standard | seurat_bpcells | cytearc | brisc | omicverse
 uv run scripts/tables.py results
 uv run scripts/score.py results/splat_100k data/splat_100k
 ```
 
-Options, the native GPU run and the Harmony comparison:
-[methods](docs/methods.md#running-it).
+Options and the native GPU runs: [methods](docs/methods.md#running-it).
 
 ---
 
