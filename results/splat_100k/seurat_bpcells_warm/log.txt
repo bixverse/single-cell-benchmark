@@ -1,22 +1,22 @@
->>> load: 2.2 s <<<
+>>> load: 2.0 s <<<
 cells: 99992, genes: 18567
 	Command being timed: "Rscript /bench/pipelines/seurat_bpcells_warm.R /data /out /scratch"
-	User time (seconds): 5.87
-	System time (seconds): 0.58
-	Percent of CPU this job got: 110%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.86
+	User time (seconds): 4.10
+	System time (seconds): 0.55
+	Percent of CPU this job got: 114%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.06
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 727164
+	Maximum resident set size (kbytes): 566944
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 99
-	Minor (reclaiming a frame) page faults: 181202
-	Voluntary context switches: 204
-	Involuntary context switches: 490
+	Major (requiring I/O) page faults: 47
+	Minor (reclaiming a frame) page faults: 138541
+	Voluntary context switches: 188
+	Involuntary context switches: 171
 	Swaps: 0
-	File system inputs: 0
+	File system inputs: 382896
 	File system outputs: 0
 	Socket messages sent: 0
 	Socket messages received: 0

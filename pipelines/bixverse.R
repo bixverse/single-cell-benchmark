@@ -1,12 +1,12 @@
 # bixverse pipeline. Usage: Rscript bixverse.R <data_dir> <out_dir> <scratch_dir>
 
-source("/bench/pipelines/common.R")
+source(file.path(Sys.getenv("BENCH_DIR", "/bench"), "pipelines", "common.R"))
 suppressPackageStartupMessages(library(bixverse))
 
 # BIX_KNN sets the kNN for the sNN graph, BIX_TSNE_KNN the one tSNE builds
 # internally (k = 3 x perplexity). nndescent uses extract_knn as in the big
 # data vignette.
-knn_method <- Sys.getenv("BIX_KNN", "kmknn")
+knn_method <- Sys.getenv("BIX_KNN", "nndescent")
 tsne_knn_method <- Sys.getenv("BIX_TSNE_KNN", "kmknn")
 knn_params <- list(knn_method = knn_method)
 if (knn_method == "nndescent") knn_params$extract_knn <- TRUE
@@ -36,7 +36,7 @@ step("load", {
     load_mtx(
       object = sce,
       sc_mtx_io_param = params_sc_mtx_io(
-        path_mtx = file.path(data, "DGE.mtx"),
+        path_mtx = file.path(data, "DGE.mtx.gz"),
         path_obs = file.path(data, "cell_metadata.csv"),
         path_var = file.path(data, "all_genes.csv"),
         cells_as_rows = TRUE,
@@ -76,13 +76,13 @@ step("pca", {
 })
 
 step("harmony", {
-  sce <- harmony_v2_sc(object = sce, batch_column = "sample")
+  sce <- harmony_sc(object = sce, batch_column = "sample")
 })
 
 step("knn_snn", {
   sce <- find_neighbours_sc(
     object = sce,
-    embd_to_use = "harmony_v2",
+    embd_to_use = "harmony",
     neighbours_params = params_sc_neighbours(knn = knn_params)
   )
 })
@@ -97,10 +97,10 @@ step("cluster", {
 step("cluster_fast", {
   fc <- fast_cluster_sc(
     object = sce,
-    embd_to_use = "harmony_v2",
+    embd_to_use = "harmony",
     resolutions = c(1.0, 2.0),
     fc_params = params_sc_fast_cluster(
-      n_centroids = as.integer(4 * sqrt(nrow(get_embedding(sce, "harmony_v2")))),
+      n_centroids = as.integer(4 * sqrt(nrow(get_embedding(sce, "harmony")))),
       algorithm = "leiden"
     ),
     .verbose = FALSE
@@ -111,7 +111,7 @@ step("cluster_fast", {
 })
 
 step("umap", {
-  sce <- umap_sc(object = sce, embd_to_use = "harmony_v2")
+  sce <- umap_sc(object = sce, embd_to_use = "harmony")
 })
 
 # bixverse lowercases obs column names on load
@@ -129,7 +129,7 @@ if (truth) {
     hvg = get_gene_names_from_idx(sce, get_hvg(sce), rust_based = TRUE),
     embs = list(
       pca = get_embedding(sce, "pca"),
-      harmony = get_embedding(sce, "harmony_v2"),
+      harmony = get_embedding(sce, "harmony"),
       umap = get_embedding(sce, "umap")
     ),
     markers = markers[, .(group = grp, gene = gene_id, score = z_scores)]
@@ -139,7 +139,7 @@ if (truth) {
 step("tsne_default", {
   sce <- tsne_sc(
     object = sce,
-    embd_to_use = "harmony_v2",
+    embd_to_use = "harmony",
     perplexity = 30,
     approx_type = "bh",
     knn_method = tsne_knn_method
@@ -150,7 +150,7 @@ if (truth) write_truth_outputs(embs = list(tsne = get_embedding(sce, "tsne")))
 step("tsne_fft", {
   sce <- tsne_sc(
     object = sce,
-    embd_to_use = "harmony_v2",
+    embd_to_use = "harmony",
     slot_name = "tsne_fft",
     perplexity = 30,
     approx_type = "fft_3k",
@@ -161,20 +161,18 @@ step("tsne_fft", {
 # tsne_quick: the quick-and-dirty Barnes-Hut of qdtsne (depth-capped tree,
 # repulsion per leaf), at the scrapper row's settings: theta = 1, 500 iterations, 250
 # early exaggeration at 12, max depth 7. Not a standard Barnes-Hut tSNE.
-# tsne_sc does not take "bh_qd" yet, so call the manifoldsR function it wraps
 step("tsne_quick", {
-  harmony <- get_embedding(sce, "harmony_v2")
-  tsne_quick <- manifoldsR::tsne(
-    data = harmony,
+  sce <- tsne_sc(
+    object = sce,
+    embd_to_use = "harmony",
+    slot_name = "tsne_quick",
     perplexity = 30,
     approx_type = "bh_qd",
     knn_method = tsne_knn_method,
-    tsne_params = manifoldsR::params_tsne(n_epochs = 500L, theta = 1, max_depth = 7L),
-    .verbose = FALSE
+    tsne_params = manifoldsR::params_tsne(n_epochs = 500L, theta = 1, max_depth = 7L)
   )
-  rownames(tsne_quick) <- rownames(harmony)
 })
-if (truth) write_truth_outputs(embs = list(tsne_quick = tsne_quick))
+if (truth) write_truth_outputs(embs = list(tsne_quick = get_embedding(sce, "tsne_quick")))
 
 message(sprintf(
   "cells after QC: %d, clusters: %d, fast clusters: %d (res 1), %d (res 2)",

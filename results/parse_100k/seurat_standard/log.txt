@@ -1,18 +1,18 @@
->>> load: 41.0 s <<<
->>> qc: 2.7 s <<<
+>>> load: 39.5 s <<<
+>>> qc: 1.8 s <<<
 >>> normalise: 0.1 s <<<
->>> hvg: 4.0 s <<<
->>> pca: 6.9 s <<<
->>> harmony: 13.5 s <<<
->>> knn_snn: 5.3 s <<<
->>> cluster: 17.8 s <<<
->>> umap: 34.7 s <<<
->>> dge: 15.4 s <<<
->>> tsne_default: 67.0 s <<<
-Using rsvd() to compute the top PCs for initialization.
+>>> hvg: 3.3 s <<<
+>>> pca: 4.5 s <<<
+>>> harmony: 12.1 s <<<
+>>> knn_snn: 5.2 s <<<
+>>> cluster: 15.2 s <<<
+>>> umap: 33.6 s <<<
+>>> dge: 14.0 s <<<
+>>> tsne_default: 62.9 s <<<
+Using irlba() to compute the top PCs for initialization.
 =============== t-SNE v1.2.1 ===============
-fast_tsne data_path: /tmp/Rtmp9avCUJ/fftRtsne_data_a104139d3.dat
-fast_tsne result_path: /tmp/Rtmp9avCUJ/fftRtsne_result_a4b798bab.dat
+fast_tsne data_path: /tmp/RtmpOIIqva/fftRtsne_data_a6d392c89.dat
+fast_tsne result_path: /tmp/RtmpOIIqva/fftRtsne_result_a67319100.dat
 fast_tsne nthreads: 8
 Read the following parameters:
 	 n 69412 by d 30 dataset, theta 0.500000,
@@ -36,37 +36,37 @@ Going to allocate memory. N: 69412, K: 90, N*K = 6247080
 Building Annoy tree...
 Done building tree. Beginning nearest neighbor search... 
 parallel (8 threads):
-[>                                                           ] 0% 0s[>                                                           ] 1% 0.036s[=>                                                          ] 2% 0.071s[==>                                                         ] 3% 0.106s[==>                                                         ] 4% 0.141s[===>                                                        ] 5% 0.177s[====>                                                       ] 6% 0.214s[====>                                                       ] 7% 0.249s[=====>                                                      ] 9% 0.284s[======>                                                     ] 10% 0.329s[=======>                                                    ] 11% 0.365s[=======>                                                    ] 12% 0.401s[========>                                                   ] 14% 0.439s[=========>                                                  ] 15% 0.48s[=========>                                                  ] 16% 0.517s[==========>                                                 ] 17% 0.553s[===========>                                                ] 18% 0.589s[===========>                                                ] 19% 0.626s[============>                                               ] 21% 0.662s[=============>                                              ] 22% 0.699s[==============>                                             ] 23% 0.735s[==============>                                             ] 24% 0.772s[===============>                                            ] 25% 0.807s[================>                                           ] 27% 0.844s[================>                                           ] 28% 0.882s[=================>                                          ] 29% 0.918s[==================>                                         ] 30% 0.955s[===================>                                        ] 31% 0.991s[===================>                                        ] 32% 1.028s[====================>                                       ] 34% 1.065s[=====================>                                      ] 35% 1.101s[=====================>                                      ] 36% 1.139s[======================>                                     ] 37% 1.176s[=======================>                                    ] 38% 1.213s[========================>                                   ] 40% 1.249s[========================>                                   ] 41% 1.285s[=========================>                                  ] 42% 1.321s[==========================>                                 ] 43% 1.359s[==========================>                                 ] 44% 1.395s[===========================>                                ] 45% 1.432s[============================>                               ] 47% 1.469s[=============================>                              ] 48% 1.511s[=============================>                              ] 49% 1.547s[==============================>                             ] 50% 1.582s[===============================>                            ] 51% 1.618s[===============================>                            ] 53% 1.655s[================================>                           ] 54% 1.691s[=================================>                          ] 55% 1.727s[=================================>                          ] 56% 1.762s[==================================>                         ] 57% 1.8s[===================================>                        ] 58% 1.834s[===================================>                        ] 59% 1.869s[====================================>                       ] 61% 1.905s[=====================================>                      ] 62% 1.94s[======================================>                     ] 63% 1.976s[======================================>                     ] 64% 2.012s[=======================================>                    ] 65% 2.049s[========================================>                   ] 66% 2.085s[========================================>                   ] 68% 2.12s[=========================================>                  ] 69% 2.156s[==========================================>                 ] 70% 2.192s[==========================================>                 ] 71% 2.228s[===========================================>                ] 72% 2.264s[============================================>               ] 73% 2.301s[=============================================>              ] 75% 2.337s[=============================================>              ] 76% 2.375s[==============================================>             ] 77% 2.411s[===============================================>            ] 78% 2.447s[===============================================>            ] 79% 2.483s[================================================>           ] 80% 2.518s[=================================================>          ] 81% 2.555s[=================================================>          ] 83% 2.593s[==================================================>         ] 84% 2.63s[===================================================>        ] 85% 2.667s[====================================================>       ] 86% 2.709s[====================================================>       ] 87% 2.746s[=====================================================>      ] 89% 2.783s[======================================================>     ] 90% 2.818s[======================================================>     ] 91% 2.855s[=======================================================>    ] 92% 2.891s[========================================================>   ] 93% 2.927s[========================================================>   ] 94% 2.964s[=========================================================>  ] 96% 3s[==========================================================> ] 97% 3.037s[===========================================================>] 98% 3.073s[===========================================================>] 99% 3.109s[===========================================================>] 99% 3.143s[===========================================================>] 99% 3.168s
+[>                                                           ] 0% 0s[>                                                           ] 1% 0.034s[=>                                                          ] 2% 0.067s[==>                                                         ] 3% 0.1s[==>                                                         ] 4% 0.133s[===>                                                        ] 5% 0.168s[====>                                                       ] 6% 0.201s[====>                                                       ] 7% 0.234s[=====>                                                      ] 9% 0.268s[======>                                                     ] 10% 0.301s[======>                                                     ] 11% 0.335s[=======>                                                    ] 12% 0.37s[========>                                                   ] 13% 0.404s[========>                                                   ] 14% 0.437s[=========>                                                  ] 16% 0.471s[==========>                                                 ] 17% 0.505s[===========>                                                ] 18% 0.538s[===========>                                                ] 19% 0.573s[============>                                               ] 20% 0.607s[=============>                                              ] 21% 0.641s[=============>                                              ] 23% 0.675s[==============>                                             ] 24% 0.71s[===============>                                            ] 25% 0.744s[===============>                                            ] 26% 0.778s[================>                                           ] 27% 0.813s[=================>                                          ] 28% 0.848s[==================>                                         ] 30% 0.883s[==================>                                         ] 31% 0.918s[===================>                                        ] 32% 0.952s[====================>                                       ] 33% 0.987s[====================>                                       ] 34% 1.022s[=====================>                                      ] 35% 1.056s[======================>                                     ] 37% 1.09s[======================>                                     ] 38% 1.126s[=======================>                                    ] 39% 1.161s[========================>                                   ] 40% 1.195s[=========================>                                  ] 41% 1.236s[=========================>                                  ] 42% 1.272s[==========================>                                 ] 44% 1.311s[===========================>                                ] 45% 1.346s[===========================>                                ] 46% 1.38s[============================>                               ] 47% 1.415s[=============================>                              ] 48% 1.449s[==============================>                             ] 50% 1.484s[==============================>                             ] 51% 1.518s[===============================>                            ] 52% 1.552s[================================>                           ] 53% 1.587s[================================>                           ] 54% 1.62s[=================================>                          ] 55% 1.653s[==================================>                         ] 56% 1.688s[==================================>                         ] 58% 1.721s[===================================>                        ] 59% 1.753s[====================================>                       ] 60% 1.788s[====================================>                       ] 61% 1.822s[=====================================>                      ] 62% 1.855s[======================================>                     ] 63% 1.889s[======================================>                     ] 64% 1.922s[=======================================>                    ] 66% 1.955s[========================================>                   ] 67% 1.989s[========================================>                   ] 68% 2.023s[=========================================>                  ] 69% 2.057s[==========================================>                 ] 70% 2.091s[===========================================>                ] 71% 2.125s[===========================================>                ] 72% 2.159s[============================================>               ] 74% 2.193s[=============================================>              ] 75% 2.228s[=============================================>              ] 76% 2.262s[==============================================>             ] 77% 2.296s[===============================================>            ] 78% 2.33s[===============================================>            ] 79% 2.364s[================================================>           ] 81% 2.399s[=================================================>          ] 82% 2.434s[==================================================>         ] 83% 2.468s[==================================================>         ] 84% 2.503s[===================================================>        ] 85% 2.538s[====================================================>       ] 86% 2.573s[====================================================>       ] 88% 2.609s[=====================================================>      ] 89% 2.643s[======================================================>     ] 90% 2.677s[======================================================>     ] 91% 2.712s[=======================================================>    ] 92% 2.747s[========================================================>   ] 93% 2.782s[=========================================================>  ] 95% 2.817s[=========================================================>  ] 96% 2.851s[==========================================================> ] 97% 2.886s[===========================================================>] 98% 2.92s[===========================================================>] 99% 2.955s[===========================================================>] 99% 2.98s
 Symmetrizing...
 Using the given initialization.
 Exaggerating Ps by 12.000000
 Input similarities computed (sparsity = 0.001994)!
 Learning embedding...
 Using FIt-SNE approximation.
-Iteration 50 (50 iterations in 0.57 seconds), cost 5.539950
-Iteration 100 (50 iterations in 0.58 seconds), cost 4.992063
-Iteration 150 (50 iterations in 0.57 seconds), cost 4.869867
-Iteration 200 (50 iterations in 0.57 seconds), cost 4.828269
-Iteration 250 (50 iterations in 0.57 seconds), cost 4.807042
+Iteration 50 (50 iterations in 0.56 seconds), cost 5.517236
+Iteration 100 (50 iterations in 0.56 seconds), cost 4.977564
+Iteration 150 (50 iterations in 0.56 seconds), cost 4.877711
+Iteration 200 (50 iterations in 0.55 seconds), cost 4.826875
+Iteration 250 (50 iterations in 0.55 seconds), cost 4.810792
 Unexaggerating Ps by 12.000000
-Iteration 300 (50 iterations in 0.57 seconds), cost 3.951281
-Iteration 350 (50 iterations in 0.56 seconds), cost 3.573649
-Iteration 400 (50 iterations in 0.63 seconds), cost 3.365755
-Iteration 450 (50 iterations in 0.80 seconds), cost 3.254259
-Iteration 500 (50 iterations in 1.13 seconds), cost 3.162256
-Iteration 550 (50 iterations in 1.23 seconds), cost 3.097966
-Iteration 600 (50 iterations in 1.52 seconds), cost 3.046879
-Iteration 650 (50 iterations in 1.80 seconds), cost 3.015050
-Iteration 700 (50 iterations in 2.51 seconds), cost 2.985760
-Iteration 750 (50 iterations in 2.95 seconds), cost 2.945717
+Iteration 300 (50 iterations in 0.56 seconds), cost 3.940523
+Iteration 350 (50 iterations in 0.55 seconds), cost 3.562682
+Iteration 400 (50 iterations in 0.61 seconds), cost 3.378571
+Iteration 450 (50 iterations in 0.77 seconds), cost 3.254328
+Iteration 500 (50 iterations in 1.09 seconds), cost 3.163556
+Iteration 550 (50 iterations in 1.11 seconds), cost 3.096588
+Iteration 600 (50 iterations in 1.48 seconds), cost 3.052968
+Iteration 650 (50 iterations in 1.64 seconds), cost 3.008032
+Iteration 700 (50 iterations in 2.00 seconds), cost 2.972748
+Iteration 750 (50 iterations in 2.31 seconds), cost 2.941416
 Wrote the 69412 x 2 data matrix successfully.
 Done.
 
->>> tsne_fft: 23.9 s <<<
+>>> tsne_fft: 21.6 s <<<
 cells after QC: 69412, clusters: 21
 R version 4.6.1 (2026-06-24)
 Platform: aarch64-unknown-linux-gnu
-Running under: Ubuntu 24.04.4 LTS
+Running under: Ubuntu 24.04.5 LTS
 
 Matrix products: default
 BLAS:   /usr/lib/aarch64-linux-gnu/openblas-pthread/libblas.so.3 
@@ -87,66 +87,55 @@ attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] harmony_2.0.5       Rcpp_1.1.2          Seurat_5.6.0       
-[4] SeuratObject_5.4.0  sp_2.2-3            data.table_1.18.6.1
+[1] harmony_2.0.5       Rcpp_1.1.2          Seurat_6.0.1       
+[4] SeuratObject_5.4.0  sp_2.2-4            data.table_1.18.6.1
 
 loaded via a namespace (and not attached):
-  [1] deldir_2.0-4           pbapply_1.7-5          gridExtra_2.3.1       
-  [4] rlang_1.3.0            magrittr_2.0.5         RcppAnnoy_0.0.23      
-  [7] otel_0.2.0             matrixStats_1.5.0      ggridges_0.5.7        
- [10] compiler_4.6.1         spatstat.geom_3.8-3    png_0.1-9             
- [13] vctrs_0.7.3            reshape2_1.4.5         stringr_1.6.0         
- [16] pkgconfig_2.0.3        fastmap_1.2.0          promises_1.5.0        
- [19] purrr_1.2.2            jsonlite_2.0.0         goftest_1.2-3         
- [22] later_1.4.8            spatstat.utils_3.2-5   irlba_2.3.7           
- [25] parallel_4.6.1         cluster_2.1.8.2        R6_2.6.1              
- [28] ica_1.0-3              stringi_1.8.9          RColorBrewer_1.1-3    
- [31] spatstat.data_3.1-9    reticulate_1.47.0      parallelly_1.48.0     
- [34] spatstat.univar_3.2-0  lmtest_0.9-40          scattermore_1.2       
- [37] tensor_1.5.1           future.apply_1.20.2    zoo_1.9-1             
- [40] sctransform_0.4.3      httpuv_1.6.17          Matrix_1.7-5          
- [43] splines_4.6.1          igraph_2.3.3           tidyselect_1.2.1      
- [46] abind_1.4-8            codetools_0.2-20       spatstat.random_3.5-2 
- [49] miniUI_0.1.2           spatstat.explore_3.8-3 listenv_1.0.0         
- [52] lattice_0.22-9         tibble_3.3.1           plyr_1.8.9            
- [55] withr_3.0.3            shiny_1.14.0           S7_0.2.2              
- [58] ROCR_1.0-12            Rtsne_0.17             future_1.76.0         
- [61] fastDummies_1.7.6      survival_3.8-6         polyclip_1.10-7       
- [64] fitdistrplus_1.2-6     pillar_1.11.1          leidenbase_0.1.37     
- [67] KernSmooth_2.23-26     plotly_4.12.1          generics_0.1.4        
- [70] RcppHNSW_0.7.0         ggplot2_4.0.3          scales_1.4.0          
- [73] globals_0.19.1         xtable_1.8-8           RhpcBLASctl_0.23-42   
- [76] glue_1.8.1             tools_4.6.1            RSpectra_0.16-2       
- [79] RANN_2.6.3             dotCall64_1.2          cowplot_1.2.0         
- [82] grid_4.6.1             tidyr_1.3.2            nlme_3.1-169          
- [85] patchwork_1.3.2        presto_1.1.0           rsvd_1.0.5            
- [88] cli_3.6.6              spatstat.sparse_3.2-0  spam_2.11-4           
- [91] viridisLite_0.4.3      dplyr_1.2.1            uwot_0.2.5            
- [94] gtable_0.3.6           digest_0.6.39          progressr_1.0.0       
- [97] ggrepel_0.9.8          htmlwidgets_1.6.4      farver_2.1.2          
-[100] htmltools_0.5.9        lifecycle_1.0.5        httr_1.4.9            
-[103] mime_0.13              MASS_7.3-65           
+ [1] dotCall64_1.2       gtable_0.3.6        spam_2.11-4        
+ [4] ggplot2_4.0.3       ggrepel_0.9.8       sctransform_0.4.3  
+ [7] lattice_0.23-1      vctrs_0.7.3         tools_4.6.1        
+[10] generics_0.1.4      parallel_4.6.1      tibble_3.3.1       
+[13] cluster_2.1.8.3     pkgconfig_2.0.3     Matrix_1.7-6       
+[16] KernSmooth_2.23-27  RColorBrewer_1.1-3  S7_0.2.2           
+[19] ggridges_0.5.7      lifecycle_1.0.5     compiler_4.6.1     
+[22] farver_2.1.2        stringr_1.6.0       RhpcBLASctl_0.23-42
+[25] codetools_0.2-20    scattermore_1.2     leidenbase_0.1.37  
+[28] pillar_1.11.1       MASS_7.3-66         uwot_0.2.5         
+[31] parallelly_1.48.0   RSpectra_0.16-2     presto_1.1.0       
+[34] pls_2.9-0           tidyselect_1.2.1    digest_0.6.39      
+[37] Rtsne_0.17          stringi_1.8.9       future_1.80.0      
+[40] purrr_1.2.2         dplyr_1.2.1         reshape2_1.4.5     
+[43] listenv_1.1.0       cowplot_1.2.0       grid_4.6.1         
+[46] cli_3.6.6           magrittr_2.0.5      patchwork_1.3.2    
+[49] fastDummies_1.7.6   future.apply_1.21.0 withr_3.0.3        
+[52] scales_1.4.0        httr_1.4.9          matrixStats_1.5.0  
+[55] globals_0.20.0      igraph_2.3.4        gridExtra_2.3.1    
+[58] progressr_1.1.0     RANN_2.6.3          png_0.1-9          
+[61] ica_1.0-3           pbapply_1.7-5       irlba_2.4.1        
+[64] RcppAnnoy_0.0.23    rlang_1.3.0         glue_1.8.1         
+[67] jsonlite_2.0.0      R6_2.6.1            plyr_1.8.9         
+[70] RcppHNSW_0.7.0     
 Warning message:
 In RunLeiden(object = leiden.graph, leiden_method = leiden_method,  :
   `random.seed` must be greater than 0 for leiden clustering, resetting `random.seed` to 1.
 	Command being timed: "Rscript /bench/pipelines/seurat_standard.R /data /out /scratch"
-	User time (seconds): 475.19
-	System time (seconds): 16.97
-	Percent of CPU this job got: 209%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:55.08
+	User time (seconds): 457.82
+	System time (seconds): 9.45
+	Percent of CPU this job got: 216%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:36.02
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 8116012
+	Maximum resident set size (kbytes): 9233260
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 239
-	Minor (reclaiming a frame) page faults: 12478749
-	Voluntary context switches: 18558
-	Involuntary context switches: 3868
+	Major (requiring I/O) page faults: 137
+	Minor (reclaiming a frame) page faults: 1074187
+	Voluntary context switches: 17566
+	Involuntary context switches: 8868
 	Swaps: 0
-	File system inputs: 0
-	File system outputs: 246120
+	File system inputs: 144320
+	File system outputs: 248260
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

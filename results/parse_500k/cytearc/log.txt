@@ -1,32 +1,32 @@
->>> load: 222.9 s <<<
+>>> load: 264.1 s <<<
 >>> qc: 0.1 s <<<
->>> hvg: 17.7 s <<<
->>> normalise: 14.0 s <<<
->>> pca: 18.4 s <<<
->>> harmony: 153.0 s <<<
->>> knn_snn: 69.8 s <<<
->>> cluster: 15.0 s <<<
->>> umap: 293.3 s <<<
->>> dge: 23.3 s <<<
+>>> hvg: 15.5 s <<<
+>>> normalise: 11.1 s <<<
+>>> pca: 17.5 s <<<
+>>> harmony: 116.2 s <<<
+>>> knn_snn: 74.3 s <<<
+>>> cluster: 15.5 s <<<
+>>> umap: 290.5 s <<<
+>>> dge: 20.8 s <<<
 cells after QC: 346264, clusters: 24
 	Command being timed: "python /bench/pipelines/cytearc_pipeline.py /data /out /scratch"
-	User time (seconds): 2572.06
-	System time (seconds): 157.12
-	Percent of CPU this job got: 328%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 13:49.66
+	User time (seconds): 2327.49
+	System time (seconds): 36.83
+	Percent of CPU this job got: 285%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 13:47.64
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 9285480
+	Maximum resident set size (kbytes): 9425132
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 269
-	Minor (reclaiming a frame) page faults: 88877285
-	Voluntary context switches: 562204
-	Involuntary context switches: 187140
+	Major (requiring I/O) page faults: 104
+	Minor (reclaiming a frame) page faults: 6767811
+	Voluntary context switches: 330899
+	Involuntary context switches: 157291
 	Swaps: 0
-	File system inputs: 1093408
-	File system outputs: 8791144
+	File system inputs: 0
+	File system outputs: 10477555
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

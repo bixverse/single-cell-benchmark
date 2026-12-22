@@ -1,22 +1,22 @@
->>> load: 18.4 s <<<
->>> qc: 2.2 s <<<
+>>> load: 21.0 s <<<
+>>> qc: 1.0 s <<<
 >>> normalise: 0.4 s <<<
 >>> hvg: 0.5 s <<<
->>> pca: 14.9 s <<<
->>> harmony: 83.3 s <<<
->>> knn_snn: 40.0 s <<<
->>> cluster: 122.8 s <<<
->>> cluster_fast: 194.4 s <<<
+>>> pca: 17.4 s <<<
+>>> harmony: 62.9 s <<<
+>>> knn_snn: 39.2 s <<<
+>>> cluster: 90.7 s <<<
+>>> cluster_fast: 191.9 s <<<
 Warning message:
 In clusterKmeans(t(emb), k = as.integer(4 * sqrt(nrow(emb))), num.threads = threads) :
   convergence failure for k-means
->>> umap: 175.4 s <<<
->>> dge: 22.7 s <<<
->>> tsne_quick: 133.4 s <<<
-cells after QC: 482409, clusters: 9, fast clusters: 9 (res 1), 11 (res 2)
+>>> umap: 176.7 s <<<
+>>> dge: 18.0 s <<<
+>>> tsne_quick: 185.8 s <<<
+cells after QC: 482409, clusters: 11, fast clusters: 10 (res 1), 12 (res 2)
 R version 4.6.1 (2026-06-24)
 Platform: aarch64-unknown-linux-gnu
-Running under: Ubuntu 24.04.4 LTS
+Running under: Ubuntu 24.04.5 LTS
 
 Matrix products: default
 BLAS:   /usr/lib/aarch64-linux-gnu/openblas-pthread/libblas.so.3 
@@ -37,43 +37,43 @@ attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] harmony_2.0.5       Rcpp_1.1.2          scrapper_1.6.3     
+[1] harmony_2.0.5       Rcpp_1.1.2          scrapper_1.8.0     
 [4] data.table_1.18.6.1
 
 loaded via a namespace (and not attached):
- [1] Matrix_1.7-5          gtable_0.3.6          dplyr_1.2.1          
- [4] compiler_4.6.1        tidyselect_1.2.1      rhdf5filters_1.24.1  
- [7] parallel_4.6.1        IRanges_2.46.0        scales_1.4.0         
-[10] RhpcBLASctl_0.23-42   lattice_0.22-9        ggplot2_4.0.3        
-[13] R6_2.6.1              XVector_0.52.0        S4Arrays_1.12.1      
-[16] generics_0.1.4        BiocGenerics_0.58.1   tibble_3.3.1         
-[19] DelayedArray_0.38.2   MatrixGenerics_1.24.0 pillar_1.11.1        
-[22] RColorBrewer_1.1-3    BiocNeighbors_2.6.0   rlang_1.3.0          
-[25] S7_0.2.2              SparseArray_1.12.3    cli_3.6.6            
-[28] Rhdf5lib_2.0.0        magrittr_2.0.5        grid_4.6.1           
-[31] cowplot_1.2.0         rhdf5_2.56.1          lifecycle_1.0.5      
-[34] S4Vectors_0.50.3      vctrs_0.7.3           glue_1.8.1           
-[37] farver_2.1.2          codetools_0.2-20      beachmat_2.28.0      
+ [1] Matrix_1.7-6          gtable_0.3.6          dplyr_1.2.1          
+ [4] compiler_4.6.1        tidyselect_1.2.1      rhdf5filters_1.26.0  
+ [7] parallel_4.6.1        IRanges_2.48.0        scales_1.4.0         
+[10] RhpcBLASctl_0.23-42   lattice_0.23-1        ggplot2_4.0.3        
+[13] R6_2.6.1              XVector_0.54.0        S4Arrays_1.14.1      
+[16] generics_0.1.4        BiocGenerics_0.60.1   tibble_3.3.1         
+[19] DelayedArray_0.40.0   MatrixGenerics_1.26.0 pillar_1.11.1        
+[22] RColorBrewer_1.1-3    BiocNeighbors_2.8.0   rlang_1.3.0          
+[25] S7_0.2.2              SparseArray_1.14.0    cli_3.6.6            
+[28] Rhdf5lib_2.2.0        magrittr_2.0.5        grid_4.6.1           
+[31] cowplot_1.2.0         rhdf5_2.58.1          lifecycle_1.0.5      
+[34] S4Vectors_0.52.1      vctrs_0.7.3           glue_1.8.1           
+[37] farver_2.1.2          codetools_0.2-20      beachmat_2.30.0      
 [40] abind_1.4-8           stats4_4.6.1          matrixStats_1.5.0    
 [43] tools_4.6.1           pkgconfig_2.0.3      
 	Command being timed: "Rscript /bench/pipelines/scrapper.R /data /out /scratch"
-	User time (seconds): 1716.18
-	System time (seconds): 52.50
-	Percent of CPU this job got: 215%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 13:41.20
+	User time (seconds): 1985.32
+	System time (seconds): 18.11
+	Percent of CPU this job got: 245%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 13:36.54
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 23822704
+	Maximum resident set size (kbytes): 25143204
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 35310
-	Minor (reclaiming a frame) page faults: 53158246
-	Voluntary context switches: 60821
-	Involuntary context switches: 30539
+	Major (requiring I/O) page faults: 63226
+	Minor (reclaiming a frame) page faults: 4196757
+	Voluntary context switches: 240168
+	Involuntary context switches: 28763
 	Swaps: 0
-	File system inputs: 807520
-	File system outputs: 0
+	File system inputs: 1205808
+	File system outputs: 569324
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

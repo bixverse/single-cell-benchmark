@@ -1,58 +1,36 @@
->>> load: 2.3 s <<<
+>>> load: 4.0 s <<<
 >>> qc: 0.6 s <<<
->>> normalise: 1.9 s <<<
->>> hvg: 1.4 s <<<
->>> pca: 2.2 s <<<
-2026-10-17 20:39:01,649 - harmonypy - INFO - Running Harmony
-2026-10-17 20:39:01,658 - harmonypy - INFO -   Parameters:
-2026-10-17 20:39:01,668 - harmonypy - INFO -     max_iter_harmony: 10
-2026-10-17 20:39:01,673 - harmonypy - INFO -     max_iter_kmeans: 4
-2026-10-17 20:39:01,679 - harmonypy - INFO -     epsilon_cluster: 0.001
-2026-10-17 20:39:01,682 - harmonypy - INFO -     epsilon_harmony: 0.01
-2026-10-17 20:39:01,682 - harmonypy - INFO -     nclust: 100
-2026-10-17 20:39:01,682 - harmonypy - INFO -     block_size: 0.05
-2026-10-17 20:39:01,682 - harmonypy - INFO -     lamb: dynamic (alpha=0.2)
-2026-10-17 20:39:01,683 - harmonypy - INFO -     theta: [2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2.]
-2026-10-17 20:39:01,698 - harmonypy - INFO -     sigma: [0.1 0.1 0.1 0.1 0.1]...
-2026-10-17 20:39:01,705 - harmonypy - INFO -     verbose: True
-2026-10-17 20:39:01,705 - harmonypy - INFO -     random_state: 0
-2026-10-17 20:39:01,705 - harmonypy - INFO -   Data: 30 PCs × 96342 cells
-2026-10-17 20:39:01,705 - harmonypy - INFO -   Batch variables: ['sample']
-2026-10-17 20:39:01,716 - harmonypy - INFO - Computing initial centroids...
-2026-10-17 20:39:01,818 - harmonypy - INFO - Initialization complete.
-2026-10-17 20:39:01,818 - harmonypy - INFO - Iteration 1 of 10
-2026-10-17 20:39:01,894 - harmonypy - INFO - Iteration 2 of 10
-2026-10-17 20:39:01,977 - harmonypy - INFO - Iteration 3 of 10
-2026-10-17 20:39:02,060 - harmonypy - INFO - Iteration 4 of 10
-2026-10-17 20:39:02,142 - harmonypy - INFO - Converged after 4 iterations
->>> harmony: 0.5 s <<<
->>> knn_snn: 26.5 s <<<
->>> cluster: 2.7 s <<<
->>> umap: 37.7 s <<<
->>> dge: 46.1 s <<<
-/bench/pipelines/scanpy_pipeline.py:151: UserWarning: In previous versions of scanpy, calling tsne with `n_jobs` > 1 would use MulticoreTSNE. Now this uses the scikit-learn version of TSNE by default. If you’d like the old behaviour (which is deprecated), pass `use_fast_tsne=True`. Note, MulticoreTSNE is not actually faster anymore.
-  sc.tl.tsne(adata, use_rep="X_pca_harmony", perplexity=30, n_jobs=THREADS)
->>> tsne_default: 167.1 s <<<
->>> tsne_fft: 38.4 s <<<
+>>> hvg: 2.0 s <<<
+>>> normalise: 1.5 s <<<
+>>> pca: 2.0 s <<<
+>>> harmony: 5.5 s <<<
+>>> knn_snn: 65.3 s <<<
+>>> cluster: 2.8 s <<<
+>>> umap: 13.0 s <<<
+2026-12-19 12:51:24.156 | INFO     | illico.asymptotic_wilcoxon:asymptotic_wilcoxon:464 - Found 12 unique groups (min size: 883 cells; max size: 20886 cells), with reference group: None
+  0%|          | 0.00/223k [00:00<?, ?it/s]  1%|▏         | 2.80k/223k [00:00<00:12, 17.9kit/s] 11%|█▏        | 25.1k/223k [00:00<00:02, 84.2kit/s] 23%|██▎       | 50.2k/223k [00:00<00:01, 104kit/s]  34%|███▍      | 75.3k/223k [00:00<00:01, 117kit/s] 45%|████▌     | 100k/223k [00:00<00:00, 123kit/s]  56%|█████▋    | 125k/223k [00:00<00:00, 128kit/s] 68%|██████▊   | 150k/223k [00:01<00:00, 132kit/s] 79%|███████▉  | 175k/223k [00:01<00:00, 133kit/s] 90%|█████████ | 201k/223k [00:01<00:00, 133kit/s]100%|██████████| 223k/223k [00:01<00:00, 135kit/s]
+>>> dge: 8.7 s <<<
+>>> tsne_default: 142.7 s <<<
+>>> tsne_fft: 35.7 s <<<
 cells after QC: 96342, clusters: 11
 	Command being timed: "python /bench/pipelines/scanpy_pipeline.py /data /out"
-	User time (seconds): 1216.39
-	System time (seconds): 120.13
-	Percent of CPU this job got: 385%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:46.54
+	User time (seconds): 1039.26
+	System time (seconds): 5.78
+	Percent of CPU this job got: 344%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:03.35
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 3697792
+	Maximum resident set size (kbytes): 3905416
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 35
-	Minor (reclaiming a frame) page faults: 34563086
-	Voluntary context switches: 365775
-	Involuntary context switches: 11808
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1125174
+	Voluntary context switches: 346951
+	Involuntary context switches: 11526
 	Swaps: 0
-	File system inputs: 1048
-	File system outputs: 122040
+	File system inputs: 0
+	File system outputs: 237624
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

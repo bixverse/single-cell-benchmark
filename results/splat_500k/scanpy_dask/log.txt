@@ -1,57 +1,37 @@
->>> load: 20.7 s <<<
->>> qc: 3.8 s <<<
+>>> load: 78.0 s <<<
+>>> qc: 13.3 s <<<
+>>> hvg: 53.3 s <<<
 >>> normalise: 0.0 s <<<
->>> hvg: 4.4 s <<<
->>> pca: 10.8 s <<<
-2026-10-17 23:53:08,777 - harmonypy - INFO - Running Harmony
-2026-10-17 23:53:08,778 - harmonypy - INFO -   Parameters:
-2026-10-17 23:53:08,778 - harmonypy - INFO -     max_iter_harmony: 10
-2026-10-17 23:53:08,778 - harmonypy - INFO -     max_iter_kmeans: 4
-2026-10-17 23:53:08,778 - harmonypy - INFO -     epsilon_cluster: 0.001
-2026-10-17 23:53:08,778 - harmonypy - INFO -     epsilon_harmony: 0.01
-2026-10-17 23:53:08,778 - harmonypy - INFO -     nclust: 100
-2026-10-17 23:53:08,779 - harmonypy - INFO -     block_size: 0.05
-2026-10-17 23:53:08,779 - harmonypy - INFO -     lamb: dynamic (alpha=0.2)
-2026-10-17 23:53:08,779 - harmonypy - INFO -     theta: [2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2.]
-2026-10-17 23:53:08,779 - harmonypy - INFO -     sigma: [0.1 0.1 0.1 0.1 0.1]...
-2026-10-17 23:53:08,779 - harmonypy - INFO -     verbose: True
-2026-10-17 23:53:08,779 - harmonypy - INFO -     random_state: 0
-2026-10-17 23:53:08,780 - harmonypy - INFO -   Data: 30 PCs × 482409 cells
-2026-10-17 23:53:08,780 - harmonypy - INFO -   Batch variables: ['sample']
-2026-10-17 23:53:08,832 - harmonypy - INFO - Computing initial centroids...
-2026-10-17 23:53:09,275 - harmonypy - INFO - Initialization complete.
-2026-10-17 23:53:09,275 - harmonypy - INFO - Iteration 1 of 10
-2026-10-17 23:53:09,598 - harmonypy - INFO - Iteration 2 of 10
-2026-10-17 23:53:09,970 - harmonypy - INFO - Iteration 3 of 10
-2026-10-17 23:53:10,351 - harmonypy - INFO - Iteration 4 of 10
-2026-10-17 23:53:10,723 - harmonypy - INFO - Converged after 4 iterations
->>> harmony: 2.0 s <<<
->>> knn_snn: 29.5 s <<<
->>> cluster: 19.8 s <<<
->>> umap: 226.2 s <<<
-/bench/pipelines/scanpy_pipeline.py:151: UserWarning: In previous versions of scanpy, calling tsne with `n_jobs` > 1 would use MulticoreTSNE. Now this uses the scikit-learn version of TSNE by default. If you’d like the old behaviour (which is deprecated), pass `use_fast_tsne=True`. Note, MulticoreTSNE is not actually faster anymore.
-  sc.tl.tsne(adata, use_rep="X_pca_harmony", perplexity=30, n_jobs=THREADS)
->>> tsne_default: 1319.4 s <<<
->>> tsne_fft: 155.6 s <<<
-cells after QC: 482409, clusters: 11
+>>> pca: 28.4 s <<<
+>>> harmony: 7.4 s <<<
+>>> knn_snn: 68.1 s <<<
+>>> cluster: 19.0 s <<<
+>>> umap: 58.2 s <<<
+2026-12-19 16:51:28.270 | INFO     | illico.asymptotic_wilcoxon:asymptotic_wilcoxon:464 - Found 12 unique groups (min size: 4559 cells; max size: 104896 cells), with reference group: None
+2026-12-19 16:51:28.270 | INFO     | illico.asymptotic_wilcoxon:asymptotic_wilcoxon:471 - Number of threads is limited when using Dask to avoid oversubscription. Never more than one concurrent thread will be loading data.
+  0%|          | 0.00/227k [00:00<?, ?it/s]  1%|▏         | 2.84k/227k [00:14<19:21, 193it/s]  1%|▏         | 2.84k/227k [00:25<33:49, 111it/s]  3%|▎         | 5.69k/227k [00:28<18:26, 200it/s]  4%|▍         | 8.53k/227k [00:41<17:53, 204it/s]  4%|▍         | 8.53k/227k [00:55<23:48, 153it/s]  5%|▌         | 11.4k/227k [00:55<17:38, 204it/s]  6%|▋         | 14.2k/227k [01:09<17:21, 204it/s]  8%|▊         | 17.1k/227k [01:22<17:00, 206it/s]  8%|▊         | 17.1k/227k [01:35<19:38, 178it/s]  9%|▉         | 19.9k/227k [01:36<16:42, 207it/s] 10%|█         | 22.8k/227k [01:49<16:27, 207it/s] 11%|█▏        | 25.6k/227k [02:03<16:10, 208it/s] 11%|█▏        | 25.6k/227k [02:15<17:49, 189it/s] 13%|█▎        | 28.4k/227k [02:16<15:56, 208it/s] 14%|█▍        | 31.3k/227k [02:30<15:42, 208it/s] 15%|█▌        | 34.1k/227k [02:44<15:28, 208it/s] 15%|█▌        | 34.1k/227k [02:55<16:34, 194it/s] 16%|█▋        | 37.0k/227k [02:57<15:14, 208it/s] 18%|█▊        | 39.8k/227k [03:11<15:01, 208it/s] 19%|█▉        | 42.7k/227k [03:25<14:46, 208it/s] 19%|█▉        | 42.7k/227k [03:35<15:33, 198it/s] 20%|██        | 45.5k/227k [03:38<14:33, 208it/s] 21%|██▏       | 48.3k/227k [03:52<14:20, 208it/s] 21%|██▏       | 48.3k/227k [04:05<15:08, 197it/s] 23%|██▎       | 51.2k/227k [04:06<14:06, 208it/s] 24%|██▍       | 54.0k/227k [04:19<13:51, 208it/s] 25%|██▌       | 56.9k/227k [04:33<13:38, 208it/s] 25%|██▌       | 56.9k/227k [04:45<14:15, 199it/s] 26%|██▋       | 59.7k/227k [04:47<13:24, 208it/s] 28%|██▊       | 62.6k/227k [05:00<13:10, 208it/s] 29%|██▉       | 65.4k/227k [05:14<12:56, 208it/s] 29%|██▉       | 65.4k/227k [05:25<13:25, 201it/s] 30%|███       | 68.3k/227k [05:27<12:42, 208it/s] 31%|███▏      | 71.1k/227k [05:41<12:28, 208it/s] 33%|███▎      | 73.9k/227k [05:54<12:14, 208it/s] 33%|███▎      | 73.9k/227k [06:05<12:37, 202it/s] 34%|███▍      | 76.8k/227k [06:08<12:01, 208it/s] 35%|███▌      | 79.6k/227k [06:21<11:47, 208it/s] 36%|███▋      | 82.5k/227k [06:35<11:33, 209it/s] 36%|███▋      | 82.5k/227k [06:45<11:51, 203it/s] 38%|███▊      | 85.3k/227k [06:49<11:20, 208it/s] 39%|███▉      | 88.2k/227k [07:02<11:06, 208it/s] 39%|███▉      | 88.2k/227k [07:15<11:27, 202it/s] 40%|████      | 91.0k/227k [07:16<10:53, 208it/s] 41%|████▏     | 93.9k/227k [07:30<10:39, 208it/s] 43%|████▎     | 96.7k/227k [07:43<10:25, 208it/s] 43%|████▎     | 96.7k/227k [07:55<10:41, 203it/s] 44%|████▍     | 99.5k/227k [07:57<10:12, 208it/s] 45%|████▌     | 102k/227k [08:10<09:58, 209it/s]  46%|████▋     | 105k/227k [08:24<09:44, 209it/s] 46%|████▋     | 105k/227k [08:35<09:57, 204it/s] 48%|████▊     | 108k/227k [08:38<09:30, 209it/s] 49%|████▉     | 111k/227k [08:51<09:17, 209it/s] 50%|█████     | 114k/227k [09:05<09:03, 209it/s] 50%|█████     | 114k/227k [09:15<09:13, 205it/s] 51%|█████▏    | 117k/227k [09:18<08:49, 209it/s] 53%|█████▎    | 119k/227k [09:32<08:36, 209it/s] 53%|█████▎    | 119k/227k [09:46<08:48, 204it/s] 54%|█████▍    | 122k/227k [09:46<08:22, 209it/s] 55%|█████▌    | 125k/227k [09:59<08:08, 209it/s] 56%|█████▋    | 128k/227k [10:13<07:55, 209it/s] 56%|█████▋    | 128k/227k [10:26<08:04, 204it/s] 58%|█████▊    | 131k/227k [10:26<07:41, 209it/s] 59%|█████▉    | 134k/227k [10:40<07:27, 209it/s] 60%|██████    | 136k/227k [10:54<07:14, 209it/s] 60%|██████    | 136k/227k [11:06<07:22, 205it/s] 61%|██████▏   | 139k/227k [11:07<07:00, 209it/s] 63%|██████▎   | 142k/227k [11:21<06:47, 209it/s] 64%|██████▍   | 145k/227k [11:35<06:33, 209it/s] 64%|██████▍   | 145k/227k [11:46<06:39, 205it/s] 65%|██████▌   | 148k/227k [11:48<06:20, 209it/s] 66%|██████▋   | 151k/227k [12:02<06:06, 209it/s] 66%|██████▋   | 151k/227k [12:16<06:13, 205it/s] 68%|██████▊   | 153k/227k [12:16<05:53, 208it/s] 69%|██████▉   | 156k/227k [12:29<05:39, 208it/s] 70%|███████   | 159k/227k [12:43<05:26, 208it/s] 70%|███████   | 159k/227k [12:56<05:31, 205it/s] 71%|███████▏  | 162k/227k [12:57<05:12, 208it/s] 73%|███████▎  | 165k/227k [13:10<04:59, 208it/s] 74%|███████▍  | 168k/227k [13:24<04:45, 208it/s] 74%|███████▍  | 168k/227k [13:36<04:49, 205it/s] 75%|███████▌  | 170k/227k [13:38<04:31, 208it/s] 76%|███████▋  | 173k/227k [13:51<04:18, 208it/s] 78%|███████▊  | 176k/227k [14:05<04:04, 208it/s] 78%|███████▊  | 176k/227k [14:16<04:07, 206it/s] 79%|███████▉  | 179k/227k [14:18<03:51, 208it/s] 80%|████████  | 182k/227k [14:32<03:37, 208it/s] 81%|████████▏ | 185k/227k [14:45<03:23, 208it/s] 81%|████████▏ | 185k/227k [14:56<03:26, 206it/s] 83%|████████▎ | 187k/227k [14:59<03:10, 208it/s] 84%|████████▍ | 190k/227k [15:13<02:56, 208it/s] 84%|████████▍ | 190k/227k [15:26<02:59, 205it/s] 85%|████████▌ | 193k/227k [15:26<02:43, 208it/s] 86%|████████▋ | 196k/227k [15:40<02:29, 208it/s] 88%|████████▊ | 199k/227k [15:54<02:15, 208it/s] 88%|████████▊ | 199k/227k [16:06<02:17, 206it/s] 89%|████████▉ | 202k/227k [16:08<02:02, 208it/s] 90%|█████████ | 204k/227k [16:21<01:48, 208it/s] 91%|█████████▏| 207k/227k [16:35<01:35, 208it/s] 91%|█████████▏| 207k/227k [16:46<01:36, 206it/s] 93%|█████████▎| 210k/227k [16:48<01:21, 208it/s] 94%|█████████▍| 213k/227k [17:02<01:07, 208it/s] 94%|█████████▍| 213k/227k [17:16<01:08, 206it/s] 95%|█████████▌| 216k/227k [17:16<00:54, 208it/s] 96%|█████████▋| 219k/227k [17:29<00:40, 208it/s] 98%|█████████▊| 221k/227k [17:43<00:27, 208it/s] 98%|█████████▊| 221k/227k [17:56<00:27, 206it/s] 99%|█████████▉| 224k/227k [17:56<00:13, 208it/s]100%|██████████| 227k/227k [18:10<00:00, 208it/s]100%|██████████| 227k/227k [18:10<00:00, 208it/s]
+>>> dge: 1122.9 s <<<
+>>> tsne_default: 1272.2 s <<<
+>>> tsne_fft: 162.0 s <<<
+cells after QC: 482409, clusters: 10
 	Command being timed: "python /bench/pipelines/scanpy_pipeline.py /data /out"
-	User time (seconds): 9043.13
-	System time (seconds): 77.19
-	Percent of CPU this job got: 489%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 31:03.61
+	User time (seconds): 10401.14
+	System time (seconds): 186.57
+	Percent of CPU this job got: 358%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 49:13.88
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 8852644
+	Maximum resident set size (kbytes): 16325168
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 55
-	Minor (reclaiming a frame) page faults: 34563391
-	Voluntary context switches: 1748354
-	Involuntary context switches: 99858
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 17406717
+	Voluntary context switches: 1864993
+	Involuntary context switches: 381778
 	Swaps: 0
-	File system inputs: 12176
-	File system outputs: 129792
+	File system inputs: 0
+	File system outputs: 591645
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

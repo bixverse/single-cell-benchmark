@@ -5,11 +5,23 @@ results/sim_10k/
 results/**/emb_*
 results/**/clusters*
 results/**/markers.csv
-results/harmony_bench/input_*.csv
-results/harmony_bench/**/rep*.csv.gz
 .DS_Store
 vendor/
 rlib/
-scripts/harmony_bench/.venv/
 
 .claude/worktrees/*
+tahoe/results/**/emb_*
+tahoe/results/**/score_cells.csv.gz
+tahoe/results/**/markers.csv
+tahoe/results/*.out
+tahoe/results/tahoe_pilot/bixverse/
+tahoe/results/tahoe_pilot/bixverse_csc32/
+pyenv/
+pyenv-mlx/
+results/**/dge_*.csv
+results/**/markers_*.csv
+results/**/pca.npy
+scratch_native/
+pyenv-blocked/
+__pycache__/
+pyenv-dge/

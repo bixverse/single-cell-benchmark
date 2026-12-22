@@ -1,60 +1,36 @@
->>> load: 2.3 s <<<
+>>> load: 4.3 s <<<
 >>> qc: 0.8 s <<<
->>> normalise: 1.9 s <<<
->>> hvg: 1.4 s <<<
->>> pca: 1.4 s <<<
-2026-10-17 21:33:10,806 - harmonypy - INFO - Running Harmony
-2026-10-17 21:33:10,819 - harmonypy - INFO -   Parameters:
-2026-10-17 21:33:10,827 - harmonypy - INFO -     max_iter_harmony: 10
-2026-10-17 21:33:10,838 - harmonypy - INFO -     max_iter_kmeans: 4
-2026-10-17 21:33:10,844 - harmonypy - INFO -     epsilon_cluster: 0.001
-2026-10-17 21:33:10,856 - harmonypy - INFO -     epsilon_harmony: 0.01
-2026-10-17 21:33:10,856 - harmonypy - INFO -     nclust: 100
-2026-10-17 21:33:10,856 - harmonypy - INFO -     block_size: 0.05
-2026-10-17 21:33:10,856 - harmonypy - INFO -     lamb: dynamic (alpha=0.2)
-2026-10-17 21:33:10,856 - harmonypy - INFO -     theta: [2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2. 2.]
-2026-10-17 21:33:10,857 - harmonypy - INFO -     sigma: [0.1 0.1 0.1 0.1 0.1]...
-2026-10-17 21:33:10,857 - harmonypy - INFO -     verbose: True
-2026-10-17 21:33:10,857 - harmonypy - INFO -     random_state: 0
-2026-10-17 21:33:10,857 - harmonypy - INFO -   Data: 30 PCs × 69412 cells
-2026-10-17 21:33:10,857 - harmonypy - INFO -   Batch variables: ['sample']
-2026-10-17 21:33:10,868 - harmonypy - INFO - Computing initial centroids...
-2026-10-17 21:33:10,950 - harmonypy - INFO - Initialization complete.
-2026-10-17 21:33:10,950 - harmonypy - INFO - Iteration 1 of 10
-2026-10-17 21:33:11,014 - harmonypy - INFO - Iteration 2 of 10
-2026-10-17 21:33:11,084 - harmonypy - INFO - Iteration 3 of 10
-2026-10-17 21:33:11,154 - harmonypy - INFO - Iteration 4 of 10
-2026-10-17 21:33:11,223 - harmonypy - INFO - Iteration 5 of 10
-2026-10-17 21:33:11,293 - harmonypy - INFO - Iteration 6 of 10
-2026-10-17 21:33:11,362 - harmonypy - INFO - Converged after 6 iterations
->>> harmony: 0.6 s <<<
->>> knn_snn: 26.9 s <<<
->>> cluster: 2.0 s <<<
->>> umap: 26.6 s <<<
->>> dge: 51.9 s <<<
-/bench/pipelines/scanpy_pipeline.py:151: UserWarning: In previous versions of scanpy, calling tsne with `n_jobs` > 1 would use MulticoreTSNE. Now this uses the scikit-learn version of TSNE by default. If you’d like the old behaviour (which is deprecated), pass `use_fast_tsne=True`. Note, MulticoreTSNE is not actually faster anymore.
-  sc.tl.tsne(adata, use_rep="X_pca_harmony", perplexity=30, n_jobs=THREADS)
->>> tsne_default: 94.6 s <<<
->>> tsne_fft: 32.0 s <<<
-cells after QC: 69412, clusters: 15
+>>> hvg: 2.0 s <<<
+>>> normalise: 1.5 s <<<
+>>> pca: 1.8 s <<<
+>>> harmony: 5.6 s <<<
+>>> knn_snn: 66.3 s <<<
+>>> cluster: 1.9 s <<<
+>>> umap: 11.1 s <<<
+2026-12-21 15:50:21.393 | INFO     | illico.asymptotic_wilcoxon:asymptotic_wilcoxon:464 - Found 24 unique groups (min size: 1640 cells; max size: 4461 cells), with reference group: None
+  0%|          | 0.00/736k [00:00<?, ?it/s]  1%|          | 6.14k/736k [00:00<00:20, 36.1kit/s]  8%|▊         | 55.3k/736k [00:00<00:03, 172kit/s]  14%|█▍        | 104k/736k [00:00<00:02, 215kit/s]  21%|██        | 154k/736k [00:00<00:02, 241kit/s] 28%|██▊       | 203k/736k [00:00<00:01, 267kit/s] 34%|███▍      | 252k/736k [00:00<00:01, 282kit/s] 41%|████      | 301k/736k [00:01<00:01, 300kit/s] 48%|████▊     | 356k/736k [00:01<00:01, 322kit/s] 64%|██████▍   | 473k/736k [00:01<00:00, 391kit/s] 87%|████████▋ | 638k/736k [00:01<00:00, 484kit/s]100%|██████████| 736k/736k [00:01<00:00, 534kit/s]
+>>> dge: 8.5 s <<<
+>>> tsne_default: 96.8 s <<<
+>>> tsne_fft: 31.4 s <<<
+cells after QC: 69412, clusters: 14
 	Command being timed: "python /bench/pipelines/scanpy_pipeline.py /data /out"
-	User time (seconds): 791.54
-	System time (seconds): 134.26
-	Percent of CPU this job got: 373%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:07.68
+	User time (seconds): 748.42
+	System time (seconds): 5.18
+	Percent of CPU this job got: 316%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:58.39
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 3264580
+	Maximum resident set size (kbytes): 3699352
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 31
-	Minor (reclaiming a frame) page faults: 34526799
-	Voluntary context switches: 263724
-	Involuntary context switches: 7780
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1756782
+	Voluntary context switches: 256930
+	Involuntary context switches: 10053
 	Swaps: 0
-	File system inputs: 1048
-	File system outputs: 121944
+	File system inputs: 0
+	File system outputs: 141797
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

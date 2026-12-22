@@ -1,43 +1,38 @@
-WARNING: `obsm` slot in H5ad file is empty.
-WARNING: `obsm` slot in H5ad file is empty.
-WARNING: `obsm` slot in H5ad file is empty.
-WARNING: `obsm` slot in H5ad file is empty.
-WARNING: `obsm` slot in H5ad file is empty.
 INFO: execution countsImportBand: read=1/1 compute=1/1 write=1/1 fetch=0.00s compute=0.00s readerWait=0.00s computeWait=0.00s held=0 reason=1 compute workers used because each unit needs 3213411256 bytes; 1 writers used because each unit needs 3213411256 bytes
 INFO: execution countsImportBand: read=1/1 compute=1/1 write=1/1 fetch=0.00s compute=0.00s readerWait=0.00s computeWait=0.00s held=0 reason=1 compute workers used because each unit needs 3213411256 bytes; 1 writers used because each unit needs 3213411256 bytes
 INFO: execution countsImportBand: read=1/1 compute=1/1 write=1/1 fetch=0.00s compute=0.00s readerWait=0.00s computeWait=0.00s held=0 reason=1 compute workers used because each unit needs 3213411256 bytes; 1 writers used because each unit needs 3213411256 bytes
 INFO: execution countsImportBand: read=1/1 compute=1/1 write=1/1 fetch=0.00s compute=0.00s readerWait=0.00s computeWait=0.00s held=0 reason=1 compute workers used because each unit needs 3213411256 bytes; 1 writers used because each unit needs 3213411256 bytes
 WARNING: No matches found for pattern ^MT-. Percentage feature RNA_percentMito is unavailable
 WARNING: No matches found for pattern ^RPS|^RPL|^MRPS|^MRPL. Percentage feature RNA_percentRibo is unavailable
->>> load: 66.9 s <<<
+>>> load: 63.0 s <<<
 >>> qc: 0.1 s <<<
->>> hvg: 13.6 s <<<
->>> normalise: 28.1 s <<<
->>> pca: 54.5 s <<<
->>> harmony: 148.4 s <<<
->>> knn_snn: 392.8 s <<<
->>> cluster: 19.6 s <<<
->>> umap: 868.9 s <<<
->>> dge: 24.5 s <<<
-cells after QC: 964763, clusters: 11
+>>> hvg: 11.4 s <<<
+>>> normalise: 26.5 s <<<
+>>> pca: 48.6 s <<<
+>>> harmony: 232.8 s <<<
+>>> knn_snn: 372.0 s <<<
+>>> cluster: 20.4 s <<<
+>>> umap: 870.2 s <<<
+>>> dge: 21.8 s <<<
+cells after QC: 964763, clusters: 10
 	Command being timed: "python /bench/pipelines/cytearc_pipeline.py /data /out /scratch"
-	User time (seconds): 3611.44
-	System time (seconds): 130.60
-	Percent of CPU this job got: 216%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 28:51.65
+	User time (seconds): 4215.76
+	System time (seconds): 41.46
+	Percent of CPU this job got: 239%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 29:40.88
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 7490624
+	Maximum resident set size (kbytes): 8992292
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 33
-	Minor (reclaiming a frame) page faults: 64237829
-	Voluntary context switches: 639697
-	Involuntary context switches: 173368
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 6920383
+	Voluntary context switches: 334185
+	Involuntary context switches: 155866
 	Swaps: 0
-	File system inputs: 1228344
-	File system outputs: 18829240
+	File system inputs: 0
+	File system outputs: 22267874
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

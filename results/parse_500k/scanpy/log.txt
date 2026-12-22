@@ -1,22 +1,22 @@
 Command terminated by signal 9
 	Command being timed: "python /bench/pipelines/scanpy_pipeline.py /data /out"
-	User time (seconds): 147.48
-	System time (seconds): 19.06
-	Percent of CPU this job got: 140%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:58.26
+	User time (seconds): 143.23
+	System time (seconds): 3.11
+	Percent of CPU this job got: 116%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:05.49
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 23436084
+	Maximum resident set size (kbytes): 25205704
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 7314
-	Minor (reclaiming a frame) page faults: 3139518
-	Voluntary context switches: 25299
-	Involuntary context switches: 46131
+	Major (requiring I/O) page faults: 358
+	Minor (reclaiming a frame) page faults: 119626
+	Voluntary context switches: 8488
+	Involuntary context switches: 16834
 	Swaps: 0
-	File system inputs: 810040
-	File system outputs: 108632
+	File system inputs: 6928
+	File system outputs: 109256
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

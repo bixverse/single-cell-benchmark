@@ -1,11 +1,11 @@
->>> load: 129.0 s <<<
+>>> load: 159.3 s <<<
 >>> qc: 8.5 s <<<
->>> normalise: 4.1 s <<<
->>> hvg: 24.5 s <<<
->>> pca: 463.0 s <<<
->>> harmony: 175.1 s <<<
->>> knn_snn: 94.8 s <<<
->>> cluster: 342.7 s <<<
->>> umap: 545.8 s <<<
->>> dge: 517.6 s <<<
+>>> normalise: 3.9 s <<<
+>>> hvg: 24.6 s <<<
+>>> pca: 484.3 s <<<
+>>> harmony: 118.2 s <<<
+>>> knn_snn: 93.3 s <<<
+>>> cluster: 303.0 s <<<
+>>> umap: 530.7 s <<<
+>>> dge: 611.7 s <<<
 exit=124

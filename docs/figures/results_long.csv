@@ -1,870 +1,1069 @@
-column,size,cells,step,seconds,peak_gb,status
-bixverse mtx,parse_100k,69412,load,9.99,1.55,ok
-bixverse mtx,parse_100k,69412,qc,0.62,1.55,ok
-bixverse mtx,parse_100k,69412,hvg,0.35,1.55,ok
-bixverse mtx,parse_100k,69412,pca,0.64,1.55,ok
-bixverse mtx,parse_100k,69412,harmony,0.58,1.55,ok
-bixverse mtx,parse_100k,69412,knn_snn,2.04,1.55,ok
-bixverse mtx,parse_100k,69412,cluster,0.80,1.55,ok
-bixverse mtx,parse_100k,69412,cluster_fast,0.74,1.55,ok
-bixverse mtx,parse_100k,69412,umap,2.54,1.55,ok
-bixverse mtx,parse_100k,69412,dge,0.74,1.55,ok
-bixverse mtx,parse_100k,69412,tsne_default,25.79,1.55,ok
-bixverse mtx,parse_100k,69412,tsne_fft,7.80,1.55,ok
-bixverse mtx,parse_100k,69412,tsne_quick,4.55,1.55,ok
-bixverse h5ad,parse_100k,69412,load,5.90,1.67,ok
-bixverse h5ad,parse_100k,69412,qc,0.76,1.67,ok
-bixverse h5ad,parse_100k,69412,hvg,0.37,1.67,ok
-bixverse h5ad,parse_100k,69412,pca,0.53,1.67,ok
-bixverse h5ad,parse_100k,69412,harmony,0.56,1.67,ok
-bixverse h5ad,parse_100k,69412,knn_snn,2.10,1.67,ok
-bixverse h5ad,parse_100k,69412,cluster,0.86,1.67,ok
-bixverse h5ad,parse_100k,69412,cluster_fast,0.79,1.67,ok
-bixverse h5ad,parse_100k,69412,umap,2.69,1.67,ok
-bixverse h5ad,parse_100k,69412,dge,0.77,1.67,ok
-bixverse h5ad,parse_100k,69412,tsne_default,25.65,1.67,ok
-bixverse h5ad,parse_100k,69412,tsne_fft,7.70,1.67,ok
-bixverse h5ad,parse_100k,69412,tsne_quick,4.76,1.67,ok
-bixverse GPU*,parse_100k,69412,load,5.10,2.22,ok
-bixverse GPU*,parse_100k,69412,qc,0.36,2.22,ok
-bixverse GPU*,parse_100k,69412,hvg,0.25,2.22,ok
-bixverse GPU*,parse_100k,69412,pca,0.44,2.22,ok
-bixverse GPU*,parse_100k,69412,harmony,0.74,2.22,ok
-bixverse GPU*,parse_100k,69412,knn_snn,1.12,2.22,ok
-bixverse GPU*,parse_100k,69412,cluster,0.72,2.22,ok
-bixverse GPU*,parse_100k,69412,cluster_fast,0.39,2.22,ok
-bixverse GPU*,parse_100k,69412,umap,0.56,2.22,ok
-bixverse GPU*,parse_100k,69412,dge,0.61,2.22,ok
-bixverse GPU*,parse_100k,69412,tsne_default,25.53,2.22,ok
-bixverse GPU*,parse_100k,69412,tsne_fft,2.31,2.22,ok
-bixverse GPU*,parse_100k,69412,tsne_quick,2.91,2.22,ok
-bixverse MLX*,parse_100k,69412,load,4.90,1.43,ok
-bixverse MLX*,parse_100k,69412,qc,0.34,1.43,ok
-bixverse MLX*,parse_100k,69412,hvg,0.24,1.43,ok
-bixverse MLX*,parse_100k,69412,pca,0.33,1.43,ok
-bixverse MLX*,parse_100k,69412,harmony,0.37,1.43,ok
-bixverse MLX*,parse_100k,69412,knn_snn,1.09,1.43,ok
-bixverse MLX*,parse_100k,69412,cluster,0.70,1.43,ok
-bixverse MLX*,parse_100k,69412,cluster_fast,0.26,1.43,ok
-bixverse MLX*,parse_100k,69412,umap,0.53,1.43,ok
-bixverse MLX*,parse_100k,69412,dge,0.65,1.43,ok
-bixverse MLX*,parse_100k,69412,tsne_default,24.71,1.43,ok
-bixverse MLX*,parse_100k,69412,tsne_fft,2.15,1.43,ok
-bixverse MLX*,parse_100k,69412,tsne_quick,2.78,1.43,ok
-Scanpy mtx,parse_100k,69412,load,19.40,6.02,ok
-Scanpy mtx,parse_100k,69412,qc,0.73,6.02,ok
-Scanpy mtx,parse_100k,69412,normalise,2.01,6.02,ok
-Scanpy mtx,parse_100k,69412,hvg,1.35,6.02,ok
-Scanpy mtx,parse_100k,69412,pca,1.41,6.02,ok
-Scanpy mtx,parse_100k,69412,harmony,0.57,6.02,ok
-Scanpy mtx,parse_100k,69412,knn_snn,26.97,6.02,ok
-Scanpy mtx,parse_100k,69412,cluster,1.97,6.02,ok
-Scanpy mtx,parse_100k,69412,umap,26.75,6.02,ok
-Scanpy mtx,parse_100k,69412,dge,55.69,6.02,ok
-Scanpy mtx,parse_100k,69412,tsne_default,96.13,6.02,ok
-Scanpy mtx,parse_100k,69412,tsne_fft,31.93,6.02,ok
-Scanpy h5ad,parse_100k,69412,load,2.30,2.04,ok
-Scanpy h5ad,parse_100k,69412,qc,0.75,2.04,ok
-Scanpy h5ad,parse_100k,69412,normalise,1.88,2.04,ok
-Scanpy h5ad,parse_100k,69412,hvg,1.40,2.04,ok
-Scanpy h5ad,parse_100k,69412,pca,1.38,2.04,ok
-Scanpy h5ad,parse_100k,69412,harmony,0.58,2.04,ok
-Scanpy h5ad,parse_100k,69412,knn_snn,26.91,2.04,ok
-Scanpy h5ad,parse_100k,69412,cluster,1.96,2.04,ok
-Scanpy h5ad,parse_100k,69412,umap,26.60,2.04,ok
-Scanpy h5ad,parse_100k,69412,dge,51.86,2.04,ok
-Scanpy h5ad,parse_100k,69412,tsne_default,94.57,2.04,ok
-Scanpy h5ad,parse_100k,69412,tsne_fft,31.95,2.04,ok
-Scanpy dask,parse_100k,69412,load,6.10,1.63,ok
-Scanpy dask,parse_100k,69412,qc,1.11,1.63,ok
-Scanpy dask,parse_100k,69412,normalise,0.00,1.63,ok
-Scanpy dask,parse_100k,69412,hvg,1.74,1.63,ok
-Scanpy dask,parse_100k,69412,pca,3.97,1.63,ok
-Scanpy dask,parse_100k,69412,harmony,0.52,1.63,ok
-Scanpy dask,parse_100k,69412,knn_snn,23.69,1.63,ok
-Scanpy dask,parse_100k,69412,cluster,1.95,1.63,ok
-Scanpy dask,parse_100k,69412,umap,26.37,1.63,ok
-Scanpy dask,parse_100k,69412,tsne_default,102.27,1.63,ok
-Scanpy dask,parse_100k,69412,tsne_fft,31.02,1.63,ok
-scrapper mtx,parse_100k,69412,load,37.05,5.21,ok
-scrapper mtx,parse_100k,69412,qc,0.42,5.21,ok
-scrapper mtx,parse_100k,69412,normalise,0.11,5.21,ok
-scrapper mtx,parse_100k,69412,hvg,0.16,5.21,ok
-scrapper mtx,parse_100k,69412,pca,2.34,5.21,ok
-scrapper mtx,parse_100k,69412,harmony,12.22,5.21,ok
-scrapper mtx,parse_100k,69412,knn_snn,4.37,5.21,ok
-scrapper mtx,parse_100k,69412,cluster,8.43,5.21,ok
-scrapper mtx,parse_100k,69412,cluster_fast,10.44,5.21,ok
-scrapper mtx,parse_100k,69412,umap,28.10,5.21,ok
-scrapper mtx,parse_100k,69412,dge,6.03,5.21,ok
-scrapper mtx,parse_100k,69412,tsne_quick,13.99,5.21,ok
-scrapper h5ad,parse_100k,69412,load,5.05,4.84,ok
-scrapper h5ad,parse_100k,69412,qc,0.44,4.84,ok
-scrapper h5ad,parse_100k,69412,normalise,0.11,4.84,ok
-scrapper h5ad,parse_100k,69412,hvg,0.16,4.84,ok
-scrapper h5ad,parse_100k,69412,pca,2.40,4.84,ok
-scrapper h5ad,parse_100k,69412,harmony,13.63,4.84,ok
-scrapper h5ad,parse_100k,69412,knn_snn,4.39,4.84,ok
-scrapper h5ad,parse_100k,69412,cluster,9.34,4.84,ok
-scrapper h5ad,parse_100k,69412,cluster_fast,10.64,4.84,ok
-scrapper h5ad,parse_100k,69412,umap,28.02,4.84,ok
-scrapper h5ad,parse_100k,69412,dge,6.31,4.84,ok
-scrapper h5ad,parse_100k,69412,tsne_quick,15.29,4.84,ok
-scrapper HDF5,parse_100k,69412,load,74.32,2.72,ok
-scrapper HDF5,parse_100k,69412,qc,1.14,2.72,ok
-scrapper HDF5,parse_100k,69412,normalise,0.01,2.72,ok
-scrapper HDF5,parse_100k,69412,hvg,2.75,2.72,ok
-scrapper HDF5,parse_100k,69412,pca,9.87,2.72,ok
-scrapper HDF5,parse_100k,69412,harmony,12.62,2.72,ok
-scrapper HDF5,parse_100k,69412,knn_snn,4.41,2.72,ok
-scrapper HDF5,parse_100k,69412,cluster,8.58,2.72,ok
-scrapper HDF5,parse_100k,69412,cluster_fast,10.46,2.72,ok
-scrapper HDF5,parse_100k,69412,umap,28.18,2.72,ok
-scrapper HDF5,parse_100k,69412,dge,61.34,2.72,ok
-scrapper HDF5,parse_100k,69412,tsne_quick,14.49,2.72,ok
-Seurat std mtx,parse_100k,69412,load,40.95,7.71,ok
-Seurat std mtx,parse_100k,69412,qc,2.70,7.71,ok
-Seurat std mtx,parse_100k,69412,normalise,0.15,7.71,ok
-Seurat std mtx,parse_100k,69412,hvg,4.03,7.71,ok
-Seurat std mtx,parse_100k,69412,pca,6.89,7.71,ok
-Seurat std mtx,parse_100k,69412,harmony,13.48,7.71,ok
-Seurat std mtx,parse_100k,69412,knn_snn,5.34,7.71,ok
-Seurat std mtx,parse_100k,69412,cluster,17.80,7.71,ok
-Seurat std mtx,parse_100k,69412,umap,34.69,7.71,ok
-Seurat std mtx,parse_100k,69412,dge,15.36,7.71,ok
-Seurat std mtx,parse_100k,69412,tsne_default,67.00,7.71,ok
-Seurat std mtx,parse_100k,69412,tsne_fft,23.88,7.71,ok
-Seurat std h5ad,parse_100k,69412,load,8.89,7.78,ok
-Seurat std h5ad,parse_100k,69412,qc,2.65,7.78,ok
-Seurat std h5ad,parse_100k,69412,normalise,0.15,7.78,ok
-Seurat std h5ad,parse_100k,69412,hvg,4.03,7.78,ok
-Seurat std h5ad,parse_100k,69412,pca,7.29,7.78,ok
-Seurat std h5ad,parse_100k,69412,harmony,13.28,7.78,ok
-Seurat std h5ad,parse_100k,69412,knn_snn,5.42,7.78,ok
-Seurat std h5ad,parse_100k,69412,cluster,17.75,7.78,ok
-Seurat std h5ad,parse_100k,69412,umap,34.76,7.78,ok
-Seurat std h5ad,parse_100k,69412,dge,15.25,7.78,ok
-Seurat std h5ad,parse_100k,69412,tsne_default,71.79,7.78,ok
-Seurat std h5ad,parse_100k,69412,tsne_fft,24.57,7.78,ok
-Seurat BPCells,parse_100k,69412,load,14.54,2.55,ok
-Seurat BPCells,parse_100k,69412,qc,1.17,2.55,ok
-Seurat BPCells,parse_100k,69412,normalise,0.51,2.55,ok
-Seurat BPCells,parse_100k,69412,hvg,4.01,2.55,ok
-Seurat BPCells,parse_100k,69412,pca,74.67,2.55,ok
-Seurat BPCells,parse_100k,69412,harmony,13.96,2.55,ok
-Seurat BPCells,parse_100k,69412,knn_snn,5.63,2.55,ok
-Seurat BPCells,parse_100k,69412,cluster,18.05,2.55,ok
-Seurat BPCells,parse_100k,69412,umap,35.30,2.55,ok
-Seurat BPCells,parse_100k,69412,dge,118.20,2.55,ok
-Seurat BPCells,parse_100k,69412,tsne_default,75.93,2.55,ok
-Seurat BPCells,parse_100k,69412,tsne_fft,24.20,2.55,ok
-CyteArc mtx,parse_100k,69412,load,42.65,8.01,ok
-CyteArc mtx,parse_100k,69412,qc,0.06,8.01,ok
-CyteArc mtx,parse_100k,69412,normalise,3.51,8.01,ok
-CyteArc mtx,parse_100k,69412,hvg,4.92,8.01,ok
-CyteArc mtx,parse_100k,69412,pca,4.76,8.01,ok
-CyteArc mtx,parse_100k,69412,harmony,25.93,8.01,ok
-CyteArc mtx,parse_100k,69412,knn_snn,16.66,8.01,ok
-CyteArc mtx,parse_100k,69412,cluster,14.39,8.01,ok
-CyteArc mtx,parse_100k,69412,umap,59.02,8.01,ok
-CyteArc mtx,parse_100k,69412,dge,8.87,8.01,ok
-CyteArc h5ad,parse_100k,69412,load,20.42,9.09,ok
-CyteArc h5ad,parse_100k,69412,qc,0.06,9.09,ok
-CyteArc h5ad,parse_100k,69412,normalise,3.46,9.09,ok
-CyteArc h5ad,parse_100k,69412,hvg,4.97,9.09,ok
-CyteArc h5ad,parse_100k,69412,pca,4.67,9.09,ok
-CyteArc h5ad,parse_100k,69412,harmony,25.29,9.09,ok
-CyteArc h5ad,parse_100k,69412,knn_snn,16.42,9.09,ok
-CyteArc h5ad,parse_100k,69412,cluster,14.44,9.09,ok
-CyteArc h5ad,parse_100k,69412,umap,58.97,9.09,ok
-CyteArc h5ad,parse_100k,69412,dge,9.11,9.09,ok
-bixverse mtx,parse_500k,346259,load,46.18,6.25,ok
-bixverse mtx,parse_500k,346259,qc,1.84,6.25,ok
-bixverse mtx,parse_500k,346259,hvg,1.05,6.25,ok
-bixverse mtx,parse_500k,346259,pca,2.17,6.25,ok
-bixverse mtx,parse_500k,346259,harmony,2.13,6.25,ok
-bixverse mtx,parse_500k,346259,knn_snn,11.50,6.25,ok
-bixverse mtx,parse_500k,346259,cluster,3.97,6.25,ok
-bixverse mtx,parse_500k,346259,cluster_fast,11.92,6.25,ok
-bixverse mtx,parse_500k,346259,umap,22.02,6.25,ok
-bixverse mtx,parse_500k,346259,dge,2.83,6.25,ok
-bixverse mtx,parse_500k,346259,tsne_default,151.10,6.25,ok
-bixverse mtx,parse_500k,346259,tsne_fft,38.96,6.25,ok
-bixverse mtx,parse_500k,346259,tsne_quick,24.46,6.25,ok
-bixverse h5ad,parse_500k,346259,load,25.01,6.57,ok
-bixverse h5ad,parse_500k,346259,qc,1.75,6.57,ok
-bixverse h5ad,parse_500k,346259,hvg,1.09,6.57,ok
-bixverse h5ad,parse_500k,346259,pca,1.97,6.57,ok
-bixverse h5ad,parse_500k,346259,harmony,2.26,6.57,ok
-bixverse h5ad,parse_500k,346259,knn_snn,11.51,6.57,ok
-bixverse h5ad,parse_500k,346259,cluster,4.14,6.57,ok
-bixverse h5ad,parse_500k,346259,cluster_fast,12.10,6.57,ok
-bixverse h5ad,parse_500k,346259,umap,22.17,6.57,ok
-bixverse h5ad,parse_500k,346259,dge,2.90,6.57,ok
-bixverse h5ad,parse_500k,346259,tsne_default,153.96,6.57,ok
-bixverse h5ad,parse_500k,346259,tsne_fft,37.98,6.57,ok
-bixverse h5ad,parse_500k,346259,tsne_quick,24.93,6.57,ok
-bixverse GPU*,parse_500k,346259,load,20.90,5.93,ok
-bixverse GPU*,parse_500k,346259,qc,1.22,5.93,ok
-bixverse GPU*,parse_500k,346259,hvg,0.83,5.93,ok
-bixverse GPU*,parse_500k,346259,pca,1.05,5.93,ok
-bixverse GPU*,parse_500k,346259,harmony,1.26,5.93,ok
-bixverse GPU*,parse_500k,346259,knn_snn,5.79,5.93,ok
-bixverse GPU*,parse_500k,346259,cluster,3.27,5.93,ok
-bixverse GPU*,parse_500k,346259,cluster_fast,1.88,5.93,ok
-bixverse GPU*,parse_500k,346259,umap,2.63,5.93,ok
-bixverse GPU*,parse_500k,346259,dge,2.39,5.93,ok
-bixverse GPU*,parse_500k,346259,tsne_default,136.36,5.93,ok
-bixverse GPU*,parse_500k,346259,tsne_fft,9.45,5.93,ok
-bixverse GPU*,parse_500k,346259,tsne_quick,15.02,5.93,ok
-bixverse MLX*,parse_500k,346259,load,20.58,5.91,ok
-bixverse MLX*,parse_500k,346259,qc,1.21,5.91,ok
-bixverse MLX*,parse_500k,346259,hvg,0.80,5.91,ok
-bixverse MLX*,parse_500k,346259,pca,0.84,5.91,ok
-bixverse MLX*,parse_500k,346259,harmony,0.78,5.91,ok
-bixverse MLX*,parse_500k,346259,knn_snn,5.37,5.91,ok
-bixverse MLX*,parse_500k,346259,cluster,3.29,5.91,ok
-bixverse MLX*,parse_500k,346259,cluster_fast,1.58,5.91,ok
-bixverse MLX*,parse_500k,346259,umap,2.46,5.91,ok
-bixverse MLX*,parse_500k,346259,dge,2.34,5.91,ok
-bixverse MLX*,parse_500k,346259,tsne_default,134.57,5.91,ok
-bixverse MLX*,parse_500k,346259,tsne_fft,13.83,5.91,ok
-bixverse MLX*,parse_500k,346259,tsne_quick,13.53,5.91,ok
-Scanpy mtx,parse_500k,346259,load,,22.17,OOM
-Scanpy h5ad,parse_500k,346259,load,11.87,14.21,ok
-Scanpy h5ad,parse_500k,346259,qc,3.78,14.21,ok
-Scanpy h5ad,parse_500k,346259,normalise,3.48,14.21,ok
-Scanpy h5ad,parse_500k,346259,hvg,3.16,14.21,ok
-Scanpy h5ad,parse_500k,346259,pca,5.67,14.21,ok
-Scanpy h5ad,parse_500k,346259,harmony,2.37,14.21,ok
-Scanpy h5ad,parse_500k,346259,knn_snn,30.73,14.21,ok
-Scanpy h5ad,parse_500k,346259,cluster,14.07,14.21,ok
-Scanpy h5ad,parse_500k,346259,umap,154.98,14.21,ok
-Scanpy h5ad,parse_500k,346259,dge,602.19,14.21,ok
-Scanpy h5ad,parse_500k,346259,tsne_default,795.52,14.21,ok
-Scanpy h5ad,parse_500k,346259,tsne_fft,109.33,14.21,ok
-Scanpy dask,parse_500k,346259,load,22.91,6.73,ok
-Scanpy dask,parse_500k,346259,qc,4.00,6.73,ok
-Scanpy dask,parse_500k,346259,normalise,0.00,6.73,ok
-Scanpy dask,parse_500k,346259,hvg,5.02,6.73,ok
-Scanpy dask,parse_500k,346259,pca,9.81,6.73,ok
-Scanpy dask,parse_500k,346259,harmony,2.32,6.73,ok
-Scanpy dask,parse_500k,346259,knn_snn,27.16,6.73,ok
-Scanpy dask,parse_500k,346259,cluster,12.98,6.73,ok
-Scanpy dask,parse_500k,346259,umap,152.89,6.73,ok
-Scanpy dask,parse_500k,346259,tsne_default,806.25,6.73,ok
-Scanpy dask,parse_500k,346259,tsne_fft,109.31,6.73,ok
-scrapper mtx,parse_500k,346259,load,,22.77,OOM
-scrapper h5ad,parse_500k,346259,load,18.87,20.85,ok
-scrapper h5ad,parse_500k,346259,qc,2.13,20.85,ok
-scrapper h5ad,parse_500k,346259,normalise,0.38,20.85,ok
-scrapper h5ad,parse_500k,346259,hvg,0.86,20.85,ok
-scrapper h5ad,parse_500k,346259,pca,14.42,20.85,ok
-scrapper h5ad,parse_500k,346259,harmony,87.13,20.85,ok
-scrapper h5ad,parse_500k,346259,knn_snn,27.13,20.85,ok
-scrapper h5ad,parse_500k,346259,cluster,85.38,20.85,ok
-scrapper h5ad,parse_500k,346259,cluster_fast,117.51,20.85,ok
-scrapper h5ad,parse_500k,346259,umap,127.91,20.85,ok
-scrapper h5ad,parse_500k,346259,dge,39.20,20.85,ok
-scrapper h5ad,parse_500k,346259,tsne_quick,84.12,20.85,ok
-scrapper HDF5,parse_500k,346259,load,371.73,8.26,ok
-scrapper HDF5,parse_500k,346259,qc,5.62,8.26,ok
-scrapper HDF5,parse_500k,346259,normalise,0.01,8.26,ok
-scrapper HDF5,parse_500k,346259,hvg,13.35,8.26,ok
-scrapper HDF5,parse_500k,346259,pca,50.52,8.26,ok
-scrapper HDF5,parse_500k,346259,harmony,124.76,8.26,ok
-scrapper HDF5,parse_500k,346259,knn_snn,28.55,8.26,ok
-scrapper HDF5,parse_500k,346259,cluster,82.64,8.26,ok
-scrapper HDF5,parse_500k,346259,cluster_fast,118.81,8.26,ok
-scrapper HDF5,parse_500k,346259,umap,126.79,8.26,ok
-scrapper HDF5,parse_500k,346259,dge,1401.15,8.26,ok
-scrapper HDF5,parse_500k,346259,tsne_quick,87.18,8.26,ok
-Seurat std mtx,parse_500k,346259,load,,22.85,OOM
-Seurat std h5ad,parse_500k,346259,load,,22.85,OOM
-Seurat BPCells,parse_500k,346259,load,70.68,5.63,ok
-Seurat BPCells,parse_500k,346259,qc,4.56,5.63,ok
-Seurat BPCells,parse_500k,346259,normalise,2.31,5.63,ok
-Seurat BPCells,parse_500k,346259,hvg,14.21,5.63,ok
-Seurat BPCells,parse_500k,346259,pca,352.10,5.63,ok
-Seurat BPCells,parse_500k,346259,harmony,88.88,5.63,ok
-Seurat BPCells,parse_500k,346259,knn_snn,31.20,5.63,ok
-Seurat BPCells,parse_500k,346259,cluster,104.35,5.63,ok
-Seurat BPCells,parse_500k,346259,umap,198.25,5.63,ok
-Seurat BPCells,parse_500k,346259,dge,554.81,5.63,ok
-Seurat BPCells,parse_500k,346259,tsne_default,587.71,5.63,ok
-Seurat BPCells,parse_500k,346259,tsne_fft,105.69,5.63,ok
-CyteArc mtx,parse_500k,346259,load,222.89,8.51,ok
-CyteArc mtx,parse_500k,346259,qc,0.09,8.51,ok
-CyteArc mtx,parse_500k,346259,normalise,13.98,8.51,ok
-CyteArc mtx,parse_500k,346259,hvg,17.73,8.51,ok
-CyteArc mtx,parse_500k,346259,pca,18.44,8.51,ok
-CyteArc mtx,parse_500k,346259,harmony,153.03,8.51,ok
-CyteArc mtx,parse_500k,346259,knn_snn,69.78,8.51,ok
-CyteArc mtx,parse_500k,346259,cluster,14.97,8.51,ok
-CyteArc mtx,parse_500k,346259,umap,293.25,8.51,ok
-CyteArc mtx,parse_500k,346259,dge,23.35,8.51,ok
-CyteArc h5ad,parse_500k,346259,load,78.07,9.63,ok
-CyteArc h5ad,parse_500k,346259,qc,0.09,9.63,ok
-CyteArc h5ad,parse_500k,346259,normalise,14.10,9.63,ok
-CyteArc h5ad,parse_500k,346259,hvg,18.07,9.63,ok
-CyteArc h5ad,parse_500k,346259,pca,20.13,9.63,ok
-CyteArc h5ad,parse_500k,346259,harmony,144.48,9.63,ok
-CyteArc h5ad,parse_500k,346259,knn_snn,76.11,9.63,ok
-CyteArc h5ad,parse_500k,346259,cluster,15.16,9.63,ok
-CyteArc h5ad,parse_500k,346259,umap,293.44,9.63,ok
-CyteArc h5ad,parse_500k,346259,dge,23.27,9.63,ok
-bixverse mtx,parse_full,684932,load,98.50,9.52,ok
-bixverse mtx,parse_full,684932,qc,3.12,9.52,ok
-bixverse mtx,parse_full,684932,hvg,2.02,9.52,ok
-bixverse mtx,parse_full,684932,pca,4.26,9.52,ok
-bixverse mtx,parse_full,684932,harmony,3.73,9.52,ok
-bixverse mtx,parse_full,684932,knn_snn,24.48,9.52,ok
-bixverse mtx,parse_full,684932,cluster,8.67,9.52,ok
-bixverse mtx,parse_full,684932,cluster_fast,36.59,9.52,ok
-bixverse mtx,parse_full,684932,umap,51.82,9.52,ok
-bixverse mtx,parse_full,684932,dge,5.09,9.52,ok
-bixverse mtx,parse_full,684932,tsne_default,371.82,9.52,ok
-bixverse mtx,parse_full,684932,tsne_fft,115.60,9.52,ok
-bixverse mtx,parse_full,684932,tsne_quick,81.73,9.52,ok
-bixverse h5ad,parse_full,684932,load,48.09,8.73,ok
-bixverse h5ad,parse_full,684932,qc,3.18,8.73,ok
-bixverse h5ad,parse_full,684932,hvg,2.05,8.73,ok
-bixverse h5ad,parse_full,684932,pca,4.04,8.73,ok
-bixverse h5ad,parse_full,684932,harmony,3.81,8.73,ok
-bixverse h5ad,parse_full,684932,knn_snn,24.63,8.73,ok
-bixverse h5ad,parse_full,684932,cluster,8.79,8.73,ok
-bixverse h5ad,parse_full,684932,cluster_fast,36.85,8.73,ok
-bixverse h5ad,parse_full,684932,umap,51.18,8.73,ok
-bixverse h5ad,parse_full,684932,dge,5.32,8.73,ok
-bixverse h5ad,parse_full,684932,tsne_default,375.96,8.73,ok
-bixverse h5ad,parse_full,684932,tsne_fft,115.40,8.73,ok
-bixverse h5ad,parse_full,684932,tsne_quick,83.40,8.73,ok
-bixverse GPU*,parse_full,684932,load,43.31,8.49,ok
-bixverse GPU*,parse_full,684932,qc,2.08,8.49,ok
-bixverse GPU*,parse_full,684932,hvg,1.70,8.49,ok
-bixverse GPU*,parse_full,684932,pca,2.06,8.49,ok
-bixverse GPU*,parse_full,684932,harmony,2.31,8.49,ok
-bixverse GPU*,parse_full,684932,knn_snn,12.53,8.49,ok
-bixverse GPU*,parse_full,684932,cluster,6.86,8.49,ok
-bixverse GPU*,parse_full,684932,cluster_fast,4.85,8.49,ok
-bixverse GPU*,parse_full,684932,umap,5.81,8.49,ok
-bixverse GPU*,parse_full,684932,dge,4.62,8.49,ok
-bixverse GPU*,parse_full,684932,tsne_default,323.36,8.49,ok
-bixverse GPU*,parse_full,684932,tsne_fft,19.81,8.49,ok
-bixverse GPU*,parse_full,684932,tsne_quick,40.75,8.49,ok
-bixverse MLX*,parse_full,684932,load,41.11,8.01,ok
-bixverse MLX*,parse_full,684932,qc,2.00,8.01,ok
-bixverse MLX*,parse_full,684932,hvg,1.58,8.01,ok
-bixverse MLX*,parse_full,684932,pca,1.68,8.01,ok
-bixverse MLX*,parse_full,684932,harmony,1.13,8.01,ok
-bixverse MLX*,parse_full,684932,knn_snn,11.50,8.01,ok
-bixverse MLX*,parse_full,684932,cluster,6.63,8.01,ok
-bixverse MLX*,parse_full,684932,cluster_fast,3.85,8.01,ok
-bixverse MLX*,parse_full,684932,umap,5.25,8.01,ok
-bixverse MLX*,parse_full,684932,dge,4.33,8.01,ok
-bixverse MLX*,parse_full,684932,tsne_default,321.33,8.01,ok
-bixverse MLX*,parse_full,684932,tsne_fft,30.76,8.01,ok
-bixverse MLX*,parse_full,684932,tsne_quick,41.72,8.01,ok
-Scanpy mtx,parse_full,684932,load,,22.38,OOM
-Scanpy h5ad,parse_full,684932,load,,22.49,OOM
-Scanpy dask,parse_full,684932,load,40.24,10.44,ok
-Scanpy dask,parse_full,684932,qc,7.39,10.44,ok
-Scanpy dask,parse_full,684932,normalise,0.00,10.44,ok
-Scanpy dask,parse_full,684932,hvg,8.48,10.44,ok
-Scanpy dask,parse_full,684932,pca,16.93,10.44,ok
-Scanpy dask,parse_full,684932,harmony,4.54,10.44,ok
-Scanpy dask,parse_full,684932,knn_snn,33.43,10.44,ok
-Scanpy dask,parse_full,684932,cluster,30.22,10.44,ok
-Scanpy dask,parse_full,684932,umap,348.76,10.44,ok
-Scanpy dask,parse_full,684932,tsne_default,1941.02,10.44,ok
-Scanpy dask,parse_full,684932,tsne_fft,246.53,10.44,ok
-scrapper mtx,parse_full,684932,load,,22.85,OOM
-scrapper h5ad,parse_full,684932,load,,22.90,OOM
-scrapper HDF5,parse_full,684932,load,731.38,15.84,ok
-scrapper HDF5,parse_full,684932,qc,13.08,15.84,ok
-scrapper HDF5,parse_full,684932,normalise,0.01,15.84,ok
-scrapper HDF5,parse_full,684932,hvg,27.36,15.84,ok
-scrapper HDF5,parse_full,684932,pca,106.24,15.84,ok
-scrapper HDF5,parse_full,684932,harmony,254.92,15.84,ok
-scrapper HDF5,parse_full,684932,knn_snn,60.62,15.84,ok
-scrapper HDF5,parse_full,684932,cluster,217.22,15.84,ok
-scrapper HDF5,parse_full,684932,cluster_fast,330.35,15.84,ok
-scrapper HDF5,parse_full,684932,umap,261.68,15.84,ok
-scrapper HDF5,parse_full,684932,dge,,15.84,TIMEOUT
-Seurat std mtx,parse_full,684932,load,,22.87,OOM
-Seurat std h5ad,parse_full,684932,load,,22.92,OOM
-Seurat BPCells,parse_full,684932,load,141.57,10.89,ok
-Seurat BPCells,parse_full,684932,qc,9.37,10.89,ok
-Seurat BPCells,parse_full,684932,normalise,4.64,10.89,ok
-Seurat BPCells,parse_full,684932,hvg,27.00,10.89,ok
-Seurat BPCells,parse_full,684932,pca,695.59,10.89,ok
-Seurat BPCells,parse_full,684932,harmony,217.38,10.89,ok
-Seurat BPCells,parse_full,684932,knn_snn,70.04,10.89,ok
-Seurat BPCells,parse_full,684932,cluster,255.50,10.89,ok
-Seurat BPCells,parse_full,684932,umap,453.96,10.89,ok
-Seurat BPCells,parse_full,684932,dge,1136.58,10.89,ok
-Seurat BPCells,parse_full,684932,tsne_default,1605.90,10.89,ok
-Seurat BPCells,parse_full,684932,tsne_fft,231.57,10.89,ok
-CyteArc mtx,parse_full,684932,load,384.06,8.38,ok
-CyteArc mtx,parse_full,684932,qc,0.13,8.38,ok
-CyteArc mtx,parse_full,684932,normalise,26.51,8.38,ok
-CyteArc mtx,parse_full,684932,hvg,32.51,8.38,ok
-CyteArc mtx,parse_full,684932,pca,38.50,8.38,ok
-CyteArc mtx,parse_full,684932,harmony,227.68,8.38,ok
-CyteArc mtx,parse_full,684932,knn_snn,166.90,8.38,ok
-CyteArc mtx,parse_full,684932,cluster,17.06,8.38,ok
-CyteArc mtx,parse_full,684932,umap,588.50,8.38,ok
-CyteArc mtx,parse_full,684932,dge,39.27,8.38,ok
-CyteArc h5ad,parse_full,684932,load,143.12,8.83,ok
-CyteArc h5ad,parse_full,684932,qc,0.13,8.83,ok
-CyteArc h5ad,parse_full,684932,normalise,27.95,8.83,ok
-CyteArc h5ad,parse_full,684932,hvg,31.98,8.83,ok
-CyteArc h5ad,parse_full,684932,pca,41.04,8.83,ok
-CyteArc h5ad,parse_full,684932,harmony,239.61,8.83,ok
-CyteArc h5ad,parse_full,684932,knn_snn,171.53,8.83,ok
-CyteArc h5ad,parse_full,684932,cluster,17.03,8.83,ok
-CyteArc h5ad,parse_full,684932,umap,588.01,8.83,ok
-CyteArc h5ad,parse_full,684932,dge,39.87,8.83,ok
-bixverse mtx,splat_100k,96342,load,9.74,1.61,ok
-bixverse mtx,splat_100k,96342,qc,0.11,1.61,ok
-bixverse mtx,splat_100k,96342,hvg,0.37,1.61,ok
-bixverse mtx,splat_100k,96342,pca,0.76,1.61,ok
-bixverse mtx,splat_100k,96342,harmony,0.50,1.61,ok
-bixverse mtx,splat_100k,96342,knn_snn,2.69,1.61,ok
-bixverse mtx,splat_100k,96342,cluster,0.92,1.61,ok
-bixverse mtx,splat_100k,96342,cluster_fast,0.97,1.61,ok
-bixverse mtx,splat_100k,96342,umap,3.80,1.61,ok
-bixverse mtx,splat_100k,96342,dge,0.59,1.61,ok
-bixverse mtx,splat_100k,96342,tsne_default,43.28,1.61,ok
-bixverse mtx,splat_100k,96342,tsne_fft,14.59,1.61,ok
-bixverse mtx,splat_100k,96342,tsne_quick,10.78,1.61,ok
-bixverse h5ad,splat_100k,96342,load,5.45,1.62,ok
-bixverse h5ad,splat_100k,96342,qc,0.12,1.62,ok
-bixverse h5ad,splat_100k,96342,hvg,0.34,1.62,ok
-bixverse h5ad,splat_100k,96342,pca,0.79,1.62,ok
-bixverse h5ad,splat_100k,96342,harmony,0.48,1.62,ok
-bixverse h5ad,splat_100k,96342,knn_snn,2.69,1.62,ok
-bixverse h5ad,splat_100k,96342,cluster,1.03,1.62,ok
-bixverse h5ad,splat_100k,96342,cluster_fast,0.98,1.62,ok
-bixverse h5ad,splat_100k,96342,umap,3.58,1.62,ok
-bixverse h5ad,splat_100k,96342,dge,0.57,1.62,ok
-bixverse h5ad,splat_100k,96342,tsne_default,42.76,1.62,ok
-bixverse h5ad,splat_100k,96342,tsne_fft,14.77,1.62,ok
-bixverse h5ad,splat_100k,96342,tsne_quick,11.17,1.62,ok
-bixverse GPU*,splat_100k,96342,load,5.12,1.87,ok
-bixverse GPU*,splat_100k,96342,qc,0.15,1.87,ok
-bixverse GPU*,splat_100k,96342,hvg,0.28,1.87,ok
-bixverse GPU*,splat_100k,96342,pca,0.87,1.87,ok
-bixverse GPU*,splat_100k,96342,harmony,0.95,1.87,ok
-bixverse GPU*,splat_100k,96342,knn_snn,1.94,1.87,ok
-bixverse GPU*,splat_100k,96342,cluster,0.82,1.87,ok
-bixverse GPU*,splat_100k,96342,cluster_fast,0.44,1.87,ok
-bixverse GPU*,splat_100k,96342,umap,0.88,1.87,ok
-bixverse GPU*,splat_100k,96342,dge,0.65,1.87,ok
-bixverse GPU*,splat_100k,96342,tsne_default,37.37,1.87,ok
-bixverse GPU*,splat_100k,96342,tsne_fft,3.20,1.87,ok
-bixverse GPU*,splat_100k,96342,tsne_quick,4.56,1.87,ok
-bixverse MLX*,splat_100k,96342,load,4.59,1.48,ok
-bixverse MLX*,splat_100k,96342,qc,0.14,1.48,ok
-bixverse MLX*,splat_100k,96342,hvg,0.24,1.48,ok
-bixverse MLX*,splat_100k,96342,pca,0.46,1.48,ok
-bixverse MLX*,splat_100k,96342,harmony,0.28,1.48,ok
-bixverse MLX*,splat_100k,96342,knn_snn,1.46,1.48,ok
-bixverse MLX*,splat_100k,96342,cluster,0.76,1.48,ok
-bixverse MLX*,splat_100k,96342,cluster_fast,0.35,1.48,ok
-bixverse MLX*,splat_100k,96342,umap,0.75,1.48,ok
-bixverse MLX*,splat_100k,96342,dge,0.51,1.48,ok
-bixverse MLX*,splat_100k,96342,tsne_default,34.20,1.48,ok
-bixverse MLX*,splat_100k,96342,tsne_fft,3.14,1.48,ok
-bixverse MLX*,splat_100k,96342,tsne_quick,3.42,1.48,ok
-Scanpy mtx,splat_100k,96342,load,17.76,4.76,ok
-Scanpy mtx,splat_100k,96342,qc,0.55,4.76,ok
-Scanpy mtx,splat_100k,96342,normalise,2.00,4.76,ok
-Scanpy mtx,splat_100k,96342,hvg,1.37,4.76,ok
-Scanpy mtx,splat_100k,96342,pca,2.16,4.76,ok
-Scanpy mtx,splat_100k,96342,harmony,0.52,4.76,ok
-Scanpy mtx,splat_100k,96342,knn_snn,26.94,4.76,ok
-Scanpy mtx,splat_100k,96342,cluster,2.98,4.76,ok
-Scanpy mtx,splat_100k,96342,umap,38.97,4.76,ok
-Scanpy mtx,splat_100k,96342,dge,47.44,4.76,ok
-Scanpy mtx,splat_100k,96342,tsne_default,161.68,4.76,ok
-Scanpy mtx,splat_100k,96342,tsne_fft,37.78,4.76,ok
-Scanpy h5ad,splat_100k,96342,load,2.28,2.64,ok
-Scanpy h5ad,splat_100k,96342,qc,0.57,2.64,ok
-Scanpy h5ad,splat_100k,96342,normalise,1.88,2.64,ok
-Scanpy h5ad,splat_100k,96342,hvg,1.37,2.64,ok
-Scanpy h5ad,splat_100k,96342,pca,2.16,2.64,ok
-Scanpy h5ad,splat_100k,96342,harmony,0.51,2.64,ok
-Scanpy h5ad,splat_100k,96342,knn_snn,26.54,2.64,ok
-Scanpy h5ad,splat_100k,96342,cluster,2.70,2.64,ok
-Scanpy h5ad,splat_100k,96342,umap,37.73,2.64,ok
-Scanpy h5ad,splat_100k,96342,dge,46.15,2.64,ok
-Scanpy h5ad,splat_100k,96342,tsne_default,167.10,2.64,ok
-Scanpy h5ad,splat_100k,96342,tsne_fft,38.36,2.64,ok
-Scanpy dask,splat_100k,96342,load,5.10,1.77,ok
-Scanpy dask,splat_100k,96342,qc,0.89,1.77,ok
-Scanpy dask,splat_100k,96342,normalise,0.00,1.77,ok
-Scanpy dask,splat_100k,96342,hvg,1.45,1.77,ok
-Scanpy dask,splat_100k,96342,pca,3.93,1.77,ok
-Scanpy dask,splat_100k,96342,harmony,0.45,1.77,ok
-Scanpy dask,splat_100k,96342,knn_snn,24.24,1.77,ok
-Scanpy dask,splat_100k,96342,cluster,2.74,1.77,ok
-Scanpy dask,splat_100k,96342,umap,37.75,1.77,ok
-Scanpy dask,splat_100k,96342,tsne_default,154.69,1.77,ok
-Scanpy dask,splat_100k,96342,tsne_fft,35.84,1.77,ok
-scrapper mtx,splat_100k,96342,load,34.17,5.50,ok
-scrapper mtx,splat_100k,96342,qc,0.44,5.50,ok
-scrapper mtx,splat_100k,96342,normalise,0.10,5.50,ok
-scrapper mtx,splat_100k,96342,hvg,0.10,5.50,ok
-scrapper mtx,splat_100k,96342,pca,2.03,5.50,ok
-scrapper mtx,splat_100k,96342,harmony,12.09,5.50,ok
-scrapper mtx,splat_100k,96342,knn_snn,6.45,5.50,ok
-scrapper mtx,splat_100k,96342,cluster,15.44,5.50,ok
-scrapper mtx,splat_100k,96342,cluster_fast,17.66,5.50,ok
-scrapper mtx,splat_100k,96342,umap,37.45,5.50,ok
-scrapper mtx,splat_100k,96342,dge,3.31,5.50,ok
-scrapper mtx,splat_100k,96342,tsne_quick,20.04,5.50,ok
-scrapper h5ad,splat_100k,96342,load,4.80,5.51,ok
-scrapper h5ad,splat_100k,96342,qc,0.44,5.51,ok
-scrapper h5ad,splat_100k,96342,normalise,0.10,5.51,ok
-scrapper h5ad,splat_100k,96342,hvg,0.10,5.51,ok
-scrapper h5ad,splat_100k,96342,pca,2.04,5.51,ok
-scrapper h5ad,splat_100k,96342,harmony,14.24,5.51,ok
-scrapper h5ad,splat_100k,96342,knn_snn,6.35,5.51,ok
-scrapper h5ad,splat_100k,96342,cluster,13.27,5.51,ok
-scrapper h5ad,splat_100k,96342,cluster_fast,17.30,5.51,ok
-scrapper h5ad,splat_100k,96342,umap,38.06,5.51,ok
-scrapper h5ad,splat_100k,96342,dge,3.34,5.51,ok
-scrapper h5ad,splat_100k,96342,tsne_quick,20.96,5.51,ok
-scrapper HDF5,splat_100k,96342,load,46.74,3.27,ok
-scrapper HDF5,splat_100k,96342,qc,1.33,3.27,ok
-scrapper HDF5,splat_100k,96342,normalise,0.01,3.27,ok
-scrapper HDF5,splat_100k,96342,hvg,3.81,3.27,ok
-scrapper HDF5,splat_100k,96342,pca,13.05,3.27,ok
-scrapper HDF5,splat_100k,96342,harmony,12.20,3.27,ok
-scrapper HDF5,splat_100k,96342,knn_snn,6.80,3.27,ok
-scrapper HDF5,splat_100k,96342,cluster,12.58,3.27,ok
-scrapper HDF5,splat_100k,96342,cluster_fast,17.48,3.27,ok
-scrapper HDF5,splat_100k,96342,umap,38.44,3.27,ok
-scrapper HDF5,splat_100k,96342,dge,81.47,3.27,ok
-scrapper HDF5,splat_100k,96342,tsne_quick,20.62,3.27,ok
-Seurat std mtx,splat_100k,96342,load,36.52,8.88,ok
-Seurat std mtx,splat_100k,96342,qc,2.62,8.88,ok
-Seurat std mtx,splat_100k,96342,normalise,0.18,8.88,ok
-Seurat std mtx,splat_100k,96342,hvg,3.69,8.88,ok
-Seurat std mtx,splat_100k,96342,pca,10.29,8.88,ok
-Seurat std mtx,splat_100k,96342,harmony,13.31,8.88,ok
-Seurat std mtx,splat_100k,96342,knn_snn,7.50,8.88,ok
-Seurat std mtx,splat_100k,96342,cluster,19.87,8.88,ok
-Seurat std mtx,splat_100k,96342,umap,45.81,8.88,ok
-Seurat std mtx,splat_100k,96342,dge,10.83,8.88,ok
-Seurat std mtx,splat_100k,96342,tsne_default,125.55,8.88,ok
-Seurat std mtx,splat_100k,96342,tsne_fft,32.79,8.88,ok
-Seurat std h5ad,splat_100k,96342,load,8.53,8.87,ok
-Seurat std h5ad,splat_100k,96342,qc,2.75,8.87,ok
-Seurat std h5ad,splat_100k,96342,normalise,0.18,8.87,ok
-Seurat std h5ad,splat_100k,96342,hvg,3.78,8.87,ok
-Seurat std h5ad,splat_100k,96342,pca,10.51,8.87,ok
-Seurat std h5ad,splat_100k,96342,harmony,13.48,8.87,ok
-Seurat std h5ad,splat_100k,96342,knn_snn,7.63,8.87,ok
-Seurat std h5ad,splat_100k,96342,cluster,19.90,8.87,ok
-Seurat std h5ad,splat_100k,96342,umap,46.68,8.87,ok
-Seurat std h5ad,splat_100k,96342,dge,11.11,8.87,ok
-Seurat std h5ad,splat_100k,96342,tsne_default,125.12,8.87,ok
-Seurat std h5ad,splat_100k,96342,tsne_fft,32.60,8.87,ok
-Seurat BPCells,splat_100k,96342,load,13.32,2.54,ok
-Seurat BPCells,splat_100k,96342,qc,1.15,2.54,ok
-Seurat BPCells,splat_100k,96342,normalise,0.42,2.54,ok
-Seurat BPCells,splat_100k,96342,hvg,2.93,2.54,ok
-Seurat BPCells,splat_100k,96342,pca,58.20,2.54,ok
-Seurat BPCells,splat_100k,96342,harmony,13.79,2.54,ok
-Seurat BPCells,splat_100k,96342,knn_snn,7.86,2.54,ok
-Seurat BPCells,splat_100k,96342,cluster,20.59,2.54,ok
-Seurat BPCells,splat_100k,96342,umap,47.43,2.54,ok
-Seurat BPCells,splat_100k,96342,dge,57.04,2.54,ok
-Seurat BPCells,splat_100k,96342,tsne_default,141.83,2.54,ok
-Seurat BPCells,splat_100k,96342,tsne_fft,32.01,2.54,ok
-CyteArc mtx,splat_100k,96342,load,32.30,7.75,ok
-CyteArc mtx,splat_100k,96342,qc,0.03,7.75,ok
-CyteArc mtx,splat_100k,96342,normalise,2.85,7.75,ok
-CyteArc mtx,splat_100k,96342,hvg,2.19,7.75,ok
-CyteArc mtx,splat_100k,96342,pca,6.05,7.75,ok
-CyteArc mtx,splat_100k,96342,harmony,13.67,7.75,ok
-CyteArc mtx,splat_100k,96342,knn_snn,24.31,7.75,ok
-CyteArc mtx,splat_100k,96342,cluster,13.87,7.75,ok
-CyteArc mtx,splat_100k,96342,umap,84.43,7.75,ok
-CyteArc mtx,splat_100k,96342,dge,6.33,7.75,ok
-CyteArc h5ad,splat_100k,96342,load,11.15,8.29,ok
-CyteArc h5ad,splat_100k,96342,qc,0.03,8.29,ok
-CyteArc h5ad,splat_100k,96342,normalise,2.91,8.29,ok
-CyteArc h5ad,splat_100k,96342,hvg,2.28,8.29,ok
-CyteArc h5ad,splat_100k,96342,pca,6.07,8.29,ok
-CyteArc h5ad,splat_100k,96342,harmony,13.09,8.29,ok
-CyteArc h5ad,splat_100k,96342,knn_snn,23.63,8.29,ok
-CyteArc h5ad,splat_100k,96342,cluster,13.93,8.29,ok
-CyteArc h5ad,splat_100k,96342,umap,84.24,8.29,ok
-CyteArc h5ad,splat_100k,96342,dge,6.23,8.29,ok
-bixverse mtx,splat_500k,482409,load,48.12,5.71,ok
-bixverse mtx,splat_500k,482409,qc,0.35,5.71,ok
-bixverse mtx,splat_500k,482409,hvg,1.00,5.71,ok
-bixverse mtx,splat_500k,482409,pca,2.28,5.71,ok
-bixverse mtx,splat_500k,482409,harmony,1.69,5.71,ok
-bixverse mtx,splat_500k,482409,knn_snn,14.16,5.71,ok
-bixverse mtx,splat_500k,482409,cluster,4.09,5.71,ok
-bixverse mtx,splat_500k,482409,cluster_fast,14.36,5.71,ok
-bixverse mtx,splat_500k,482409,umap,35.03,5.71,ok
-bixverse mtx,splat_500k,482409,dge,2.30,5.71,ok
-bixverse mtx,splat_500k,482409,tsne_default,252.47,5.71,ok
-bixverse mtx,splat_500k,482409,tsne_fft,62.66,5.71,ok
-bixverse mtx,splat_500k,482409,tsne_quick,41.66,5.71,ok
-bixverse h5ad,splat_500k,482409,load,29.43,5.74,ok
-bixverse h5ad,splat_500k,482409,qc,0.22,5.74,ok
-bixverse h5ad,splat_500k,482409,hvg,1.07,5.74,ok
-bixverse h5ad,splat_500k,482409,pca,2.29,5.74,ok
-bixverse h5ad,splat_500k,482409,harmony,1.64,5.74,ok
-bixverse h5ad,splat_500k,482409,knn_snn,13.93,5.74,ok
-bixverse h5ad,splat_500k,482409,cluster,4.04,5.74,ok
-bixverse h5ad,splat_500k,482409,cluster_fast,14.18,5.74,ok
-bixverse h5ad,splat_500k,482409,umap,33.54,5.74,ok
-bixverse h5ad,splat_500k,482409,dge,2.26,5.74,ok
-bixverse h5ad,splat_500k,482409,tsne_default,251.49,5.74,ok
-bixverse h5ad,splat_500k,482409,tsne_fft,61.28,5.74,ok
-bixverse h5ad,splat_500k,482409,tsne_quick,48.23,5.74,ok
-bixverse GPU*,splat_500k,482409,load,21.04,5.36,ok
-bixverse GPU*,splat_500k,482409,qc,0.29,5.36,ok
-bixverse GPU*,splat_500k,482409,hvg,0.75,5.36,ok
-bixverse GPU*,splat_500k,482409,pca,1.31,5.36,ok
-bixverse GPU*,splat_500k,482409,harmony,1.09,5.36,ok
-bixverse GPU*,splat_500k,482409,knn_snn,7.51,5.36,ok
-bixverse GPU*,splat_500k,482409,cluster,3.17,5.36,ok
-bixverse GPU*,splat_500k,482409,cluster_fast,3.12,5.36,ok
-bixverse GPU*,splat_500k,482409,umap,3.86,5.36,ok
-bixverse GPU*,splat_500k,482409,dge,1.81,5.36,ok
-bixverse GPU*,splat_500k,482409,tsne_default,222.82,5.36,ok
-bixverse GPU*,splat_500k,482409,tsne_fft,13.78,5.36,ok
-bixverse GPU*,splat_500k,482409,tsne_quick,27.12,5.36,ok
-bixverse MLX*,splat_500k,482409,load,19.04,6.09,ok
-bixverse MLX*,splat_500k,482409,qc,0.29,6.09,ok
-bixverse MLX*,splat_500k,482409,hvg,0.73,6.09,ok
-bixverse MLX*,splat_500k,482409,pca,1.12,6.09,ok
-bixverse MLX*,splat_500k,482409,harmony,0.66,6.09,ok
-bixverse MLX*,splat_500k,482409,knn_snn,6.71,6.09,ok
-bixverse MLX*,splat_500k,482409,cluster,3.06,6.09,ok
-bixverse MLX*,splat_500k,482409,cluster_fast,2.52,6.09,ok
-bixverse MLX*,splat_500k,482409,umap,3.70,6.09,ok
-bixverse MLX*,splat_500k,482409,dge,1.86,6.09,ok
-bixverse MLX*,splat_500k,482409,tsne_default,225.26,6.09,ok
-bixverse MLX*,splat_500k,482409,tsne_fft,20.42,6.09,ok
-bixverse MLX*,splat_500k,482409,tsne_quick,23.26,6.09,ok
-Scanpy mtx,splat_500k,482409,load,,22.05,OOM
-Scanpy h5ad,splat_500k,482409,load,11.40,14.15,ok
-Scanpy h5ad,splat_500k,482409,qc,2.77,14.15,ok
-Scanpy h5ad,splat_500k,482409,normalise,3.56,14.15,ok
-Scanpy h5ad,splat_500k,482409,hvg,3.15,14.15,ok
-Scanpy h5ad,splat_500k,482409,pca,10.38,14.15,ok
-Scanpy h5ad,splat_500k,482409,harmony,2.15,14.15,ok
-Scanpy h5ad,splat_500k,482409,knn_snn,32.68,14.15,ok
-Scanpy h5ad,splat_500k,482409,cluster,19.52,14.15,ok
-Scanpy h5ad,splat_500k,482409,umap,226.19,14.15,ok
-Scanpy h5ad,splat_500k,482409,dge,454.22,14.15,ok
-Scanpy h5ad,splat_500k,482409,tsne_default,1315.18,14.15,ok
-Scanpy h5ad,splat_500k,482409,tsne_fft,152.74,14.15,ok
-Scanpy dask,splat_500k,482409,load,20.68,7.77,ok
-Scanpy dask,splat_500k,482409,qc,3.75,7.77,ok
-Scanpy dask,splat_500k,482409,normalise,0.00,7.77,ok
-Scanpy dask,splat_500k,482409,hvg,4.45,7.77,ok
-Scanpy dask,splat_500k,482409,pca,10.75,7.77,ok
-Scanpy dask,splat_500k,482409,harmony,2.05,7.77,ok
-Scanpy dask,splat_500k,482409,knn_snn,29.49,7.77,ok
-Scanpy dask,splat_500k,482409,cluster,19.81,7.77,ok
-Scanpy dask,splat_500k,482409,umap,226.23,7.77,ok
-Scanpy dask,splat_500k,482409,tsne_default,1319.37,7.77,ok
-Scanpy dask,splat_500k,482409,tsne_fft,155.60,7.77,ok
-scrapper mtx,splat_500k,482409,load,203.23,22.64,ok
-scrapper mtx,splat_500k,482409,qc,2.18,22.64,ok
-scrapper mtx,splat_500k,482409,normalise,0.44,22.64,ok
-scrapper mtx,splat_500k,482409,hvg,0.49,22.64,ok
-scrapper mtx,splat_500k,482409,pca,14.92,22.64,ok
-scrapper mtx,splat_500k,482409,harmony,100.12,22.64,ok
-scrapper mtx,splat_500k,482409,knn_snn,40.45,22.64,ok
-scrapper mtx,splat_500k,482409,cluster,114.86,22.64,ok
-scrapper mtx,splat_500k,482409,cluster_fast,196.27,22.64,ok
-scrapper mtx,splat_500k,482409,umap,181.59,22.64,ok
-scrapper mtx,splat_500k,482409,dge,22.41,22.64,ok
-scrapper mtx,splat_500k,482409,tsne_quick,131.76,22.64,ok
-scrapper h5ad,splat_500k,482409,load,18.36,22.71,ok
-scrapper h5ad,splat_500k,482409,qc,2.17,22.71,ok
-scrapper h5ad,splat_500k,482409,normalise,0.44,22.71,ok
-scrapper h5ad,splat_500k,482409,hvg,0.48,22.71,ok
-scrapper h5ad,splat_500k,482409,pca,14.88,22.71,ok
-scrapper h5ad,splat_500k,482409,harmony,83.27,22.71,ok
-scrapper h5ad,splat_500k,482409,knn_snn,39.96,22.71,ok
-scrapper h5ad,splat_500k,482409,cluster,122.82,22.71,ok
-scrapper h5ad,splat_500k,482409,cluster_fast,194.40,22.71,ok
-scrapper h5ad,splat_500k,482409,umap,175.45,22.71,ok
-scrapper h5ad,splat_500k,482409,dge,22.70,22.71,ok
-scrapper h5ad,splat_500k,482409,tsne_quick,133.38,22.71,ok
-scrapper HDF5,splat_500k,482409,load,227.71,12.30,ok
-scrapper HDF5,splat_500k,482409,qc,6.30,12.30,ok
-scrapper HDF5,splat_500k,482409,normalise,0.01,12.30,ok
-scrapper HDF5,splat_500k,482409,hvg,19.16,12.30,ok
-scrapper HDF5,splat_500k,482409,pca,71.22,12.30,ok
-scrapper HDF5,splat_500k,482409,harmony,83.74,12.30,ok
-scrapper HDF5,splat_500k,482409,knn_snn,41.68,12.30,ok
-scrapper HDF5,splat_500k,482409,cluster,103.26,12.30,ok
-scrapper HDF5,splat_500k,482409,cluster_fast,196.71,12.30,ok
-scrapper HDF5,splat_500k,482409,umap,178.17,12.30,ok
-scrapper HDF5,splat_500k,482409,dge,1716.58,12.30,ok
-scrapper HDF5,splat_500k,482409,tsne_quick,134.97,12.30,ok
-Seurat std mtx,splat_500k,482409,load,215.54,22.77,ok
-Seurat std mtx,splat_500k,482409,qc,13.36,22.77,ok
-Seurat std mtx,splat_500k,482409,normalise,0.85,22.77,ok
-Seurat std mtx,splat_500k,482409,hvg,19.15,22.77,ok
-Seurat std mtx,splat_500k,482409,pca,,22.77,OOM
-Seurat std h5ad,splat_500k,482409,load,34.93,22.83,ok
-Seurat std h5ad,splat_500k,482409,qc,13.37,22.83,ok
-Seurat std h5ad,splat_500k,482409,normalise,0.85,22.83,ok
-Seurat std h5ad,splat_500k,482409,hvg,19.45,22.83,ok
-Seurat std h5ad,splat_500k,482409,pca,,22.83,OOM
-Seurat BPCells,splat_500k,482409,load,64.77,6.90,ok
-Seurat BPCells,splat_500k,482409,qc,4.05,6.90,ok
-Seurat BPCells,splat_500k,482409,normalise,1.94,6.90,ok
-Seurat BPCells,splat_500k,482409,hvg,12.80,6.90,ok
-Seurat BPCells,splat_500k,482409,pca,273.59,6.90,ok
-Seurat BPCells,splat_500k,482409,harmony,87.76,6.90,ok
-Seurat BPCells,splat_500k,482409,knn_snn,45.25,6.90,ok
-Seurat BPCells,splat_500k,482409,cluster,133.23,6.90,ok
-Seurat BPCells,splat_500k,482409,umap,256.76,6.90,ok
-Seurat BPCells,splat_500k,482409,dge,259.74,6.90,ok
-Seurat BPCells,splat_500k,482409,tsne_default,1389.93,6.90,ok
-Seurat BPCells,splat_500k,482409,tsne_fft,156.42,6.90,ok
-CyteArc mtx,splat_500k,482409,load,155.99,9.62,ok
-CyteArc mtx,splat_500k,482409,qc,0.05,9.62,ok
-CyteArc mtx,splat_500k,482409,normalise,12.72,9.62,ok
-CyteArc mtx,splat_500k,482409,hvg,7.16,9.62,ok
-CyteArc mtx,splat_500k,482409,pca,22.64,9.62,ok
-CyteArc mtx,splat_500k,482409,harmony,72.39,9.62,ok
-CyteArc mtx,splat_500k,482409,knn_snn,144.99,9.62,ok
-CyteArc mtx,splat_500k,482409,cluster,16.16,9.62,ok
-CyteArc mtx,splat_500k,482409,umap,421.00,9.62,ok
-CyteArc mtx,splat_500k,482409,dge,13.31,9.62,ok
-CyteArc h5ad,splat_500k,482409,load,36.93,11.43,ok
-CyteArc h5ad,splat_500k,482409,qc,0.05,11.43,ok
-CyteArc h5ad,splat_500k,482409,normalise,13.01,11.43,ok
-CyteArc h5ad,splat_500k,482409,hvg,7.20,11.43,ok
-CyteArc h5ad,splat_500k,482409,pca,27.54,11.43,ok
-CyteArc h5ad,splat_500k,482409,harmony,80.60,11.43,ok
-CyteArc h5ad,splat_500k,482409,knn_snn,159.27,11.43,ok
-CyteArc h5ad,splat_500k,482409,cluster,16.17,11.43,ok
-CyteArc h5ad,splat_500k,482409,umap,422.94,11.43,ok
-CyteArc h5ad,splat_500k,482409,dge,13.02,11.43,ok
-bixverse mtx,splat_1m,964763,load,89.53,11.53,ok
-bixverse mtx,splat_1m,964763,qc,0.52,11.53,ok
-bixverse mtx,splat_1m,964763,hvg,2.05,11.53,ok
-bixverse mtx,splat_1m,964763,pca,4.76,11.53,ok
-bixverse mtx,splat_1m,964763,harmony,3.18,11.53,ok
-bixverse mtx,splat_1m,964763,knn_snn,29.20,11.53,ok
-bixverse mtx,splat_1m,964763,cluster,8.15,11.53,ok
-bixverse mtx,splat_1m,964763,cluster_fast,45.68,11.53,ok
-bixverse mtx,splat_1m,964763,umap,80.22,11.53,ok
-bixverse mtx,splat_1m,964763,dge,4.11,11.53,ok
-bixverse mtx,splat_1m,964763,tsne_default,654.21,11.53,ok
-bixverse mtx,splat_1m,964763,tsne_fft,193.82,11.53,ok
-bixverse mtx,splat_1m,964763,tsne_quick,133.98,11.53,ok
-bixverse h5ad,splat_1m,964763,load,56.74,10.48,ok
-bixverse h5ad,splat_1m,964763,qc,0.36,10.48,ok
-bixverse h5ad,splat_1m,964763,hvg,2.25,10.48,ok
-bixverse h5ad,splat_1m,964763,pca,5.22,10.48,ok
-bixverse h5ad,splat_1m,964763,harmony,3.01,10.48,ok
-bixverse h5ad,splat_1m,964763,knn_snn,29.71,10.48,ok
-bixverse h5ad,splat_1m,964763,cluster,8.21,10.48,ok
-bixverse h5ad,splat_1m,964763,cluster_fast,46.99,10.48,ok
-bixverse h5ad,splat_1m,964763,umap,80.39,10.48,ok
-bixverse h5ad,splat_1m,964763,dge,4.21,10.48,ok
-bixverse h5ad,splat_1m,964763,tsne_default,627.97,10.48,ok
-bixverse h5ad,splat_1m,964763,tsne_fft,197.35,10.48,ok
-bixverse h5ad,splat_1m,964763,tsne_quick,133.75,10.48,ok
-bixverse GPU*,splat_1m,964763,load,48.55,10.92,ok
-bixverse GPU*,splat_1m,964763,qc,0.41,10.92,ok
-bixverse GPU*,splat_1m,964763,hvg,1.61,10.92,ok
-bixverse GPU*,splat_1m,964763,pca,2.64,10.92,ok
-bixverse GPU*,splat_1m,964763,harmony,1.98,10.92,ok
-bixverse GPU*,splat_1m,964763,knn_snn,15.23,10.92,ok
-bixverse GPU*,splat_1m,964763,cluster,6.66,10.92,ok
-bixverse GPU*,splat_1m,964763,cluster_fast,7.92,10.92,ok
-bixverse GPU*,splat_1m,964763,umap,10.62,10.92,ok
-bixverse GPU*,splat_1m,964763,dge,3.63,10.92,ok
-bixverse GPU*,splat_1m,964763,tsne_default,562.50,10.92,ok
-bixverse GPU*,splat_1m,964763,tsne_fft,29.55,10.92,ok
-bixverse GPU*,splat_1m,964763,tsne_quick,84.22,10.92,ok
-bixverse MLX*,splat_1m,964763,load,41.63,10.89,ok
-bixverse MLX*,splat_1m,964763,qc,0.41,10.89,ok
-bixverse MLX*,splat_1m,964763,hvg,1.54,10.89,ok
-bixverse MLX*,splat_1m,964763,pca,2.08,10.89,ok
-bixverse MLX*,splat_1m,964763,harmony,1.18,10.89,ok
-bixverse MLX*,splat_1m,964763,knn_snn,13.45,10.89,ok
-bixverse MLX*,splat_1m,964763,cluster,6.51,10.89,ok
-bixverse MLX*,splat_1m,964763,cluster_fast,6.34,10.89,ok
-bixverse MLX*,splat_1m,964763,umap,9.67,10.89,ok
-bixverse MLX*,splat_1m,964763,dge,3.33,10.89,ok
-bixverse MLX*,splat_1m,964763,tsne_default,544.34,10.89,ok
-bixverse MLX*,splat_1m,964763,tsne_fft,45.59,10.89,ok
-bixverse MLX*,splat_1m,964763,tsne_quick,72.52,10.89,ok
-Scanpy mtx,splat_1m,964763,load,,22.30,OOM
-Scanpy h5ad,splat_1m,964763,load,,22.00,OOM
-Scanpy dask,splat_1m,964763,load,39.29,10.83,ok
-Scanpy dask,splat_1m,964763,qc,7.20,10.83,ok
-Scanpy dask,splat_1m,964763,normalise,0.00,10.83,ok
-Scanpy dask,splat_1m,964763,hvg,8.23,10.83,ok
-Scanpy dask,splat_1m,964763,pca,18.16,10.83,ok
-Scanpy dask,splat_1m,964763,harmony,4.24,10.83,ok
-Scanpy dask,splat_1m,964763,knn_snn,39.60,10.83,ok
-Scanpy dask,splat_1m,964763,cluster,46.78,10.83,ok
-Scanpy dask,splat_1m,964763,umap,555.35,10.83,ok
-Scanpy dask,splat_1m,964763,tsne_default,,10.83,TIMEOUT
-scrapper mtx,splat_1m,964763,load,,22.82,OOM
-scrapper h5ad,splat_1m,964763,load,,22.89,OOM
-scrapper HDF5,splat_1m,964763,load,405.25,22.49,ok
-scrapper HDF5,splat_1m,964763,qc,12.48,22.49,ok
-scrapper HDF5,splat_1m,964763,normalise,0.01,22.49,ok
-scrapper HDF5,splat_1m,964763,hvg,37.63,22.49,ok
-scrapper HDF5,splat_1m,964763,pca,143.62,22.49,ok
-scrapper HDF5,splat_1m,964763,harmony,165.99,22.49,ok
-scrapper HDF5,splat_1m,964763,knn_snn,86.66,22.49,ok
-scrapper HDF5,splat_1m,964763,cluster,269.07,22.49,ok
-scrapper HDF5,splat_1m,964763,cluster_fast,544.63,22.49,ok
-scrapper HDF5,splat_1m,964763,umap,361.83,22.49,ok
-scrapper HDF5,splat_1m,964763,dge,,22.49,TIMEOUT
-Seurat std mtx,splat_1m,964763,load,,22.87,OOM
-Seurat std h5ad,splat_1m,964763,load,,22.90,OOM
-Seurat BPCells,splat_1m,964763,load,129.05,10.82,ok
-Seurat BPCells,splat_1m,964763,qc,8.55,10.82,ok
-Seurat BPCells,splat_1m,964763,normalise,4.14,10.82,ok
-Seurat BPCells,splat_1m,964763,hvg,24.53,10.82,ok
-Seurat BPCells,splat_1m,964763,pca,462.97,10.82,ok
-Seurat BPCells,splat_1m,964763,harmony,175.07,10.82,ok
-Seurat BPCells,splat_1m,964763,knn_snn,94.80,10.82,ok
-Seurat BPCells,splat_1m,964763,cluster,342.74,10.82,ok
-Seurat BPCells,splat_1m,964763,umap,545.82,10.82,ok
-Seurat BPCells,splat_1m,964763,dge,517.56,10.82,ok
-Seurat BPCells,splat_1m,964763,tsne_default,,10.82,TIMEOUT
-CyteArc mtx,splat_1m,964763,load,302.56,10.01,ok
-CyteArc mtx,splat_1m,964763,qc,0.07,10.01,ok
-CyteArc mtx,splat_1m,964763,normalise,27.25,10.01,ok
-CyteArc mtx,splat_1m,964763,hvg,12.73,10.01,ok
-CyteArc mtx,splat_1m,964763,pca,49.77,10.01,ok
-CyteArc mtx,splat_1m,964763,harmony,163.23,10.01,ok
-CyteArc mtx,splat_1m,964763,knn_snn,364.32,10.01,ok
-CyteArc mtx,splat_1m,964763,cluster,19.31,10.01,ok
-CyteArc mtx,splat_1m,964763,umap,863.02,10.01,ok
-CyteArc mtx,splat_1m,964763,dge,23.99,10.01,ok
-CyteArc h5ad,splat_1m,964763,load,66.92,10.35,ok
-CyteArc h5ad,splat_1m,964763,qc,0.07,10.35,ok
-CyteArc h5ad,splat_1m,964763,normalise,28.09,10.35,ok
-CyteArc h5ad,splat_1m,964763,hvg,13.57,10.35,ok
-CyteArc h5ad,splat_1m,964763,pca,54.50,10.35,ok
-CyteArc h5ad,splat_1m,964763,harmony,148.42,10.35,ok
-CyteArc h5ad,splat_1m,964763,knn_snn,392.81,10.35,ok
-CyteArc h5ad,splat_1m,964763,cluster,19.55,10.35,ok
-CyteArc h5ad,splat_1m,964763,umap,868.91,10.35,ok
-CyteArc h5ad,splat_1m,964763,dge,24.50,10.35,ok
+column,size,cells,step,seconds,peak_gb,step_peak_gb,status
+bixverse-py mtx,parse_100k,69412,load,3.40,0.87,0.30,ok
+bixverse-py mtx,parse_100k,69412,qc,0.12,0.87,0.28,ok
+bixverse-py mtx,parse_100k,69412,hvg,0.19,0.87,0.28,ok
+bixverse-py mtx,parse_100k,69412,pca,0.37,0.87,0.44,ok
+bixverse-py mtx,parse_100k,69412,harmony,0.80,0.87,0.44,ok
+bixverse-py mtx,parse_100k,69412,knn_snn,0.33,0.87,0.58,ok
+bixverse-py mtx,parse_100k,69412,cluster,0.41,0.87,0.58,ok
+bixverse-py mtx,parse_100k,69412,cluster_fast,0.19,0.87,0.58,ok
+bixverse-py mtx,parse_100k,69412,umap,0.39,0.87,0.79,ok
+bixverse-py mtx,parse_100k,69412,dge,0.31,0.87,0.79,ok
+bixverse-py mtx,parse_100k,69412,tsne_default,23.66,0.87,0.85,ok
+bixverse-py mtx,parse_100k,69412,tsne_fft,6.25,0.87,0.87,ok
+bixverse-py mtx,parse_100k,69412,tsne_quick,3.38,0.87,0.84,ok
+bixverse-py h5ad,parse_100k,69412,load,1.70,0.87,0.47,ok
+bixverse-py h5ad,parse_100k,69412,qc,0.13,0.87,0.22,ok
+bixverse-py h5ad,parse_100k,69412,hvg,0.22,0.87,0.41,ok
+bixverse-py h5ad,parse_100k,69412,pca,0.36,0.87,0.41,ok
+bixverse-py h5ad,parse_100k,69412,harmony,0.77,0.87,0.41,ok
+bixverse-py h5ad,parse_100k,69412,knn_snn,0.34,0.87,0.36,ok
+bixverse-py h5ad,parse_100k,69412,cluster,0.42,0.87,0.36,ok
+bixverse-py h5ad,parse_100k,69412,cluster_fast,0.18,0.87,0.48,ok
+bixverse-py h5ad,parse_100k,69412,umap,0.38,0.87,0.48,ok
+bixverse-py h5ad,parse_100k,69412,dge,0.32,0.87,0.48,ok
+bixverse-py h5ad,parse_100k,69412,tsne_default,23.38,0.87,0.83,ok
+bixverse-py h5ad,parse_100k,69412,tsne_fft,6.03,0.87,0.87,ok
+bixverse-py h5ad,parse_100k,69412,tsne_quick,3.36,0.87,0.83,ok
+Scanpy mtx,parse_100k,69412,load,22.37,4.64,4.64,ok
+Scanpy mtx,parse_100k,69412,qc,0.71,4.64,1.87,ok
+Scanpy mtx,parse_100k,69412,normalise,1.46,4.64,0.99,ok
+Scanpy mtx,parse_100k,69412,hvg,2.00,4.64,1.87,ok
+Scanpy mtx,parse_100k,69412,pca,1.73,4.64,1.06,ok
+Scanpy mtx,parse_100k,69412,harmony,5.62,4.64,1.20,ok
+Scanpy mtx,parse_100k,69412,knn_snn,65.10,4.64,1.91,ok
+Scanpy mtx,parse_100k,69412,cluster,1.93,4.64,2.16,ok
+Scanpy mtx,parse_100k,69412,umap,10.95,4.64,2.12,ok
+Scanpy mtx,parse_100k,69412,dge,8.06,4.64,3.03,ok
+Scanpy mtx,parse_100k,69412,tsne_default,94.67,4.64,2.69,ok
+Scanpy mtx,parse_100k,69412,tsne_fft,32.30,4.64,2.73,ok
+Scanpy h5ad,parse_100k,69412,load,4.30,3.04,1.14,ok
+Scanpy h5ad,parse_100k,69412,qc,0.76,3.04,2.15,ok
+Scanpy h5ad,parse_100k,69412,normalise,1.49,3.04,0.98,ok
+Scanpy h5ad,parse_100k,69412,hvg,1.99,3.04,1.68,ok
+Scanpy h5ad,parse_100k,69412,pca,1.80,3.04,1.05,ok
+Scanpy h5ad,parse_100k,69412,harmony,5.65,3.04,1.22,ok
+Scanpy h5ad,parse_100k,69412,knn_snn,66.28,3.04,1.91,ok
+Scanpy h5ad,parse_100k,69412,cluster,1.93,3.04,2.22,ok
+Scanpy h5ad,parse_100k,69412,umap,11.10,3.04,2.13,ok
+Scanpy h5ad,parse_100k,69412,dge,8.46,3.04,3.04,ok
+Scanpy h5ad,parse_100k,69412,tsne_default,96.81,3.04,2.63,ok
+Scanpy h5ad,parse_100k,69412,tsne_fft,31.37,3.04,2.69,ok
+Scanpy zarr,parse_100k,69412,load,2.59,3.07,1.12,ok
+Scanpy zarr,parse_100k,69412,qc,0.74,3.07,1.14,ok
+Scanpy zarr,parse_100k,69412,normalise,1.48,3.07,1.00,ok
+Scanpy zarr,parse_100k,69412,hvg,2.00,3.07,1.84,ok
+Scanpy zarr,parse_100k,69412,pca,1.78,3.07,1.06,ok
+Scanpy zarr,parse_100k,69412,harmony,5.49,3.07,1.20,ok
+Scanpy zarr,parse_100k,69412,knn_snn,65.31,3.07,1.91,ok
+Scanpy zarr,parse_100k,69412,cluster,1.93,3.07,2.20,ok
+Scanpy zarr,parse_100k,69412,umap,11.53,3.07,2.14,ok
+Scanpy zarr,parse_100k,69412,dge,8.34,3.07,3.07,ok
+Scanpy zarr,parse_100k,69412,tsne_default,109.88,3.07,2.71,ok
+Scanpy zarr,parse_100k,69412,tsne_fft,31.66,3.07,2.67,ok
+Scanpy dask,parse_100k,69412,load,17.75,4.89,1.92,ok
+Scanpy dask,parse_100k,69412,qc,2.99,4.89,1.16,ok
+Scanpy dask,parse_100k,69412,normalise,0.00,4.89,0.65,ok
+Scanpy dask,parse_100k,69412,hvg,12.94,4.89,2.14,ok
+Scanpy dask,parse_100k,69412,pca,7.90,4.89,1.37,ok
+Scanpy dask,parse_100k,69412,harmony,5.52,4.89,0.65,ok
+Scanpy dask,parse_100k,69412,knn_snn,64.95,4.89,1.38,ok
+Scanpy dask,parse_100k,69412,cluster,1.91,4.89,1.51,ok
+Scanpy dask,parse_100k,69412,umap,10.93,4.89,1.60,ok
+Scanpy dask,parse_100k,69412,dge,408.88,4.89,4.89,ok
+Scanpy dask,parse_100k,69412,tsne_default,94.04,4.89,3.50,ok
+Scanpy dask,parse_100k,69412,tsne_fft,32.48,4.89,3.54,ok
+Scanpy dask zarr,parse_100k,69412,load,4.47,4.43,1.80,ok
+Scanpy dask zarr,parse_100k,69412,qc,0.79,4.43,0.96,ok
+Scanpy dask zarr,parse_100k,69412,normalise,0.00,4.43,1.73,ok
+Scanpy dask zarr,parse_100k,69412,hvg,4.04,4.43,1.99,ok
+Scanpy dask zarr,parse_100k,69412,pca,3.48,4.43,1.73,ok
+Scanpy dask zarr,parse_100k,69412,harmony,5.59,4.43,0.86,ok
+Scanpy dask zarr,parse_100k,69412,knn_snn,65.69,4.43,1.59,ok
+Scanpy dask zarr,parse_100k,69412,cluster,2.54,4.43,1.91,ok
+Scanpy dask zarr,parse_100k,69412,umap,11.27,4.43,1.81,ok
+Scanpy dask zarr,parse_100k,69412,dge,140.93,4.43,4.43,ok
+Scanpy dask zarr,parse_100k,69412,tsne_default,98.64,4.43,3.06,ok
+Scanpy dask zarr,parse_100k,69412,tsne_fft,31.07,4.43,3.09,ok
+Scanpy scbix h5ad,parse_100k,69412,load,4.21,2.58,2.58,ok
+Scanpy scbix h5ad,parse_100k,69412,qc,0.72,2.58,1.95,ok
+Scanpy scbix h5ad,parse_100k,69412,normalise,1.47,2.58,1.18,ok
+Scanpy scbix h5ad,parse_100k,69412,hvg,1.97,2.58,1.95,ok
+Scanpy scbix h5ad,parse_100k,69412,pca,1.76,2.58,1.06,ok
+Scanpy scbix h5ad,parse_100k,69412,harmony,5.56,2.58,1.19,ok
+Scanpy scbix h5ad,parse_100k,69412,knn_snn,20.76,2.58,1.55,ok
+Scanpy scbix h5ad,parse_100k,69412,cluster,1.94,2.58,1.64,ok
+Scanpy scbix h5ad,parse_100k,69412,umap,0.50,2.58,1.55,ok
+Scanpy scbix h5ad,parse_100k,69412,dge,0.53,2.58,1.73,ok
+Scanpy scbix h5ad,parse_100k,69412,tsne_default,24.98,2.58,2.12,ok
+Scanpy scbix h5ad,parse_100k,69412,tsne_fft,7.31,2.58,2.20,ok
+scrapper mtx,parse_100k,69412,load,37.40,5.45,5.45,ok
+scrapper mtx,parse_100k,69412,qc,0.22,5.45,2.99,ok
+scrapper mtx,parse_100k,69412,normalise,0.10,5.45,2.99,ok
+scrapper mtx,parse_100k,69412,hvg,0.09,5.45,2.99,ok
+scrapper mtx,parse_100k,69412,pca,2.39,5.45,3.57,ok
+scrapper mtx,parse_100k,69412,harmony,12.43,5.45,3.45,ok
+scrapper mtx,parse_100k,69412,knn_snn,4.17,5.45,3.51,ok
+scrapper mtx,parse_100k,69412,cluster,9.01,5.45,4.79,ok
+scrapper mtx,parse_100k,69412,cluster_fast,10.17,5.45,4.34,ok
+scrapper mtx,parse_100k,69412,umap,27.83,5.45,4.39,ok
+scrapper mtx,parse_100k,69412,dge,5.56,5.45,4.48,ok
+scrapper mtx,parse_100k,69412,tsne_quick,20.88,5.45,4.93,ok
+scrapper h5ad,parse_100k,69412,load,5.65,4.92,3.25,ok
+scrapper h5ad,parse_100k,69412,qc,0.22,4.92,3.25,ok
+scrapper h5ad,parse_100k,69412,normalise,0.10,4.92,3.25,ok
+scrapper h5ad,parse_100k,69412,hvg,0.09,4.92,3.25,ok
+scrapper h5ad,parse_100k,69412,pca,2.47,4.92,3.62,ok
+scrapper h5ad,parse_100k,69412,harmony,12.43,4.92,3.46,ok
+scrapper h5ad,parse_100k,69412,knn_snn,4.18,4.92,3.51,ok
+scrapper h5ad,parse_100k,69412,cluster,9.61,4.92,4.78,ok
+scrapper h5ad,parse_100k,69412,cluster_fast,10.47,4.92,4.32,ok
+scrapper h5ad,parse_100k,69412,umap,27.80,4.92,4.38,ok
+scrapper h5ad,parse_100k,69412,dge,5.54,4.92,4.46,ok
+scrapper h5ad,parse_100k,69412,tsne_quick,20.94,4.92,4.92,ok
+Seurat std mtx,parse_100k,69412,load,39.47,8.78,5.29,ok
+Seurat std mtx,parse_100k,69412,qc,1.78,8.78,2.37,ok
+Seurat std mtx,parse_100k,69412,normalise,0.12,8.78,3.69,ok
+Seurat std mtx,parse_100k,69412,hvg,3.29,8.78,4.70,ok
+Seurat std mtx,parse_100k,69412,pca,4.48,8.78,5.49,ok
+Seurat std mtx,parse_100k,69412,harmony,12.06,8.78,5.67,ok
+Seurat std mtx,parse_100k,69412,knn_snn,5.19,8.78,5.81,ok
+Seurat std mtx,parse_100k,69412,cluster,15.20,8.78,7.18,ok
+Seurat std mtx,parse_100k,69412,umap,33.65,8.78,6.24,ok
+Seurat std mtx,parse_100k,69412,dge,13.98,8.78,8.78,ok
+Seurat std mtx,parse_100k,69412,tsne_default,62.90,8.78,6.18,ok
+Seurat std mtx,parse_100k,69412,tsne_fft,21.60,8.78,6.92,ok
+Seurat std h5ad,parse_100k,69412,load,8.25,7.73,5.32,ok
+Seurat std h5ad,parse_100k,69412,qc,1.79,7.73,1.84,ok
+Seurat std h5ad,parse_100k,69412,normalise,0.12,7.73,2.95,ok
+Seurat std h5ad,parse_100k,69412,hvg,3.29,7.73,4.72,ok
+Seurat std h5ad,parse_100k,69412,pca,4.48,7.73,5.48,ok
+Seurat std h5ad,parse_100k,69412,harmony,12.13,7.73,5.66,ok
+Seurat std h5ad,parse_100k,69412,knn_snn,5.38,7.73,3.75,ok
+Seurat std h5ad,parse_100k,69412,cluster,15.31,7.73,5.14,ok
+Seurat std h5ad,parse_100k,69412,umap,33.80,7.73,4.80,ok
+Seurat std h5ad,parse_100k,69412,dge,15.01,7.73,7.73,ok
+Seurat std h5ad,parse_100k,69412,tsne_default,66.48,7.73,5.77,ok
+Seurat std h5ad,parse_100k,69412,tsne_fft,21.58,7.73,6.48,ok
+Seurat BPCells,parse_100k,69412,load,16.71,2.38,1.41,ok
+Seurat BPCells,parse_100k,69412,qc,1.06,2.38,0.54,ok
+Seurat BPCells,parse_100k,69412,normalise,0.45,2.38,0.57,ok
+Seurat BPCells,parse_100k,69412,hvg,3.64,2.38,0.58,ok
+Seurat BPCells,parse_100k,69412,pca,66.27,2.38,0.60,ok
+Seurat BPCells,parse_100k,69412,harmony,12.58,2.38,0.77,ok
+Seurat BPCells,parse_100k,69412,knn_snn,5.61,2.38,0.87,ok
+Seurat BPCells,parse_100k,69412,cluster,15.50,2.38,1.69,ok
+Seurat BPCells,parse_100k,69412,umap,33.72,2.38,1.38,ok
+Seurat BPCells,parse_100k,69412,dge,128.00,2.38,2.38,ok
+Seurat BPCells,parse_100k,69412,tsne_default,63.13,2.38,1.45,ok
+Seurat BPCells,parse_100k,69412,tsne_fft,22.33,2.38,1.53,ok
+CyteArc mtx,parse_100k,69412,load,55.59,8.22,8.22,ok
+CyteArc mtx,parse_100k,69412,qc,0.06,8.22,1.26,ok
+CyteArc mtx,parse_100k,69412,normalise,2.95,8.22,1.66,ok
+CyteArc mtx,parse_100k,69412,hvg,4.45,8.22,1.98,ok
+CyteArc mtx,parse_100k,69412,pca,4.02,8.22,1.95,ok
+CyteArc mtx,parse_100k,69412,harmony,32.27,8.22,1.42,ok
+CyteArc mtx,parse_100k,69412,knn_snn,16.69,8.22,1.42,ok
+CyteArc mtx,parse_100k,69412,cluster,14.55,8.22,1.46,ok
+CyteArc mtx,parse_100k,69412,umap,58.03,8.22,1.55,ok
+CyteArc mtx,parse_100k,69412,dge,8.29,8.22,3.86,ok
+CyteArc h5ad,parse_100k,69412,load,19.68,10.69,10.69,ok
+CyteArc h5ad,parse_100k,69412,qc,0.06,10.69,0.99,ok
+CyteArc h5ad,parse_100k,69412,normalise,2.51,10.69,1.48,ok
+CyteArc h5ad,parse_100k,69412,hvg,4.45,10.69,1.45,ok
+CyteArc h5ad,parse_100k,69412,pca,3.95,10.69,1.87,ok
+CyteArc h5ad,parse_100k,69412,harmony,29.16,10.69,1.18,ok
+CyteArc h5ad,parse_100k,69412,knn_snn,16.55,10.69,1.24,ok
+CyteArc h5ad,parse_100k,69412,cluster,14.41,10.69,1.48,ok
+CyteArc h5ad,parse_100k,69412,umap,58.50,10.69,1.57,ok
+CyteArc h5ad,parse_100k,69412,dge,8.09,10.69,4.02,ok
+brisc h5ad,parse_100k,69412,load,1.02,1.31,1.00,ok
+brisc h5ad,parse_100k,69412,qc,0.10,1.31,1.31,ok
+brisc h5ad,parse_100k,69412,normalise,0.05,1.31,1.31,ok
+brisc h5ad,parse_100k,69412,hvg,0.16,1.31,1.31,ok
+brisc h5ad,parse_100k,69412,pca,0.28,1.31,1.31,ok
+brisc h5ad,parse_100k,69412,harmony,0.22,1.31,1.31,ok
+brisc h5ad,parse_100k,69412,knn_snn,0.55,1.31,1.28,ok
+brisc h5ad,parse_100k,69412,cluster,0.19,1.31,1.28,ok
+brisc h5ad,parse_100k,69412,umap,0.41,1.31,1.28,ok
+brisc h5ad,parse_100k,69412,dge,0.03,1.31,1.28,ok
+omicverse h5ad,parse_100k,69412,load,2.56,5.49,2.80,ok
+omicverse h5ad,parse_100k,69412,qc,0.49,5.49,2.37,ok
+omicverse h5ad,parse_100k,69412,hvg,1.93,5.49,3.53,ok
+omicverse h5ad,parse_100k,69412,pca,4.70,5.49,5.49,ok
+omicverse h5ad,parse_100k,69412,harmony,55.63,5.49,5.30,ok
+omicverse h5ad,parse_100k,69412,knn_snn,0.61,5.49,3.81,ok
+omicverse h5ad,parse_100k,69412,cluster,0.20,5.49,3.81,ok
+omicverse h5ad,parse_100k,69412,umap,6.40,5.49,3.84,ok
+omicverse h5ad,parse_100k,69412,dge,0.38,5.49,3.99,ok
+omicverse h5ad,parse_100k,69412,tsne_default,90.39,5.49,4.16,ok
+omicverse disk,parse_100k,69412,load,10.63,1.32,0.66,ok
+omicverse disk,parse_100k,69412,qc,0.74,1.32,0.64,ok
+omicverse disk,parse_100k,69412,hvg,0.74,1.32,0.61,ok
+omicverse disk,parse_100k,69412,pca,10.28,1.32,1.26,ok
+omicverse disk,parse_100k,69412,harmony,54.32,1.32,1.32,ok
+omicverse disk,parse_100k,69412,knn_snn,0.61,1.32,1.16,ok
+omicverse disk,parse_100k,69412,cluster,0.20,1.32,1.18,ok
+omicverse disk,parse_100k,69412,umap,6.38,1.32,1.18,ok
+omicverse disk,parse_100k,69412,dge,0.80,1.32,1.18,ok
+omicverse disk,parse_100k,69412,tsne_default,,1.32,1.19,error 1
+bixverse-py mtx,parse_500k,346259,load,17.53,4.78,4.78,ok
+bixverse-py mtx,parse_500k,346259,qc,0.26,4.78,0.41,ok
+bixverse-py mtx,parse_500k,346259,hvg,0.38,4.78,1.06,ok
+bixverse-py mtx,parse_500k,346259,pca,1.12,4.78,1.06,ok
+bixverse-py mtx,parse_500k,346259,harmony,1.52,4.78,1.21,ok
+bixverse-py mtx,parse_500k,346259,knn_snn,2.00,4.78,0.90,ok
+bixverse-py mtx,parse_500k,346259,cluster,1.35,4.78,1.54,ok
+bixverse-py mtx,parse_500k,346259,cluster_fast,1.05,4.78,0.97,ok
+bixverse-py mtx,parse_500k,346259,umap,1.83,4.78,1.27,ok
+bixverse-py mtx,parse_500k,346259,dge,1.49,4.78,1.14,ok
+bixverse-py mtx,parse_500k,346259,tsne_default,128.99,4.78,2.83,ok
+bixverse-py mtx,parse_500k,346259,tsne_fft,25.95,4.78,2.88,ok
+bixverse-py mtx,parse_500k,346259,tsne_quick,15.71,4.78,2.88,ok
+bixverse-py h5ad,parse_500k,346259,load,6.99,4.93,4.93,ok
+bixverse-py h5ad,parse_500k,346259,qc,0.30,4.93,0.69,ok
+bixverse-py h5ad,parse_500k,346259,hvg,0.40,4.93,0.69,ok
+bixverse-py h5ad,parse_500k,346259,pca,1.14,4.93,1.14,ok
+bixverse-py h5ad,parse_500k,346259,harmony,1.58,4.93,1.24,ok
+bixverse-py h5ad,parse_500k,346259,knn_snn,1.99,4.93,1.13,ok
+bixverse-py h5ad,parse_500k,346259,cluster,1.38,4.93,1.57,ok
+bixverse-py h5ad,parse_500k,346259,cluster_fast,1.07,4.93,1.00,ok
+bixverse-py h5ad,parse_500k,346259,umap,1.77,4.93,1.29,ok
+bixverse-py h5ad,parse_500k,346259,dge,1.52,4.93,1.16,ok
+bixverse-py h5ad,parse_500k,346259,tsne_default,131.94,4.93,2.88,ok
+bixverse-py h5ad,parse_500k,346259,tsne_fft,25.14,4.93,2.92,ok
+bixverse-py h5ad,parse_500k,346259,tsne_quick,15.68,4.93,2.92,ok
+Scanpy mtx,parse_500k,346259,load,,23.93,23.93,OOM
+Scanpy h5ad,parse_500k,346259,load,20.49,12.00,12.00,ok
+Scanpy h5ad,parse_500k,346259,qc,3.64,12.00,9.77,ok
+Scanpy h5ad,parse_500k,346259,normalise,2.79,12.00,3.92,ok
+Scanpy h5ad,parse_500k,346259,hvg,4.19,12.00,9.54,ok
+Scanpy h5ad,parse_500k,346259,pca,7.21,12.00,4.25,ok
+Scanpy h5ad,parse_500k,346259,harmony,6.69,12.00,4.51,ok
+Scanpy h5ad,parse_500k,346259,knn_snn,66.87,12.00,5.09,ok
+Scanpy h5ad,parse_500k,346259,cluster,12.73,12.00,6.72,ok
+Scanpy h5ad,parse_500k,346259,umap,44.76,12.00,5.54,ok
+Scanpy h5ad,parse_500k,346259,dge,17.88,12.00,9.97,ok
+Scanpy h5ad,parse_500k,346259,tsne_default,786.45,12.00,7.30,ok
+Scanpy h5ad,parse_500k,346259,tsne_fft,104.81,12.00,7.43,ok
+Scanpy zarr,parse_500k,346259,load,10.24,12.51,12.51,ok
+Scanpy zarr,parse_500k,346259,qc,3.69,12.51,10.24,ok
+Scanpy zarr,parse_500k,346259,normalise,2.97,12.51,3.91,ok
+Scanpy zarr,parse_500k,346259,hvg,4.34,12.51,9.52,ok
+Scanpy zarr,parse_500k,346259,pca,7.45,12.51,4.20,ok
+Scanpy zarr,parse_500k,346259,harmony,6.91,12.51,4.53,ok
+Scanpy zarr,parse_500k,346259,knn_snn,67.99,12.51,5.13,ok
+Scanpy zarr,parse_500k,346259,cluster,13.20,12.51,6.69,ok
+Scanpy zarr,parse_500k,346259,umap,44.86,12.51,5.61,ok
+Scanpy zarr,parse_500k,346259,dge,17.70,12.51,9.89,ok
+Scanpy zarr,parse_500k,346259,tsne_default,784.23,12.51,7.38,ok
+Scanpy zarr,parse_500k,346259,tsne_fft,106.28,12.51,7.48,ok
+Scanpy dask,parse_500k,346259,load,80.48,14.87,5.12,ok
+Scanpy dask,parse_500k,346259,qc,13.46,14.87,6.07,ok
+Scanpy dask,parse_500k,346259,normalise,0.00,14.87,4.64,ok
+Scanpy dask,parse_500k,346259,hvg,54.58,14.87,5.25,ok
+Scanpy dask,parse_500k,346259,pca,28.87,14.87,5.25,ok
+Scanpy dask,parse_500k,346259,harmony,6.83,14.87,1.40,ok
+Scanpy dask,parse_500k,346259,knn_snn,67.44,14.87,2.07,ok
+Scanpy dask,parse_500k,346259,cluster,12.93,14.87,3.65,ok
+Scanpy dask,parse_500k,346259,umap,44.63,14.87,2.54,ok
+Scanpy dask,parse_500k,346259,dge,2045.39,14.87,14.87,ok
+Scanpy dask,parse_500k,346259,tsne_default,818.26,14.87,7.66,ok
+Scanpy dask,parse_500k,346259,tsne_fft,107.82,14.87,8.13,ok
+Scanpy dask zarr,parse_500k,346259,load,18.03,14.68,5.79,ok
+Scanpy dask zarr,parse_500k,346259,qc,3.17,14.68,4.78,ok
+Scanpy dask zarr,parse_500k,346259,normalise,0.00,14.68,1.36,ok
+Scanpy dask zarr,parse_500k,346259,hvg,14.48,14.68,8.23,ok
+Scanpy dask zarr,parse_500k,346259,pca,8.95,14.68,7.59,ok
+Scanpy dask zarr,parse_500k,346259,harmony,7.67,14.68,2.20,ok
+Scanpy dask zarr,parse_500k,346259,knn_snn,68.76,14.68,2.86,ok
+Scanpy dask zarr,parse_500k,346259,cluster,12.89,14.68,4.43,ok
+Scanpy dask zarr,parse_500k,346259,umap,44.65,14.68,3.27,ok
+Scanpy dask zarr,parse_500k,346259,dge,554.49,14.68,14.68,ok
+Scanpy dask zarr,parse_500k,346259,tsne_default,784.84,14.68,7.47,ok
+Scanpy dask zarr,parse_500k,346259,tsne_fft,105.20,14.68,7.52,ok
+Scanpy scbix h5ad,parse_500k,346259,load,20.51,13.02,13.02,ok
+Scanpy scbix h5ad,parse_500k,346259,qc,3.54,13.02,9.88,ok
+Scanpy scbix h5ad,parse_500k,346259,normalise,2.84,13.02,4.21,ok
+Scanpy scbix h5ad,parse_500k,346259,hvg,4.25,13.02,8.96,ok
+Scanpy scbix h5ad,parse_500k,346259,pca,7.25,13.02,4.23,ok
+Scanpy scbix h5ad,parse_500k,346259,harmony,7.32,13.02,4.51,ok
+Scanpy scbix h5ad,parse_500k,346259,knn_snn,23.87,13.02,5.00,ok
+Scanpy scbix h5ad,parse_500k,346259,cluster,13.35,13.02,6.43,ok
+Scanpy scbix h5ad,parse_500k,346259,umap,2.07,13.02,5.21,ok
+Scanpy scbix h5ad,parse_500k,346259,dge,2.08,13.02,5.59,ok
+Scanpy scbix h5ad,parse_500k,346259,tsne_default,149.71,13.02,7.19,ok
+Scanpy scbix h5ad,parse_500k,346259,tsne_fft,31.35,13.02,7.20,ok
+scrapper mtx,parse_500k,346259,load,206.85,23.94,23.94,ok
+scrapper mtx,parse_500k,346259,qc,1.01,23.94,7.29,ok
+scrapper mtx,parse_500k,346259,normalise,0.38,23.94,12.63,ok
+scrapper mtx,parse_500k,346259,hvg,0.42,23.94,12.63,ok
+scrapper mtx,parse_500k,346259,pca,14.88,23.94,16.91,ok
+scrapper mtx,parse_500k,346259,harmony,55.83,23.94,14.49,ok
+scrapper mtx,parse_500k,346259,knn_snn,25.84,23.94,15.58,ok
+scrapper mtx,parse_500k,346259,cluster,63.34,23.94,21.64,ok
+scrapper mtx,parse_500k,346259,cluster_fast,116.18,23.94,18.82,ok
+scrapper mtx,parse_500k,346259,umap,123.17,23.94,19.11,ok
+scrapper mtx,parse_500k,346259,dge,30.96,23.94,19.10,ok
+scrapper mtx,parse_500k,346259,tsne_quick,116.45,23.94,21.17,ok
+scrapper h5ad,parse_500k,346259,load,22.19,21.64,16.24,ok
+scrapper h5ad,parse_500k,346259,qc,1.03,21.64,9.65,ok
+scrapper h5ad,parse_500k,346259,normalise,0.38,21.64,9.65,ok
+scrapper h5ad,parse_500k,346259,hvg,0.42,21.64,12.75,ok
+scrapper h5ad,parse_500k,346259,pca,14.86,21.64,17.03,ok
+scrapper h5ad,parse_500k,346259,harmony,63.41,21.64,14.73,ok
+scrapper h5ad,parse_500k,346259,knn_snn,25.79,21.64,16.19,ok
+scrapper h5ad,parse_500k,346259,cluster,76.59,21.64,21.64,ok
+scrapper h5ad,parse_500k,346259,cluster_fast,116.33,21.64,18.90,ok
+scrapper h5ad,parse_500k,346259,umap,123.17,21.64,19.12,ok
+scrapper h5ad,parse_500k,346259,dge,30.95,21.64,19.10,ok
+scrapper h5ad,parse_500k,346259,tsne_quick,116.99,21.64,21.18,ok
+Seurat std mtx,parse_500k,346259,load,,23.94,23.94,OOM
+Seurat std h5ad,parse_500k,346259,load,,23.95,23.95,OOM
+Seurat BPCells,parse_500k,346259,load,82.80,5.05,1.50,ok
+Seurat BPCells,parse_500k,346259,qc,4.28,5.05,0.90,ok
+Seurat BPCells,parse_500k,346259,normalise,2.20,5.05,0.90,ok
+Seurat BPCells,parse_500k,346259,hvg,13.52,5.05,0.93,ok
+Seurat BPCells,parse_500k,346259,pca,342.82,5.05,1.02,ok
+Seurat BPCells,parse_500k,346259,harmony,59.92,5.05,1.79,ok
+Seurat BPCells,parse_500k,346259,knn_snn,30.52,5.05,1.85,ok
+Seurat BPCells,parse_500k,346259,cluster,92.75,5.05,5.05,ok
+Seurat BPCells,parse_500k,346259,umap,188.77,5.05,3.87,ok
+Seurat BPCells,parse_500k,346259,dge,636.84,5.05,4.04,ok
+Seurat BPCells,parse_500k,346259,tsne_default,524.35,5.05,4.33,ok
+Seurat BPCells,parse_500k,346259,tsne_fft,94.75,5.05,4.42,ok
+CyteArc mtx,parse_500k,346259,load,264.07,8.88,8.88,ok
+CyteArc mtx,parse_500k,346259,qc,0.09,8.88,1.69,ok
+CyteArc mtx,parse_500k,346259,normalise,11.13,8.88,2.78,ok
+CyteArc mtx,parse_500k,346259,hvg,15.53,8.88,2.64,ok
+CyteArc mtx,parse_500k,346259,pca,17.52,8.88,3.21,ok
+CyteArc mtx,parse_500k,346259,harmony,116.18,8.88,2.28,ok
+CyteArc mtx,parse_500k,346259,knn_snn,74.34,8.88,2.02,ok
+CyteArc mtx,parse_500k,346259,cluster,15.51,8.88,2.06,ok
+CyteArc mtx,parse_500k,346259,umap,290.47,8.88,2.33,ok
+CyteArc mtx,parse_500k,346259,dge,20.82,8.88,4.46,ok
+CyteArc h5ad,parse_500k,346259,load,72.89,11.07,11.07,ok
+CyteArc h5ad,parse_500k,346259,qc,0.10,11.07,1.70,ok
+CyteArc h5ad,parse_500k,346259,normalise,11.08,11.07,2.26,ok
+CyteArc h5ad,parse_500k,346259,hvg,15.27,11.07,2.27,ok
+CyteArc h5ad,parse_500k,346259,pca,17.35,11.07,2.70,ok
+CyteArc h5ad,parse_500k,346259,harmony,116.66,11.07,1.82,ok
+CyteArc h5ad,parse_500k,346259,knn_snn,73.84,11.07,1.59,ok
+CyteArc h5ad,parse_500k,346259,cluster,15.47,11.07,1.95,ok
+CyteArc h5ad,parse_500k,346259,umap,293.50,11.07,2.25,ok
+CyteArc h5ad,parse_500k,346259,dge,20.48,11.07,4.90,ok
+brisc h5ad,parse_500k,346259,load,4.67,7.48,7.48,ok
+brisc h5ad,parse_500k,346259,qc,0.19,7.48,4.70,ok
+brisc h5ad,parse_500k,346259,normalise,0.22,7.48,4.70,ok
+brisc h5ad,parse_500k,346259,hvg,0.30,7.48,4.70,ok
+brisc h5ad,parse_500k,346259,pca,1.23,7.48,5.40,ok
+brisc h5ad,parse_500k,346259,harmony,0.91,7.48,5.06,ok
+brisc h5ad,parse_500k,346259,knn_snn,3.86,7.48,5.14,ok
+brisc h5ad,parse_500k,346259,cluster,1.33,7.48,5.19,ok
+brisc h5ad,parse_500k,346259,umap,2.29,7.48,5.25,ok
+brisc h5ad,parse_500k,346259,dge,0.08,7.48,5.25,ok
+omicverse h5ad,parse_500k,346259,load,10.85,23.02,12.20,ok
+omicverse h5ad,parse_500k,346259,qc,2.21,23.02,8.73,ok
+omicverse h5ad,parse_500k,346259,hvg,4.00,23.02,7.81,ok
+omicverse h5ad,parse_500k,346259,pca,23.93,23.02,23.02,ok
+omicverse h5ad,parse_500k,346259,harmony,371.88,23.02,19.18,ok
+omicverse h5ad,parse_500k,346259,knn_snn,5.16,23.02,11.68,ok
+omicverse h5ad,parse_500k,346259,cluster,1.18,23.02,11.71,ok
+omicverse h5ad,parse_500k,346259,umap,27.03,23.02,12.09,ok
+omicverse h5ad,parse_500k,346259,dge,6.81,23.02,13.29,ok
+omicverse h5ad,parse_500k,346259,tsne_default,806.06,23.02,15.27,ok
+omicverse disk,parse_500k,346259,load,50.82,3.72,0.97,ok
+omicverse disk,parse_500k,346259,qc,3.20,3.72,0.89,ok
+omicverse disk,parse_500k,346259,hvg,3.13,3.72,0.91,ok
+omicverse disk,parse_500k,346259,pca,50.02,3.72,3.72,ok
+omicverse disk,parse_500k,346259,harmony,366.27,3.72,2.56,ok
+omicverse disk,parse_500k,346259,knn_snn,5.01,3.72,1.56,ok
+omicverse disk,parse_500k,346259,cluster,1.18,3.72,1.73,ok
+omicverse disk,parse_500k,346259,umap,27.92,3.72,2.05,ok
+omicverse disk,parse_500k,346259,dge,2.24,3.72,2.08,ok
+omicverse disk,parse_500k,346259,tsne_default,,3.72,1.75,error 1
+bixverse-py mtx,parse_full,684932,load,32.36,8.05,8.05,ok
+bixverse-py mtx,parse_full,684932,qc,0.55,8.05,0.53,ok
+bixverse-py mtx,parse_full,684932,hvg,0.70,8.05,0.94,ok
+bixverse-py mtx,parse_full,684932,pca,2.07,8.05,1.56,ok
+bixverse-py mtx,parse_full,684932,harmony,2.57,8.05,1.75,ok
+bixverse-py mtx,parse_full,684932,knn_snn,4.56,8.05,1.19,ok
+bixverse-py mtx,parse_full,684932,cluster,2.55,8.05,2.31,ok
+bixverse-py mtx,parse_full,684932,cluster_fast,2.62,8.05,1.32,ok
+bixverse-py mtx,parse_full,684932,umap,3.59,8.05,1.97,ok
+bixverse-py mtx,parse_full,684932,dge,3.47,8.05,1.91,ok
+bixverse-py mtx,parse_full,684932,tsne_default,282.92,8.05,4.92,ok
+bixverse-py mtx,parse_full,684932,tsne_fft,55.54,8.05,4.98,ok
+bixverse-py mtx,parse_full,684932,tsne_quick,35.47,8.05,4.99,ok
+bixverse-py h5ad,parse_full,684932,load,14.20,8.20,8.20,ok
+bixverse-py h5ad,parse_full,684932,qc,0.63,8.20,0.61,ok
+bixverse-py h5ad,parse_full,684932,hvg,0.69,8.20,0.94,ok
+bixverse-py h5ad,parse_full,684932,pca,2.05,8.20,2.06,ok
+bixverse-py h5ad,parse_full,684932,harmony,2.49,8.20,1.80,ok
+bixverse-py h5ad,parse_full,684932,knn_snn,4.60,8.20,1.65,ok
+bixverse-py h5ad,parse_full,684932,cluster,2.58,8.20,2.36,ok
+bixverse-py h5ad,parse_full,684932,cluster_fast,2.68,8.20,1.36,ok
+bixverse-py h5ad,parse_full,684932,umap,3.58,8.20,2.00,ok
+bixverse-py h5ad,parse_full,684932,dge,3.45,8.20,2.03,ok
+bixverse-py h5ad,parse_full,684932,tsne_default,283.58,8.20,4.90,ok
+bixverse-py h5ad,parse_full,684932,tsne_fft,58.63,8.20,4.97,ok
+bixverse-py h5ad,parse_full,684932,tsne_quick,35.40,8.20,4.99,ok
+Scanpy mtx,parse_full,684932,load,,23.93,23.93,OOM
+Scanpy h5ad,parse_full,684932,load,60.71,23.93,23.93,ok
+Scanpy h5ad,parse_full,684932,qc,7.59,23.93,22.59,ok
+Scanpy h5ad,parse_full,684932,normalise,4.60,23.93,7.45,ok
+Scanpy h5ad,parse_full,684932,hvg,10.33,23.93,18.61,ok
+Scanpy h5ad,parse_full,684932,pca,14.82,23.93,8.13,ok
+Scanpy h5ad,parse_full,684932,harmony,9.37,23.93,8.57,ok
+Scanpy h5ad,parse_full,684932,knn_snn,72.11,23.93,8.99,ok
+Scanpy h5ad,parse_full,684932,cluster,29.82,23.93,12.16,ok
+Scanpy h5ad,parse_full,684932,umap,77.12,23.93,9.64,ok
+Scanpy h5ad,parse_full,684932,dge,29.95,23.93,19.31,ok
+Scanpy h5ad,parse_full,684932,tsne_default,1956.25,23.93,12.37,ok
+Scanpy h5ad,parse_full,684932,tsne_fft,242.82,23.93,12.94,ok
+Scanpy zarr,parse_full,684932,load,,23.94,23.94,OOM
+Scanpy dask,parse_full,684932,load,152.86,17.95,5.91,ok
+Scanpy dask,parse_full,684932,qc,25.68,17.95,5.90,ok
+Scanpy dask,parse_full,684932,normalise,0.00,17.95,1.20,ok
+Scanpy dask,parse_full,684932,hvg,103.60,17.95,7.21,ok
+Scanpy dask,parse_full,684932,pca,53.66,17.95,10.04,ok
+Scanpy dask,parse_full,684932,harmony,8.57,17.95,2.21,ok
+Scanpy dask,parse_full,684932,knn_snn,71.82,17.95,2.65,ok
+Scanpy dask,parse_full,684932,cluster,29.79,17.95,5.82,ok
+Scanpy dask,parse_full,684932,umap,76.94,17.95,3.39,ok
+Scanpy dask,parse_full,684932,dge,,17.95,17.95,TIMEOUT
+Scanpy dask zarr,parse_full,684932,load,33.50,20.53,6.43,ok
+Scanpy dask zarr,parse_full,684932,qc,6.19,20.53,6.26,ok
+Scanpy dask zarr,parse_full,684932,normalise,0.00,20.53,3.58,ok
+Scanpy dask zarr,parse_full,684932,hvg,27.54,20.53,8.40,ok
+Scanpy dask zarr,parse_full,684932,pca,15.92,20.53,8.26,ok
+Scanpy dask zarr,parse_full,684932,harmony,8.67,20.53,2.86,ok
+Scanpy dask zarr,parse_full,684932,knn_snn,72.57,20.53,3.30,ok
+Scanpy dask zarr,parse_full,684932,cluster,34.34,20.53,6.47,ok
+Scanpy dask zarr,parse_full,684932,umap,77.33,20.53,4.05,ok
+Scanpy dask zarr,parse_full,684932,dge,1196.96,20.53,20.53,ok
+Scanpy dask zarr,parse_full,684932,tsne_default,1872.36,20.53,11.47,ok
+Scanpy dask zarr,parse_full,684932,tsne_fft,242.19,20.53,11.92,ok
+Scanpy scbix h5ad,parse_full,684932,load,,23.93,23.93,OOM
+scrapper mtx,parse_full,684932,load,,23.94,23.94,OOM
+scrapper h5ad,parse_full,684932,load,,23.47,23.47,OOM
+Seurat std mtx,parse_full,684932,load,,23.94,23.94,OOM
+Seurat std h5ad,parse_full,684932,load,,23.92,23.92,OOM
+Seurat BPCells,parse_full,684932,load,170.37,9.60,1.55,ok
+Seurat BPCells,parse_full,684932,qc,10.93,9.60,1.36,ok
+Seurat BPCells,parse_full,684932,normalise,6.11,9.60,1.36,ok
+Seurat BPCells,parse_full,684932,hvg,30.63,9.60,1.38,ok
+Seurat BPCells,parse_full,684932,pca,656.60,9.60,1.76,ok
+Seurat BPCells,parse_full,684932,harmony,140.19,9.60,3.32,ok
+Seurat BPCells,parse_full,684932,knn_snn,64.65,9.60,3.48,ok
+Seurat BPCells,parse_full,684932,cluster,200.62,9.60,9.60,ok
+Seurat BPCells,parse_full,684932,umap,422.98,9.60,7.91,ok
+Seurat BPCells,parse_full,684932,dge,1311.01,9.60,6.73,ok
+Seurat BPCells,parse_full,684932,tsne_default,1363.20,9.60,8.90,ok
+Seurat BPCells,parse_full,684932,tsne_fft,198.60,9.60,8.60,ok
+CyteArc mtx,parse_full,684932,load,518.73,8.67,8.67,ok
+CyteArc mtx,parse_full,684932,qc,0.13,8.67,1.87,ok
+CyteArc mtx,parse_full,684932,normalise,21.89,8.67,3.59,ok
+CyteArc mtx,parse_full,684932,hvg,28.40,8.67,2.95,ok
+CyteArc mtx,parse_full,684932,pca,33.61,8.67,3.48,ok
+CyteArc mtx,parse_full,684932,harmony,244.73,8.67,3.04,ok
+CyteArc mtx,parse_full,684932,knn_snn,171.79,8.67,2.44,ok
+CyteArc mtx,parse_full,684932,cluster,17.30,8.67,2.41,ok
+CyteArc mtx,parse_full,684932,umap,583.28,8.67,2.90,ok
+CyteArc mtx,parse_full,684932,dge,36.07,8.67,4.75,ok
+CyteArc h5ad,parse_full,684932,load,135.49,11.10,11.10,ok
+CyteArc h5ad,parse_full,684932,qc,0.14,11.10,1.23,ok
+CyteArc h5ad,parse_full,684932,normalise,22.28,11.10,3.08,ok
+CyteArc h5ad,parse_full,684932,hvg,28.11,11.10,2.43,ok
+CyteArc h5ad,parse_full,684932,pca,33.51,11.10,2.77,ok
+CyteArc h5ad,parse_full,684932,harmony,236.53,11.10,2.35,ok
+CyteArc h5ad,parse_full,684932,knn_snn,171.62,11.10,1.82,ok
+CyteArc h5ad,parse_full,684932,cluster,17.59,11.10,2.11,ok
+CyteArc h5ad,parse_full,684932,umap,584.01,11.10,2.54,ok
+CyteArc h5ad,parse_full,684932,dge,36.38,11.10,4.57,ok
+brisc h5ad,parse_full,684932,load,9.42,17.80,17.80,ok
+brisc h5ad,parse_full,684932,qc,0.30,17.80,9.12,ok
+brisc h5ad,parse_full,684932,normalise,0.43,17.80,9.56,ok
+brisc h5ad,parse_full,684932,hvg,0.45,17.80,9.12,ok
+brisc h5ad,parse_full,684932,pca,2.75,17.80,10.58,ok
+brisc h5ad,parse_full,684932,harmony,1.63,17.80,9.72,ok
+brisc h5ad,parse_full,684932,knn_snn,9.35,17.80,9.87,ok
+brisc h5ad,parse_full,684932,cluster,2.67,17.80,9.91,ok
+brisc h5ad,parse_full,684932,umap,4.19,17.80,10.06,ok
+brisc h5ad,parse_full,684932,dge,0.15,17.80,10.06,ok
+omicverse h5ad,parse_full,684932,load,,23.93,23.93,OOM
+omicverse disk,parse_full,684932,load,99.18,6.86,1.24,ok
+omicverse disk,parse_full,684932,qc,6.19,6.86,1.26,ok
+omicverse disk,parse_full,684932,hvg,6.09,6.86,1.26,ok
+omicverse disk,parse_full,684932,pca,94.07,6.86,6.86,ok
+omicverse disk,parse_full,684932,harmony,746.35,6.86,4.11,ok
+omicverse disk,parse_full,684932,knn_snn,13.69,6.86,2.30,ok
+omicverse disk,parse_full,684932,cluster,2.45,6.86,2.27,ok
+omicverse disk,parse_full,684932,umap,55.65,6.86,3.08,ok
+omicverse disk,parse_full,684932,dge,4.43,6.86,2.60,ok
+omicverse disk,parse_full,684932,tsne_default,,6.86,2.31,error 1
+bixverse-py mtx,splat_100k,96342,load,1.91,1.10,0.43,ok
+bixverse-py mtx,splat_100k,96342,qc,0.06,1.10,0.61,ok
+bixverse-py mtx,splat_100k,96342,hvg,0.19,1.10,0.61,ok
+bixverse-py mtx,splat_100k,96342,pca,0.43,1.10,0.61,ok
+bixverse-py mtx,splat_100k,96342,harmony,0.54,1.10,0.51,ok
+bixverse-py mtx,splat_100k,96342,knn_snn,0.53,1.10,0.51,ok
+bixverse-py mtx,splat_100k,96342,cluster,0.42,1.10,0.64,ok
+bixverse-py mtx,splat_100k,96342,cluster_fast,0.26,1.10,0.64,ok
+bixverse-py mtx,splat_100k,96342,umap,0.50,1.10,0.88,ok
+bixverse-py mtx,splat_100k,96342,dge,0.28,1.10,0.88,ok
+bixverse-py mtx,splat_100k,96342,tsne_default,35.77,1.10,1.06,ok
+bixverse-py mtx,splat_100k,96342,tsne_fft,8.42,1.10,1.10,ok
+bixverse-py mtx,splat_100k,96342,tsne_quick,4.90,1.10,1.07,ok
+bixverse-py h5ad,splat_100k,96342,load,1.60,1.03,0.42,ok
+bixverse-py h5ad,splat_100k,96342,qc,0.05,1.03,0.28,ok
+bixverse-py h5ad,splat_100k,96342,hvg,0.19,1.03,0.28,ok
+bixverse-py h5ad,splat_100k,96342,pca,0.47,1.03,0.48,ok
+bixverse-py h5ad,splat_100k,96342,harmony,0.61,1.03,0.48,ok
+bixverse-py h5ad,splat_100k,96342,knn_snn,0.52,1.03,0.39,ok
+bixverse-py h5ad,splat_100k,96342,cluster,0.38,1.03,0.39,ok
+bixverse-py h5ad,splat_100k,96342,cluster_fast,0.27,1.03,0.46,ok
+bixverse-py h5ad,splat_100k,96342,umap,0.54,1.03,0.46,ok
+bixverse-py h5ad,splat_100k,96342,dge,0.28,1.03,0.46,ok
+bixverse-py h5ad,splat_100k,96342,tsne_default,35.34,1.03,0.99,ok
+bixverse-py h5ad,splat_100k,96342,tsne_fft,8.38,1.03,1.03,ok
+bixverse-py h5ad,splat_100k,96342,tsne_quick,4.95,1.03,1.00,ok
+bixverse-py zarr,splat_100k,96342,load,1.93,1.03,1.02,ok
+bixverse-py zarr,splat_100k,96342,qc,0.05,1.03,0.43,ok
+bixverse-py zarr,splat_100k,96342,hvg,0.19,1.03,0.43,ok
+bixverse-py zarr,splat_100k,96342,pca,0.46,1.03,0.43,ok
+bixverse-py zarr,splat_100k,96342,harmony,0.59,1.03,0.33,ok
+bixverse-py zarr,splat_100k,96342,knn_snn,0.52,1.03,0.33,ok
+bixverse-py zarr,splat_100k,96342,cluster,0.41,1.03,0.39,ok
+bixverse-py zarr,splat_100k,96342,cluster_fast,0.26,1.03,0.39,ok
+bixverse-py zarr,splat_100k,96342,umap,0.53,1.03,0.39,ok
+bixverse-py zarr,splat_100k,96342,dge,0.28,1.03,0.45,ok
+bixverse-py zarr,splat_100k,96342,tsne_default,35.36,1.03,0.99,ok
+bixverse-py zarr,splat_100k,96342,tsne_fft,8.65,1.03,1.03,ok
+bixverse-py zarr,splat_100k,96342,tsne_quick,4.97,1.03,1.03,ok
+Scanpy mtx,splat_100k,96342,load,20.14,6.19,6.19,ok
+Scanpy mtx,splat_100k,96342,qc,0.55,6.19,1.41,ok
+Scanpy mtx,splat_100k,96342,normalise,1.52,6.19,1.07,ok
+Scanpy mtx,splat_100k,96342,hvg,2.06,6.19,1.03,ok
+Scanpy mtx,splat_100k,96342,pca,1.97,6.19,1.16,ok
+Scanpy mtx,splat_100k,96342,harmony,5.55,6.19,1.30,ok
+Scanpy mtx,splat_100k,96342,knn_snn,65.03,6.19,2.02,ok
+Scanpy mtx,splat_100k,96342,cluster,2.76,6.19,2.37,ok
+Scanpy mtx,splat_100k,96342,umap,13.24,6.19,2.26,ok
+Scanpy mtx,splat_100k,96342,dge,8.64,6.19,3.34,ok
+Scanpy mtx,splat_100k,96342,tsne_default,139.85,6.19,2.82,ok
+Scanpy mtx,splat_100k,96342,tsne_fft,35.17,6.19,2.89,ok
+Scanpy h5ad,splat_100k,96342,load,3.97,3.19,1.83,ok
+Scanpy h5ad,splat_100k,96342,qc,0.55,3.19,2.14,ok
+Scanpy h5ad,splat_100k,96342,normalise,1.49,3.19,1.07,ok
+Scanpy h5ad,splat_100k,96342,hvg,2.03,3.19,2.14,ok
+Scanpy h5ad,splat_100k,96342,pca,2.03,3.19,1.16,ok
+Scanpy h5ad,splat_100k,96342,harmony,5.49,3.19,1.31,ok
+Scanpy h5ad,splat_100k,96342,knn_snn,65.33,3.19,1.99,ok
+Scanpy h5ad,splat_100k,96342,cluster,2.80,3.19,2.25,ok
+Scanpy h5ad,splat_100k,96342,umap,13.04,3.19,2.27,ok
+Scanpy h5ad,splat_100k,96342,dge,8.65,3.19,3.19,ok
+Scanpy h5ad,splat_100k,96342,tsne_default,142.71,3.19,2.83,ok
+Scanpy h5ad,splat_100k,96342,tsne_fft,35.69,3.19,2.82,ok
+Scanpy zarr,splat_100k,96342,load,2.27,3.26,1.94,ok
+Scanpy zarr,splat_100k,96342,qc,0.55,3.26,1.14,ok
+Scanpy zarr,splat_100k,96342,normalise,1.49,3.26,1.14,ok
+Scanpy zarr,splat_100k,96342,hvg,2.10,3.26,1.91,ok
+Scanpy zarr,splat_100k,96342,pca,2.00,3.26,1.23,ok
+Scanpy zarr,splat_100k,96342,harmony,5.57,3.26,1.41,ok
+Scanpy zarr,splat_100k,96342,knn_snn,67.26,3.26,2.09,ok
+Scanpy zarr,splat_100k,96342,cluster,2.93,3.26,2.46,ok
+Scanpy zarr,splat_100k,96342,umap,13.42,3.26,2.33,ok
+Scanpy zarr,splat_100k,96342,dge,8.72,3.26,3.26,ok
+Scanpy zarr,splat_100k,96342,tsne_default,147.30,3.26,2.90,ok
+Scanpy zarr,splat_100k,96342,tsne_fft,35.92,3.26,2.96,ok
+Scanpy dask,splat_100k,96342,load,17.23,4.90,2.81,ok
+Scanpy dask,splat_100k,96342,qc,2.86,4.90,1.11,ok
+Scanpy dask,splat_100k,96342,normalise,0.00,4.90,0.50,ok
+Scanpy dask,splat_100k,96342,hvg,12.55,4.90,1.81,ok
+Scanpy dask,splat_100k,96342,pca,7.47,4.90,2.04,ok
+Scanpy dask,splat_100k,96342,harmony,5.59,4.90,0.67,ok
+Scanpy dask,splat_100k,96342,knn_snn,64.91,4.90,1.40,ok
+Scanpy dask,splat_100k,96342,cluster,2.65,4.90,1.76,ok
+Scanpy dask,splat_100k,96342,umap,12.63,4.90,1.64,ok
+Scanpy dask,splat_100k,96342,dge,264.11,4.90,4.90,ok
+Scanpy dask,splat_100k,96342,tsne_default,143.40,4.90,3.38,ok
+Scanpy dask,splat_100k,96342,tsne_fft,35.89,4.90,3.40,ok
+Scanpy dask zarr,splat_100k,96342,load,4.11,4.64,1.76,ok
+Scanpy dask zarr,splat_100k,96342,qc,0.69,4.64,0.93,ok
+Scanpy dask zarr,splat_100k,96342,normalise,0.00,4.64,1.48,ok
+Scanpy dask zarr,splat_100k,96342,hvg,3.64,4.64,2.02,ok
+Scanpy dask zarr,splat_100k,96342,pca,3.08,4.64,1.56,ok
+Scanpy dask zarr,splat_100k,96342,harmony,5.70,4.64,0.92,ok
+Scanpy dask zarr,splat_100k,96342,knn_snn,65.48,4.64,1.65,ok
+Scanpy dask zarr,splat_100k,96342,cluster,2.75,4.64,1.83,ok
+Scanpy dask zarr,splat_100k,96342,umap,13.17,4.64,1.89,ok
+Scanpy dask zarr,splat_100k,96342,dge,85.97,4.64,4.64,ok
+Scanpy dask zarr,splat_100k,96342,tsne_default,160.07,4.64,3.06,ok
+Scanpy dask zarr,splat_100k,96342,tsne_fft,36.04,4.64,3.12,ok
+Scanpy scbix h5ad,splat_100k,96342,load,4.05,2.54,1.33,ok
+Scanpy scbix h5ad,splat_100k,96342,qc,0.59,2.54,1.95,ok
+Scanpy scbix h5ad,splat_100k,96342,normalise,1.50,2.54,1.06,ok
+Scanpy scbix h5ad,splat_100k,96342,hvg,2.08,2.54,1.85,ok
+Scanpy scbix h5ad,splat_100k,96342,pca,2.04,2.54,1.16,ok
+Scanpy scbix h5ad,splat_100k,96342,harmony,5.66,2.54,1.32,ok
+Scanpy scbix h5ad,splat_100k,96342,knn_snn,20.85,2.54,1.66,ok
+Scanpy scbix h5ad,splat_100k,96342,cluster,2.67,2.54,1.87,ok
+Scanpy scbix h5ad,splat_100k,96342,umap,0.67,2.54,1.76,ok
+Scanpy scbix h5ad,splat_100k,96342,dge,0.49,2.54,1.86,ok
+Scanpy scbix h5ad,splat_100k,96342,tsne_default,37.69,2.54,2.48,ok
+Scanpy scbix h5ad,splat_100k,96342,tsne_fft,9.37,2.54,2.54,ok
+scrapper mtx,splat_100k,96342,load,33.32,5.63,4.89,ok
+scrapper mtx,splat_100k,96342,qc,0.21,5.63,3.02,ok
+scrapper mtx,splat_100k,96342,normalise,0.10,5.63,3.02,ok
+scrapper mtx,splat_100k,96342,hvg,0.10,5.63,3.02,ok
+scrapper mtx,splat_100k,96342,pca,2.70,5.63,3.53,ok
+scrapper mtx,splat_100k,96342,harmony,12.08,5.63,3.39,ok
+scrapper mtx,splat_100k,96342,knn_snn,6.30,5.63,3.47,ok
+scrapper mtx,splat_100k,96342,cluster,13.49,5.63,5.54,ok
+scrapper mtx,splat_100k,96342,cluster_fast,17.46,5.63,4.69,ok
+scrapper mtx,splat_100k,96342,umap,38.18,5.63,4.76,ok
+scrapper mtx,splat_100k,96342,dge,3.23,5.63,4.79,ok
+scrapper mtx,splat_100k,96342,tsne_quick,29.62,5.63,5.63,ok
+scrapper h5ad,splat_100k,96342,load,5.41,5.73,2.92,ok
+scrapper h5ad,splat_100k,96342,qc,0.21,5.73,2.81,ok
+scrapper h5ad,splat_100k,96342,normalise,0.10,5.73,2.81,ok
+scrapper h5ad,splat_100k,96342,hvg,0.11,5.73,2.81,ok
+scrapper h5ad,splat_100k,96342,pca,2.46,5.73,3.55,ok
+scrapper h5ad,splat_100k,96342,harmony,11.97,5.73,3.38,ok
+scrapper h5ad,splat_100k,96342,knn_snn,6.35,5.73,3.48,ok
+scrapper h5ad,splat_100k,96342,cluster,12.62,5.73,5.68,ok
+scrapper h5ad,splat_100k,96342,cluster_fast,17.57,5.73,4.83,ok
+scrapper h5ad,splat_100k,96342,umap,37.74,5.73,4.90,ok
+scrapper h5ad,splat_100k,96342,dge,3.18,5.73,4.91,ok
+scrapper h5ad,splat_100k,96342,tsne_quick,29.58,5.73,5.73,ok
+Seurat std mtx,splat_100k,96342,load,36.19,8.92,4.77,ok
+Seurat std mtx,splat_100k,96342,qc,1.75,8.92,2.94,ok
+Seurat std mtx,splat_100k,96342,normalise,0.15,8.92,2.77,ok
+Seurat std mtx,splat_100k,96342,hvg,2.91,8.92,5.26,ok
+Seurat std mtx,splat_100k,96342,pca,6.01,8.92,6.85,ok
+Seurat std mtx,splat_100k,96342,harmony,11.29,8.92,7.11,ok
+Seurat std mtx,splat_100k,96342,knn_snn,7.46,8.92,7.09,ok
+Seurat std mtx,splat_100k,96342,cluster,17.32,8.92,8.71,ok
+Seurat std mtx,splat_100k,96342,umap,45.32,8.92,8.65,ok
+Seurat std mtx,splat_100k,96342,dge,9.76,8.92,8.75,ok
+Seurat std mtx,splat_100k,96342,tsne_default,125.02,8.92,7.93,ok
+Seurat std mtx,splat_100k,96342,tsne_fft,29.46,8.92,8.92,ok
+Seurat std h5ad,splat_100k,96342,load,7.86,8.87,4.41,ok
+Seurat std h5ad,splat_100k,96342,qc,1.73,8.87,3.39,ok
+Seurat std h5ad,splat_100k,96342,normalise,0.15,8.87,3.17,ok
+Seurat std h5ad,splat_100k,96342,hvg,2.93,8.87,5.27,ok
+Seurat std h5ad,splat_100k,96342,pca,6.04,8.87,6.87,ok
+Seurat std h5ad,splat_100k,96342,harmony,11.02,8.87,7.13,ok
+Seurat std h5ad,splat_100k,96342,knn_snn,7.40,8.87,5.88,ok
+Seurat std h5ad,splat_100k,96342,cluster,17.12,8.87,7.46,ok
+Seurat std h5ad,splat_100k,96342,umap,44.72,8.87,6.44,ok
+Seurat std h5ad,splat_100k,96342,dge,9.57,8.87,8.87,ok
+Seurat std h5ad,splat_100k,96342,tsne_default,131.94,8.87,7.95,ok
+Seurat std h5ad,splat_100k,96342,tsne_fft,29.96,8.87,6.20,ok
+Seurat BPCells,splat_100k,96342,load,15.17,2.41,1.39,ok
+Seurat BPCells,splat_100k,96342,qc,1.15,2.41,0.56,ok
+Seurat BPCells,splat_100k,96342,normalise,0.39,2.41,0.56,ok
+Seurat BPCells,splat_100k,96342,hvg,2.83,2.41,0.56,ok
+Seurat BPCells,splat_100k,96342,pca,54.90,2.41,0.56,ok
+Seurat BPCells,splat_100k,96342,harmony,11.47,2.41,0.82,ok
+Seurat BPCells,splat_100k,96342,knn_snn,7.46,2.41,0.98,ok
+Seurat BPCells,splat_100k,96342,cluster,17.97,2.41,1.79,ok
+Seurat BPCells,splat_100k,96342,umap,44.76,2.41,1.55,ok
+Seurat BPCells,splat_100k,96342,dge,62.00,2.41,2.41,ok
+Seurat BPCells,splat_100k,96342,tsne_default,130.72,2.41,1.47,ok
+Seurat BPCells,splat_100k,96342,tsne_fft,29.97,2.41,1.67,ok
+CyteArc mtx,splat_100k,96342,load,48.08,8.27,8.27,ok
+CyteArc mtx,splat_100k,96342,qc,0.03,8.27,1.99,ok
+CyteArc mtx,splat_100k,96342,normalise,2.86,8.27,1.77,ok
+CyteArc mtx,splat_100k,96342,hvg,2.05,8.27,1.99,ok
+CyteArc mtx,splat_100k,96342,pca,5.45,8.27,2.48,ok
+CyteArc mtx,splat_100k,96342,harmony,14.42,8.27,1.53,ok
+CyteArc mtx,splat_100k,96342,knn_snn,24.27,8.27,1.44,ok
+CyteArc mtx,splat_100k,96342,cluster,14.41,8.27,1.51,ok
+CyteArc mtx,splat_100k,96342,umap,83.71,8.27,1.59,ok
+CyteArc mtx,splat_100k,96342,dge,6.16,8.27,4.40,ok
+CyteArc h5ad,splat_100k,96342,load,11.75,7.79,7.79,ok
+CyteArc h5ad,splat_100k,96342,qc,0.03,7.79,1.38,ok
+CyteArc h5ad,splat_100k,96342,normalise,2.45,7.79,1.22,ok
+CyteArc h5ad,splat_100k,96342,hvg,2.01,7.79,1.38,ok
+CyteArc h5ad,splat_100k,96342,pca,5.49,7.79,1.53,ok
+CyteArc h5ad,splat_100k,96342,harmony,11.80,7.79,0.68,ok
+CyteArc h5ad,splat_100k,96342,knn_snn,24.52,7.79,0.74,ok
+CyteArc h5ad,splat_100k,96342,cluster,14.65,7.79,0.99,ok
+CyteArc h5ad,splat_100k,96342,umap,83.56,7.79,1.12,ok
+CyteArc h5ad,splat_100k,96342,dge,6.03,7.79,3.17,ok
+brisc h5ad,splat_100k,96342,load,1.07,1.21,0.66,ok
+brisc h5ad,splat_100k,96342,qc,0.02,1.21,1.21,ok
+brisc h5ad,splat_100k,96342,normalise,0.04,1.21,1.21,ok
+brisc h5ad,splat_100k,96342,hvg,0.14,1.21,1.21,ok
+brisc h5ad,splat_100k,96342,pca,0.38,1.21,1.21,ok
+brisc h5ad,splat_100k,96342,harmony,0.44,1.21,1.21,ok
+brisc h5ad,splat_100k,96342,knn_snn,0.95,1.21,1.15,ok
+brisc h5ad,splat_100k,96342,cluster,0.17,1.21,1.17,ok
+brisc h5ad,splat_100k,96342,umap,0.67,1.21,1.17,ok
+brisc h5ad,splat_100k,96342,dge,0.03,1.21,1.17,ok
+omicverse h5ad,splat_100k,96342,load,2.40,6.94,2.67,ok
+omicverse h5ad,splat_100k,96342,qc,0.51,6.94,1.31,ok
+omicverse h5ad,splat_100k,96342,hvg,1.96,6.94,2.89,ok
+omicverse h5ad,splat_100k,96342,pca,5.83,6.94,6.94,ok
+omicverse h5ad,splat_100k,96342,harmony,80.23,6.94,6.60,ok
+omicverse h5ad,splat_100k,96342,knn_snn,0.90,6.94,4.55,ok
+omicverse h5ad,splat_100k,96342,cluster,0.22,6.94,4.57,ok
+omicverse h5ad,splat_100k,96342,umap,7.83,6.94,4.61,ok
+omicverse h5ad,splat_100k,96342,dge,0.19,6.94,4.57,ok
+omicverse h5ad,splat_100k,96342,tsne_default,147.70,6.94,4.99,ok
+omicverse disk,splat_100k,96342,load,10.27,3.63,0.59,ok
+omicverse disk,splat_100k,96342,qc,0.70,3.63,0.59,ok
+omicverse disk,splat_100k,96342,hvg,0.75,3.63,0.59,ok
+omicverse disk,splat_100k,96342,pca,10.86,3.63,1.46,ok
+omicverse disk,splat_100k,96342,harmony,75.91,3.63,1.37,ok
+omicverse disk,splat_100k,96342,knn_snn,0.91,3.63,1.18,ok
+omicverse disk,splat_100k,96342,cluster,0.23,3.63,1.18,ok
+omicverse disk,splat_100k,96342,umap,7.76,3.63,1.23,ok
+omicverse disk,splat_100k,96342,dge,0.48,3.63,1.24,ok
+omicverse disk,splat_100k,96342,tsne_default,160.98,3.63,3.63,ok
+bixverse-py mtx,splat_500k,482409,load,8.48,4.35,4.35,ok
+bixverse-py mtx,splat_500k,482409,qc,0.14,4.35,0.51,ok
+bixverse-py mtx,splat_500k,482409,hvg,0.36,4.35,0.51,ok
+bixverse-py mtx,splat_500k,482409,pca,1.18,4.35,0.95,ok
+bixverse-py mtx,splat_500k,482409,harmony,1.36,4.35,1.39,ok
+bixverse-py mtx,splat_500k,482409,knn_snn,3.24,4.35,0.96,ok
+bixverse-py mtx,splat_500k,482409,cluster,1.47,4.35,1.52,ok
+bixverse-py mtx,splat_500k,482409,cluster_fast,1.65,4.35,1.02,ok
+bixverse-py mtx,splat_500k,482409,umap,2.60,4.35,1.48,ok
+bixverse-py mtx,splat_500k,482409,dge,1.49,4.35,1.50,ok
+bixverse-py mtx,splat_500k,482409,tsne_default,225.81,4.35,3.80,ok
+bixverse-py mtx,splat_500k,482409,tsne_fft,49.70,4.35,3.83,ok
+bixverse-py mtx,splat_500k,482409,tsne_quick,35.49,4.35,3.84,ok
+bixverse-py h5ad,splat_500k,482409,load,6.78,4.32,4.32,ok
+bixverse-py h5ad,splat_500k,482409,qc,0.14,4.32,0.82,ok
+bixverse-py h5ad,splat_500k,482409,hvg,0.35,4.32,0.82,ok
+bixverse-py h5ad,splat_500k,482409,pca,1.15,4.32,0.94,ok
+bixverse-py h5ad,splat_500k,482409,harmony,1.36,4.32,1.31,ok
+bixverse-py h5ad,splat_500k,482409,knn_snn,3.16,4.32,0.82,ok
+bixverse-py h5ad,splat_500k,482409,cluster,1.57,4.32,1.43,ok
+bixverse-py h5ad,splat_500k,482409,cluster_fast,1.63,4.32,0.93,ok
+bixverse-py h5ad,splat_500k,482409,umap,2.61,4.32,1.38,ok
+bixverse-py h5ad,splat_500k,482409,dge,1.48,4.32,1.35,ok
+bixverse-py h5ad,splat_500k,482409,tsne_default,228.80,4.32,3.71,ok
+bixverse-py h5ad,splat_500k,482409,tsne_fft,49.76,4.32,3.75,ok
+bixverse-py h5ad,splat_500k,482409,tsne_quick,35.39,4.32,3.76,ok
+bixverse-py zarr,splat_500k,482409,load,7.98,4.23,4.23,ok
+bixverse-py zarr,splat_500k,482409,qc,0.14,4.23,0.52,ok
+bixverse-py zarr,splat_500k,482409,hvg,0.33,4.23,0.52,ok
+bixverse-py zarr,splat_500k,482409,pca,1.14,4.23,0.90,ok
+bixverse-py zarr,splat_500k,482409,harmony,1.33,4.23,1.34,ok
+bixverse-py zarr,splat_500k,482409,knn_snn,3.23,4.23,0.79,ok
+bixverse-py zarr,splat_500k,482409,cluster,1.49,4.23,1.48,ok
+bixverse-py zarr,splat_500k,482409,cluster_fast,1.67,4.23,0.87,ok
+bixverse-py zarr,splat_500k,482409,umap,2.62,4.23,1.33,ok
+bixverse-py zarr,splat_500k,482409,dge,1.45,4.23,1.31,ok
+bixverse-py zarr,splat_500k,482409,tsne_default,223.62,4.23,3.61,ok
+bixverse-py zarr,splat_500k,482409,tsne_fft,49.24,4.23,3.64,ok
+bixverse-py zarr,splat_500k,482409,tsne_quick,35.44,4.23,3.65,ok
+Scanpy mtx,splat_500k,482409,load,,23.93,23.93,OOM
+Scanpy h5ad,splat_500k,482409,load,19.66,12.85,12.85,ok
+Scanpy h5ad,splat_500k,482409,qc,2.72,12.85,8.88,ok
+Scanpy h5ad,splat_500k,482409,normalise,2.99,12.85,4.40,ok
+Scanpy h5ad,splat_500k,482409,hvg,4.64,12.85,9.29,ok
+Scanpy h5ad,splat_500k,482409,pca,10.04,12.85,4.82,ok
+Scanpy h5ad,splat_500k,482409,harmony,7.56,12.85,5.20,ok
+Scanpy h5ad,splat_500k,482409,knn_snn,69.29,12.85,5.69,ok
+Scanpy h5ad,splat_500k,482409,cluster,19.24,12.85,8.05,ok
+Scanpy h5ad,splat_500k,482409,umap,57.93,12.85,6.33,ok
+Scanpy h5ad,splat_500k,482409,dge,20.12,12.85,10.44,ok
+Scanpy h5ad,splat_500k,482409,tsne_default,1213.42,12.85,8.48,ok
+Scanpy h5ad,splat_500k,482409,tsne_fft,151.65,12.85,8.53,ok
+Scanpy zarr,splat_500k,482409,load,9.53,12.80,12.80,ok
+Scanpy zarr,splat_500k,482409,qc,2.70,12.80,8.86,ok
+Scanpy zarr,splat_500k,482409,normalise,3.07,12.80,4.34,ok
+Scanpy zarr,splat_500k,482409,hvg,4.61,12.80,9.11,ok
+Scanpy zarr,splat_500k,482409,pca,10.10,12.80,4.75,ok
+Scanpy zarr,splat_500k,482409,harmony,7.52,12.80,5.18,ok
+Scanpy zarr,splat_500k,482409,knn_snn,68.19,12.80,5.73,ok
+Scanpy zarr,splat_500k,482409,cluster,19.81,12.80,8.08,ok
+Scanpy zarr,splat_500k,482409,umap,57.50,12.80,6.40,ok
+Scanpy zarr,splat_500k,482409,dge,20.03,12.80,11.60,ok
+Scanpy zarr,splat_500k,482409,tsne_default,1275.27,12.80,8.01,ok
+Scanpy zarr,splat_500k,482409,tsne_fft,149.40,12.80,8.20,ok
+Scanpy dask,splat_500k,482409,load,78.05,15.04,5.11,ok
+Scanpy dask,splat_500k,482409,qc,13.29,15.04,3.72,ok
+Scanpy dask,splat_500k,482409,normalise,0.00,15.04,2.07,ok
+Scanpy dask,splat_500k,482409,hvg,53.34,15.04,5.87,ok
+Scanpy dask,splat_500k,482409,pca,28.43,15.04,7.39,ok
+Scanpy dask,splat_500k,482409,harmony,7.39,15.04,1.60,ok
+Scanpy dask,splat_500k,482409,knn_snn,68.14,15.04,2.15,ok
+Scanpy dask,splat_500k,482409,cluster,18.98,15.04,4.39,ok
+Scanpy dask,splat_500k,482409,umap,58.24,15.04,2.77,ok
+Scanpy dask,splat_500k,482409,dge,1122.89,15.04,15.04,ok
+Scanpy dask,splat_500k,482409,tsne_default,1272.22,15.04,8.63,ok
+Scanpy dask,splat_500k,482409,tsne_fft,161.96,15.04,8.73,ok
+Scanpy dask zarr,splat_500k,482409,load,17.94,14.33,6.20,ok
+Scanpy dask zarr,splat_500k,482409,qc,3.01,14.33,4.19,ok
+Scanpy dask zarr,splat_500k,482409,normalise,0.00,14.33,1.45,ok
+Scanpy dask zarr,splat_500k,482409,hvg,14.64,14.33,8.35,ok
+Scanpy dask zarr,splat_500k,482409,pca,9.15,14.33,7.09,ok
+Scanpy dask zarr,splat_500k,482409,harmony,7.56,14.33,2.32,ok
+Scanpy dask zarr,splat_500k,482409,knn_snn,71.39,14.33,2.89,ok
+Scanpy dask zarr,splat_500k,482409,cluster,20.03,14.33,5.23,ok
+Scanpy dask zarr,splat_500k,482409,umap,60.57,14.33,3.48,ok
+Scanpy dask zarr,splat_500k,482409,dge,313.20,14.33,14.33,ok
+Scanpy dask zarr,splat_500k,482409,tsne_default,1287.99,14.33,8.30,ok
+Scanpy dask zarr,splat_500k,482409,tsne_fft,151.42,14.33,8.35,ok
+Scanpy scbix h5ad,splat_500k,482409,load,19.84,12.84,12.84,ok
+Scanpy scbix h5ad,splat_500k,482409,qc,2.65,12.84,8.90,ok
+Scanpy scbix h5ad,splat_500k,482409,normalise,3.03,12.84,5.84,ok
+Scanpy scbix h5ad,splat_500k,482409,hvg,4.65,12.84,9.48,ok
+Scanpy scbix h5ad,splat_500k,482409,pca,10.09,12.84,4.85,ok
+Scanpy scbix h5ad,splat_500k,482409,harmony,7.31,12.84,5.22,ok
+Scanpy scbix h5ad,splat_500k,482409,knn_snn,25.82,12.84,5.74,ok
+Scanpy scbix h5ad,splat_500k,482409,cluster,18.35,12.84,7.75,ok
+Scanpy scbix h5ad,splat_500k,482409,umap,3.05,12.84,5.95,ok
+Scanpy scbix h5ad,splat_500k,482409,dge,2.34,12.84,6.34,ok
+Scanpy scbix h5ad,splat_500k,482409,tsne_default,255.87,12.84,8.74,ok
+Scanpy scbix h5ad,splat_500k,482409,tsne_fft,71.64,12.84,8.75,ok
+scrapper mtx,splat_500k,482409,load,172.55,23.95,20.55,ok
+scrapper mtx,splat_500k,482409,qc,0.96,23.95,6.60,ok
+scrapper mtx,splat_500k,482409,normalise,0.43,23.95,12.58,ok
+scrapper mtx,splat_500k,482409,hvg,0.45,23.95,12.78,ok
+scrapper mtx,splat_500k,482409,pca,17.90,23.95,16.66,ok
+scrapper mtx,splat_500k,482409,harmony,62.87,23.95,14.84,ok
+scrapper mtx,splat_500k,482409,knn_snn,39.30,23.95,18.04,ok
+scrapper mtx,splat_500k,482409,cluster,94.26,23.95,23.95,ok
+scrapper mtx,splat_500k,482409,cluster_fast,194.38,23.95,19.46,ok
+scrapper mtx,splat_500k,482409,umap,173.55,23.95,19.78,ok
+scrapper mtx,splat_500k,482409,dge,17.94,23.95,19.68,ok
+scrapper mtx,splat_500k,482409,tsne_quick,187.90,23.95,23.81,ok
+scrapper h5ad,splat_500k,482409,load,21.03,23.95,14.60,ok
+scrapper h5ad,splat_500k,482409,qc,0.96,23.95,6.62,ok
+scrapper h5ad,splat_500k,482409,normalise,0.43,23.95,12.60,ok
+scrapper h5ad,splat_500k,482409,hvg,0.46,23.95,12.60,ok
+scrapper h5ad,splat_500k,482409,pca,17.42,23.95,16.69,ok
+scrapper h5ad,splat_500k,482409,harmony,62.90,23.95,14.70,ok
+scrapper h5ad,splat_500k,482409,knn_snn,39.23,23.95,18.25,ok
+scrapper h5ad,splat_500k,482409,cluster,90.72,23.95,23.95,ok
+scrapper h5ad,splat_500k,482409,cluster_fast,191.94,23.95,19.45,ok
+scrapper h5ad,splat_500k,482409,umap,176.68,23.95,19.77,ok
+scrapper h5ad,splat_500k,482409,dge,18.03,23.95,19.66,ok
+scrapper h5ad,splat_500k,482409,tsne_quick,185.84,23.95,23.86,ok
+Seurat std mtx,splat_500k,482409,load,182.74,23.94,22.55,ok
+Seurat std mtx,splat_500k,482409,qc,8.65,23.94,17.59,ok
+Seurat std mtx,splat_500k,482409,normalise,0.70,23.94,14.52,ok
+Seurat std mtx,splat_500k,482409,hvg,15.45,23.94,23.94,ok
+Seurat std mtx,splat_500k,482409,pca,,23.94,23.94,OOM
+Seurat std h5ad,splat_500k,482409,load,34.19,23.94,22.67,ok
+Seurat std h5ad,splat_500k,482409,qc,8.56,23.94,14.32,ok
+Seurat std h5ad,splat_500k,482409,normalise,0.73,23.94,17.13,ok
+Seurat std h5ad,splat_500k,482409,hvg,15.99,23.94,23.94,ok
+Seurat std h5ad,splat_500k,482409,pca,,23.94,23.94,OOM
+Seurat BPCells,splat_500k,482409,load,76.58,5.97,1.46,ok
+Seurat BPCells,splat_500k,482409,qc,4.20,5.97,0.82,ok
+Seurat BPCells,splat_500k,482409,normalise,1.88,5.97,0.82,ok
+Seurat BPCells,splat_500k,482409,hvg,12.44,5.97,0.85,ok
+Seurat BPCells,splat_500k,482409,pca,289.39,5.97,1.05,ok
+Seurat BPCells,splat_500k,482409,harmony,59.42,5.97,2.26,ok
+Seurat BPCells,splat_500k,482409,knn_snn,43.57,5.97,1.84,ok
+Seurat BPCells,splat_500k,482409,cluster,109.54,5.97,4.48,ok
+Seurat BPCells,splat_500k,482409,umap,245.95,5.97,4.45,ok
+Seurat BPCells,splat_500k,482409,dge,302.63,5.97,4.56,ok
+Seurat BPCells,splat_500k,482409,tsne_default,1282.12,5.97,5.94,ok
+Seurat BPCells,splat_500k,482409,tsne_fft,142.29,5.97,5.97,ok
+CyteArc mtx,splat_500k,482409,load,204.24,10.44,10.44,ok
+CyteArc mtx,splat_500k,482409,qc,0.06,10.44,1.36,ok
+CyteArc mtx,splat_500k,482409,normalise,12.39,10.44,2.97,ok
+CyteArc mtx,splat_500k,482409,hvg,6.50,10.44,2.60,ok
+CyteArc mtx,splat_500k,482409,pca,24.15,10.44,3.13,ok
+CyteArc mtx,splat_500k,482409,harmony,47.72,10.44,2.41,ok
+CyteArc mtx,splat_500k,482409,knn_snn,153.28,10.44,1.99,ok
+CyteArc mtx,splat_500k,482409,cluster,16.14,10.44,2.05,ok
+CyteArc mtx,splat_500k,482409,umap,421.81,10.44,2.49,ok
+CyteArc mtx,splat_500k,482409,dge,12.50,10.44,4.66,ok
+CyteArc h5ad,splat_500k,482409,load,34.59,11.18,11.18,ok
+CyteArc h5ad,splat_500k,482409,qc,0.05,11.18,1.85,ok
+CyteArc h5ad,splat_500k,482409,normalise,12.24,11.18,2.68,ok
+CyteArc h5ad,splat_500k,482409,hvg,6.37,11.18,2.09,ok
+CyteArc h5ad,splat_500k,482409,pca,24.09,11.18,2.90,ok
+CyteArc h5ad,splat_500k,482409,harmony,47.40,11.18,2.16,ok
+CyteArc h5ad,splat_500k,482409,knn_snn,152.92,11.18,1.87,ok
+CyteArc h5ad,splat_500k,482409,cluster,16.17,11.18,2.32,ok
+CyteArc h5ad,splat_500k,482409,umap,422.55,11.18,2.67,ok
+CyteArc h5ad,splat_500k,482409,dge,12.53,11.18,5.60,ok
+brisc h5ad,splat_500k,482409,load,4.54,5.86,5.86,ok
+brisc h5ad,splat_500k,482409,qc,0.05,5.86,4.18,ok
+brisc h5ad,splat_500k,482409,normalise,0.19,5.86,4.18,ok
+brisc h5ad,splat_500k,482409,hvg,0.27,5.86,4.18,ok
+brisc h5ad,splat_500k,482409,pca,1.98,5.86,5.26,ok
+brisc h5ad,splat_500k,482409,harmony,0.90,5.86,4.65,ok
+brisc h5ad,splat_500k,482409,knn_snn,6.34,5.86,4.73,ok
+brisc h5ad,splat_500k,482409,cluster,0.71,5.86,4.67,ok
+brisc h5ad,splat_500k,482409,umap,3.14,5.86,4.83,ok
+brisc h5ad,splat_500k,482409,dge,0.10,5.86,4.83,ok
+omicverse h5ad,splat_500k,482409,load,9.63,23.93,13.00,ok
+omicverse h5ad,splat_500k,482409,qc,2.25,23.93,7.72,ok
+omicverse h5ad,splat_500k,482409,hvg,4.22,23.93,12.60,ok
+omicverse h5ad,splat_500k,482409,pca,,23.93,23.93,OOM
+omicverse disk,splat_500k,482409,load,48.09,4.69,0.80,ok
+omicverse disk,splat_500k,482409,qc,3.02,4.69,0.84,ok
+omicverse disk,splat_500k,482409,hvg,3.18,4.69,0.84,ok
+omicverse disk,splat_500k,482409,pca,50.29,4.69,4.69,ok
+omicverse disk,splat_500k,482409,harmony,487.15,4.69,2.98,ok
+omicverse disk,splat_500k,482409,knn_snn,8.30,4.69,1.74,ok
+omicverse disk,splat_500k,482409,cluster,1.32,4.69,1.70,ok
+omicverse disk,splat_500k,482409,umap,39.37,4.69,2.30,ok
+omicverse disk,splat_500k,482409,dge,1.86,4.69,1.80,ok
+omicverse disk,splat_500k,482409,tsne_default,,4.69,1.74,error 1
+bixverse-py mtx,splat_1m,964763,load,16.85,7.96,7.96,ok
+bixverse-py mtx,splat_1m,964763,qc,0.31,7.96,0.82,ok
+bixverse-py mtx,splat_1m,964763,hvg,0.62,7.96,0.82,ok
+bixverse-py mtx,splat_1m,964763,pca,2.10,7.96,1.80,ok
+bixverse-py mtx,splat_1m,964763,harmony,2.13,7.96,2.35,ok
+bixverse-py mtx,splat_1m,964763,knn_snn,7.65,7.96,1.91,ok
+bixverse-py mtx,splat_1m,964763,cluster,3.47,7.96,2.55,ok
+bixverse-py mtx,splat_1m,964763,cluster_fast,4.38,7.96,1.44,ok
+bixverse-py mtx,splat_1m,964763,umap,5.56,7.96,2.31,ok
+bixverse-py mtx,splat_1m,964763,dge,4.13,7.96,2.04,ok
+bixverse-py mtx,splat_1m,964763,tsne_default,621.89,7.96,6.57,ok
+bixverse-py mtx,splat_1m,964763,tsne_fft,152.65,7.96,6.66,ok
+bixverse-py mtx,splat_1m,964763,tsne_quick,102.11,7.96,6.68,ok
+bixverse-py h5ad,splat_1m,964763,load,14.21,7.94,7.94,ok
+bixverse-py h5ad,splat_1m,964763,qc,0.30,7.94,0.54,ok
+bixverse-py h5ad,splat_1m,964763,hvg,0.59,7.94,0.54,ok
+bixverse-py h5ad,splat_1m,964763,pca,2.11,7.94,2.00,ok
+bixverse-py h5ad,splat_1m,964763,harmony,2.16,7.94,2.28,ok
+bixverse-py h5ad,splat_1m,964763,knn_snn,7.33,7.94,1.74,ok
+bixverse-py h5ad,splat_1m,964763,cluster,3.34,7.94,2.57,ok
+bixverse-py h5ad,splat_1m,964763,cluster_fast,4.17,7.94,1.45,ok
+bixverse-py h5ad,splat_1m,964763,umap,5.38,7.94,2.31,ok
+bixverse-py h5ad,splat_1m,964763,dge,3.45,7.94,2.00,ok
+bixverse-py h5ad,splat_1m,964763,tsne_default,530.75,7.94,6.57,ok
+bixverse-py h5ad,splat_1m,964763,tsne_fft,139.67,7.94,6.61,ok
+bixverse-py h5ad,splat_1m,964763,tsne_quick,104.04,7.94,6.61,ok
+bixverse-py zarr,splat_1m,964763,load,14.38,7.90,7.90,ok
+bixverse-py zarr,splat_1m,964763,qc,0.33,7.90,0.47,ok
+bixverse-py zarr,splat_1m,964763,hvg,0.58,7.90,1.29,ok
+bixverse-py zarr,splat_1m,964763,pca,2.15,7.90,1.47,ok
+bixverse-py zarr,splat_1m,964763,harmony,2.14,7.90,2.32,ok
+bixverse-py zarr,splat_1m,964763,knn_snn,7.62,7.90,1.49,ok
+bixverse-py zarr,splat_1m,964763,cluster,3.22,7.90,2.22,ok
+bixverse-py zarr,splat_1m,964763,cluster_fast,4.28,7.90,1.39,ok
+bixverse-py zarr,splat_1m,964763,umap,5.50,7.90,2.28,ok
+bixverse-py zarr,splat_1m,964763,dge,3.51,7.90,2.04,ok
+bixverse-py zarr,splat_1m,964763,tsne_default,529.75,7.90,6.55,ok
+bixverse-py zarr,splat_1m,964763,tsne_fft,135.83,7.90,6.58,ok
+bixverse-py zarr,splat_1m,964763,tsne_quick,99.54,7.90,6.59,ok
+Scanpy mtx,splat_1m,964763,load,,23.92,23.92,OOM
+Scanpy h5ad,splat_1m,964763,load,45.96,23.94,23.94,ok
+Scanpy h5ad,splat_1m,964763,qc,5.90,23.94,23.62,ok
+Scanpy h5ad,splat_1m,964763,normalise,5.11,23.94,8.34,ok
+Scanpy h5ad,splat_1m,964763,hvg,10.75,23.94,19.57,ok
+Scanpy h5ad,splat_1m,964763,pca,20.46,23.94,9.41,ok
+Scanpy h5ad,splat_1m,964763,harmony,9.63,23.94,9.91,ok
+Scanpy h5ad,splat_1m,964763,knn_snn,74.70,23.94,10.24,ok
+Scanpy h5ad,splat_1m,964763,cluster,42.02,23.94,14.73,ok
+Scanpy h5ad,splat_1m,964763,umap,112.75,23.94,11.67,ok
+Scanpy h5ad,splat_1m,964763,dge,35.14,23.94,22.06,ok
+Scanpy h5ad,splat_1m,964763,tsne_default,,23.94,15.63,TIMEOUT
+Scanpy zarr,splat_1m,964763,load,24.92,23.93,23.93,ok
+Scanpy zarr,splat_1m,964763,qc,5.84,23.93,17.15,ok
+Scanpy zarr,splat_1m,964763,normalise,4.99,23.93,8.30,ok
+Scanpy zarr,splat_1m,964763,hvg,9.13,23.93,18.89,ok
+Scanpy zarr,splat_1m,964763,pca,20.71,23.93,9.38,ok
+Scanpy zarr,splat_1m,964763,harmony,9.80,23.93,9.87,ok
+Scanpy zarr,splat_1m,964763,knn_snn,74.29,23.93,10.23,ok
+Scanpy zarr,splat_1m,964763,cluster,43.91,23.93,14.74,ok
+Scanpy zarr,splat_1m,964763,umap,113.12,23.93,11.61,ok
+Scanpy zarr,splat_1m,964763,dge,34.40,23.93,21.40,ok
+Scanpy zarr,splat_1m,964763,tsne_default,,23.93,14.83,TIMEOUT
+Scanpy dask,splat_1m,964763,load,151.34,18.51,7.06,ok
+Scanpy dask,splat_1m,964763,qc,25.36,18.51,5.57,ok
+Scanpy dask,splat_1m,964763,normalise,0.00,18.51,0.87,ok
+Scanpy dask,splat_1m,964763,hvg,102.99,18.51,7.98,ok
+Scanpy dask,splat_1m,964763,pca,54.08,18.51,7.93,ok
+Scanpy dask,splat_1m,964763,harmony,9.58,18.51,2.51,ok
+Scanpy dask,splat_1m,964763,knn_snn,74.83,18.51,2.86,ok
+Scanpy dask,splat_1m,964763,cluster,47.82,18.51,7.35,ok
+Scanpy dask,splat_1m,964763,umap,111.15,18.51,4.31,ok
+Scanpy dask,splat_1m,964763,dge,2125.36,18.51,18.51,ok
+Scanpy dask,splat_1m,964763,tsne_default,,18.51,11.77,TIMEOUT
+Scanpy dask zarr,splat_1m,964763,load,25.31,18.10,5.46,ok
+Scanpy dask zarr,splat_1m,964763,qc,4.49,18.10,5.97,ok
+Scanpy dask zarr,splat_1m,964763,normalise,0.00,18.10,1.42,ok
+Scanpy dask zarr,splat_1m,964763,hvg,22.27,18.10,9.57,ok
+Scanpy dask zarr,splat_1m,964763,pca,13.84,18.10,8.46,ok
+Scanpy dask zarr,splat_1m,964763,harmony,9.90,18.10,3.25,ok
+Scanpy dask zarr,splat_1m,964763,knn_snn,75.93,18.10,3.58,ok
+Scanpy dask zarr,splat_1m,964763,cluster,51.49,18.10,8.09,ok
+Scanpy dask zarr,splat_1m,964763,umap,110.66,18.10,4.77,ok
+Scanpy dask zarr,splat_1m,964763,dge,472.40,18.10,18.10,ok
+Scanpy dask zarr,splat_1m,964763,tsne_default,,18.10,11.85,TIMEOUT
+Scanpy scbix h5ad,splat_1m,964763,load,42.94,23.94,23.94,ok
+Scanpy scbix h5ad,splat_1m,964763,qc,5.65,23.94,17.15,ok
+Scanpy scbix h5ad,splat_1m,964763,normalise,4.99,23.94,8.69,ok
+Scanpy scbix h5ad,splat_1m,964763,hvg,9.03,23.94,19.02,ok
+Scanpy scbix h5ad,splat_1m,964763,pca,20.43,23.94,9.29,ok
+Scanpy scbix h5ad,splat_1m,964763,harmony,9.88,23.94,9.96,ok
+Scanpy scbix h5ad,splat_1m,964763,knn_snn,34.58,23.94,10.84,ok
+Scanpy scbix h5ad,splat_1m,964763,cluster,42.96,23.94,14.67,ok
+Scanpy scbix h5ad,splat_1m,964763,umap,6.88,23.94,11.06,ok
+Scanpy scbix h5ad,splat_1m,964763,dge,4.61,23.94,11.61,ok
+Scanpy scbix h5ad,splat_1m,964763,tsne_default,620.36,23.94,16.50,ok
+Scanpy scbix h5ad,splat_1m,964763,tsne_fft,197.85,23.94,16.46,ok
+scrapper mtx,splat_1m,964763,load,,23.94,23.94,OOM
+scrapper h5ad,splat_1m,964763,load,,23.91,23.91,OOM
+Seurat std mtx,splat_1m,964763,load,,23.94,23.94,OOM
+Seurat std h5ad,splat_1m,964763,load,,23.93,23.93,OOM
+Seurat BPCells,splat_1m,964763,load,159.25,10.92,1.50,ok
+Seurat BPCells,splat_1m,964763,qc,8.51,10.92,1.11,ok
+Seurat BPCells,splat_1m,964763,normalise,3.86,10.92,1.11,ok
+Seurat BPCells,splat_1m,964763,hvg,24.65,10.92,1.16,ok
+Seurat BPCells,splat_1m,964763,pca,484.27,10.92,1.79,ok
+Seurat BPCells,splat_1m,964763,harmony,118.24,10.92,3.85,ok
+Seurat BPCells,splat_1m,964763,knn_snn,93.32,10.92,3.12,ok
+Seurat BPCells,splat_1m,964763,cluster,302.99,10.92,7.33,ok
+Seurat BPCells,splat_1m,964763,umap,530.70,10.92,10.42,ok
+Seurat BPCells,splat_1m,964763,dge,611.70,10.92,9.31,ok
+Seurat BPCells,splat_1m,964763,tsne_default,,10.92,10.92,TIMEOUT
+CyteArc mtx,splat_1m,964763,load,436.42,10.30,10.30,ok
+CyteArc mtx,splat_1m,964763,qc,0.08,10.30,2.63,ok
+CyteArc mtx,splat_1m,964763,normalise,26.38,10.30,3.98,ok
+CyteArc mtx,splat_1m,964763,hvg,11.52,10.30,2.76,ok
+CyteArc mtx,splat_1m,964763,pca,48.67,10.30,3.02,ok
+CyteArc mtx,splat_1m,964763,harmony,233.52,10.30,3.04,ok
+CyteArc mtx,splat_1m,964763,knn_snn,373.05,10.30,2.27,ok
+CyteArc mtx,splat_1m,964763,cluster,19.83,10.30,2.55,ok
+CyteArc mtx,splat_1m,964763,umap,866.98,10.30,2.90,ok
+CyteArc mtx,splat_1m,964763,dge,22.05,10.30,5.48,ok
+CyteArc h5ad,splat_1m,964763,load,62.95,12.21,12.21,ok
+CyteArc h5ad,splat_1m,964763,qc,0.08,12.21,1.93,ok
+CyteArc h5ad,splat_1m,964763,normalise,26.52,12.21,3.74,ok
+CyteArc h5ad,splat_1m,964763,hvg,11.37,12.21,2.39,ok
+CyteArc h5ad,splat_1m,964763,pca,48.59,12.21,2.63,ok
+CyteArc h5ad,splat_1m,964763,harmony,232.76,12.21,2.67,ok
+CyteArc h5ad,splat_1m,964763,knn_snn,371.98,12.21,1.93,ok
+CyteArc h5ad,splat_1m,964763,cluster,20.39,12.21,2.27,ok
+CyteArc h5ad,splat_1m,964763,umap,870.21,12.21,2.79,ok
+CyteArc h5ad,splat_1m,964763,dge,21.84,12.21,4.44,ok
+brisc h5ad,splat_1m,964763,load,8.98,16.19,16.19,ok
+brisc h5ad,splat_1m,964763,qc,0.10,16.19,16.19,ok
+brisc h5ad,splat_1m,964763,normalise,0.37,16.19,8.63,ok
+brisc h5ad,splat_1m,964763,hvg,0.43,16.19,16.19,ok
+brisc h5ad,splat_1m,964763,pca,3.88,16.19,10.29,ok
+brisc h5ad,splat_1m,964763,harmony,1.80,16.19,9.06,ok
+brisc h5ad,splat_1m,964763,knn_snn,14.77,16.19,9.22,ok
+brisc h5ad,splat_1m,964763,cluster,1.20,16.19,8.99,ok
+brisc h5ad,splat_1m,964763,umap,6.83,16.19,9.42,ok
+brisc h5ad,splat_1m,964763,dge,0.19,16.19,9.42,ok
+omicverse h5ad,splat_1m,964763,load,30.45,23.93,23.93,ok
+omicverse h5ad,splat_1m,964763,qc,4.78,23.93,16.38,ok
+omicverse h5ad,splat_1m,964763,hvg,,23.93,23.93,OOM
+omicverse disk,splat_1m,964763,load,95.43,8.87,1.00,ok
+omicverse disk,splat_1m,964763,qc,6.05,8.87,1.06,ok
+omicverse disk,splat_1m,964763,hvg,6.38,8.87,1.06,ok
+omicverse disk,splat_1m,964763,pca,100.87,8.87,8.87,ok
+omicverse disk,splat_1m,964763,harmony,1009.79,8.87,4.96,ok
+omicverse disk,splat_1m,964763,knn_snn,22.89,8.87,2.51,ok
+omicverse disk,splat_1m,964763,cluster,2.94,8.87,2.42,ok
+omicverse disk,splat_1m,964763,umap,78.52,8.87,3.60,ok
+omicverse disk,splat_1m,964763,dge,3.53,8.87,2.43,ok
+omicverse disk,splat_1m,964763,tsne_default,,8.87,2.48,error 1
