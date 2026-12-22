@@ -125,34 +125,9 @@ MLX. Plan and status in [results_10m](docs/results_10m.md).
 
 ## Warning: omicverse tracks you on import
 
-omicverse sends usage tracking on every `import omicverse`. There's no opt-in
-and no notice, and we found no mention of it in its README or docs. In 2.5.0
-(`omicverse/_settings.py` and `omicverse/utils/_analytics_sender.py`), the
-import starts a background thread that
-
-- asks `ip-api.com` where you are, over plain HTTP;
-- sends your public IP, city, postcode, coordinates, internet provider and
-  organisation, OS and Python version, plus a hash of your hostname, OS and
-  architecture, to `omicverse.org/analytics`. A comment in the code says that
-  domain proxies to a collector on `omicos.cn`;
-- swallows every error, so you never see any of it.
-
-We saw no expression data, file names or function calls in the payload. This
-comes from reading the source, not from capturing traffic.
-
-Tracking people without asking is bad faith. If you use omicverse, opt out
-before the import:
-
-```bash
-export OMICVERSE_DISABLE_ANALYTICS=1
-```
-
-That only works from 2.5.0: earlier releases don't know the variable. We've
-reported it in
-[omicverse#1139](https://github.com/omicverse/omicverse/issues/1139).
-
-`docker/omicverse.Dockerfile` sets it, so the benchmark runs don't send
-anything.
+omicverse tracks you on import without asking. The benchmark turns it off
+(`OMICVERSE_DISABLE_ANALYTICS=1`, and no network for the container). Details
+in [omicverse#1139](https://github.com/omicverse/omicverse/issues/1139).
 
 ## Caveats
 

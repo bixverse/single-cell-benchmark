@@ -105,9 +105,9 @@
   from it through anndataoom. Its own Python
   3.12 image (`docker/omicverse.Dockerfile`) with CPU torch, which its Harmony
   imports, and anndataoom built from its v0.1.9 tag, as it has no linux/arm64
-  wheel. omicverse sends the user's IP address, location and a machine hash to
-  its server on import (see the README), so the image sets the opt-out and
-  `run.sh` gives the container no network.
+  wheel. omicverse tracks you on import
+  ([omicverse#1139](https://github.com/omicverse/omicverse/issues/1139)), so
+  the image sets the opt-out and `run.sh` gives the container no network.
 
 ## Data
 
