@@ -1,0 +1,112 @@
+bixverse 0.6.1, manifolds-rs 0.10.0, backend cpu
+Text pass (gzip, integer): 128 buckets, ~7813 cells/bucket
+Text pass done: 7.39s (cell-major order)
+Genes passing QC: 19_021 / 19_273
+Cells passing QC: 999_877 / 1_000_000
+Writing pass: 128 buckets, no sort
+  Wrote bucket 12/128 (9%)
+  Wrote bucket 24/128 (18%)
+  Wrote bucket 36/128 (28%)
+  Wrote bucket 48/128 (37%)
+  Wrote bucket 60/128 (46%)
+  Wrote bucket 72/128 (56%)
+  Wrote bucket 84/128 (65%)
+  Wrote bucket 96/128 (75%)
+  Wrote bucket 108/128 (84%)
+  Wrote bucket 120/128 (93%)
+  Wrote bucket 128/128 (100%)
+Writing pass done: 4.19s
+Converting the cell-based data into the gene-based format.
+  Counted 1_072_761_768 non-zeros over 19_021 genes in 346.14ms; converting in 2 phase(s).
+  Phase 1/2: genes 0-17717, scatter 1.17s, compress + write 669.17ms
+  Phase 2/2: genes 17717-19021, scatter 286.71ms, compress + write 56.77ms
+  Conversion into gene-friendly format done: 2.54s
+>>> load: 14.9 s <<<
+>>> qc: 0.1 s <<<
+HVG (VST): 19_021 genes, 1 batches, 20 disk block(s)
+HVG (VST): Calculated gene statistics in 548.70ms
+HVG (VST): Fitted Loess in 3.64ms
+HVG (VST): Standardised variance in 735.00µs (24 gene(s) re-read for the clip)
+HVG (VST): Total run time -> 553.58ms
+>>> hvg: 0.6 s <<<
+Using sparse SVD solving on scaled data on 2000 HVG.
+Sparse PCA: Loaded in data in 392.81ms
+Sparse PCA: finished the data preparations in 29.93ms
+Sparse PCA: finished calculations in 1.41s
+Sparse PCA: total run time -> 1.85s
+>>> pca: 1.9 s <<<
+Auto-determined number of Harmony clusters: 100
+Harmony v2: 964_763 cells, 30 dims, 1 variable(s), 100 clusters
+  Variable 0: 24 levels
+ Initial data preparation done in 21.18ms
+Running initial k-means...
+Initial objective: 1420.3126
+
+=== Harmony v2 iteration 1 ===
+  Running k-means clustering...
+  Applying ridge regression correction...
+  Harmony objective: 1223.9097
+   Finished iteration in 177.36ms / Total runtime 782.87ms
+
+=== Harmony v2 iteration 2 ===
+  Running k-means clustering...
+  Applying ridge regression correction...
+  Harmony objective: 729.3625
+   Finished iteration in 167.37ms / Total runtime 950.25ms
+
+=== Harmony v2 iteration 3 ===
+  Running k-means clustering...
+  Applying ridge regression correction...
+  Harmony objective: 699.5137
+   Finished iteration in 168.86ms / Total runtime 1.12s
+
+=== Harmony v2 iteration 4 ===
+  Running k-means clustering...
+  Applying ridge regression correction...
+  Harmony objective: 687.3375
+   Finished iteration in 171.88ms / Total runtime 1.29s
+
+=== Harmony v2 iteration 5 ===
+  Running k-means clustering...
+  Applying ridge regression correction...
+  Harmony objective: 681.3766
+   Finished iteration in 170.38ms / Total runtime 1.46s
+
+Harmony v2 converged at iteration 5
+ Finished Harmony 1.46s
+>>> harmony: 1.6 s <<<
+Generating kNN data with nndescent method.
+Building NNDescent kNN graph ...
+... built NNDescent kNN graph in 5.41s
+Generated NNDescent graph: 5.52s
+Generating the snn graph.
+Added 0 edges to reconnect components that pruning cut off.
+Built the Snn { similarity: Jaccard, prune: 0.0625, rescue: true } graph: 1.25s
+>>> knn_snn: 6.9 s <<<
+>>> cluster: 2.4 s <<<
+>>> cluster_fast: 2.9 s <<<
+>>> umap: 4.9 s <<<
+>>> dge: 3.2 s <<<
+>>> tsne_default: 480.8 s <<<
+>>> tsne_fft: 104.6 s <<<
+>>> tsne_quick: 79.6 s <<<
+cells after QC: 964763, clusters: 13, fast clusters: 11 (res 1), 15 (res 2)
+      785.89 real      5207.33 user        42.86 sys
+         11246845952  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             6644353  page reclaims
+                6197  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                4486  voluntary context switches
+             1036539  involuntary context switches
+      42760190114678  instructions retired
+      15323559880075  cycles elapsed
+          9424708536  peak memory footprint
+exit=0

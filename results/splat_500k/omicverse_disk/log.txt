@@ -1,0 +1,183 @@
+omicverse 2.5.0, anndataoom-fast 0.1.6
+CPU mode activated
+📂 Reading with anndata-rs (Rust · out-of-memory)
+   /data/DGE.h5ad  (1318.5 MB)
+   ✓ Loaded in 0.45s
+
+💡 Data stays on disk. Use ov.pp.* for chunked processing.
+   adata.close() when done · adata.to_adata() to materialise
+[92m🔍 Filtering genes...[0m
+   [96mParameters: min_cells≥5[0m
+   [92m✓ Filtered: [1m347[0m[92m genes removed[0m
+[92m🔍 Filtering cells...[0m
+   [96mParameters: min_genes≥100[0m
+   [92m✓ Filtered: [1m5[0m[92m cells removed[0m
+[92m🔍 Filtering cells...[0m
+   [96mParameters: min_counts≥250[0m
+   [92m✓ Filtered: [1m62[0m[92m cells removed[0m
+>>> load: 48.1 s <<<
+[95m[1m🖥️ Using CPU mode for QC (out-of-memory)...[0m
+
+[95m[1m📊 Step 1: Calculating QC Metrics[0m
+
+[92m   ✓ Gene Family Detection:[0m
+   [96m┌──────────────────────────────┬────────────────────┬────────────────────┐[0m
+   [96m│[0m [1mGene Family                 [0m [96m│[0m [1mGenes Found       [0m [96m│[0m [1mDetection Method  [0m [96m│[0m
+   [96m├──────────────────────────────┼────────────────────┼────────────────────┤[0m
+   [96m│[0m [94mMitochondrial               [0m [96m│[0m [91m0 ⚠️              [0m [96m│[0m Custom list        [96m│[0m
+   [96m├──────────────────────────────┼────────────────────┼────────────────────┤[0m
+   [96m│[0m [94mRibosomal                   [0m [96m│[0m [91m0 ⚠️              [0m [96m│[0m Auto (RPS/RPL)     [96m│[0m
+   [96m├──────────────────────────────┼────────────────────┼────────────────────┤[0m
+   [96m│[0m [94mHemoglobin                  [0m [96m│[0m [91m0 ⚠️              [0m [96m│[0m Auto (regex)       [96m│[0m
+   [96m└──────────────────────────────┴────────────────────┴────────────────────┘[0m
+
+[92m   ✓ QC Metrics Summary:[0m
+   [96m┌─────────────────────────┬────────────────────┬─────────────────────────┐[0m
+   [96m│[0m [1mMetric                 [0m [96m│[0m [1mMean              [0m [96m│[0m [1mRange (Min - Max)      [0m [96m│[0m
+   [96m├─────────────────────────┼────────────────────┼─────────────────────────┤[0m
+   [96m│[0m [94mnUMIs                  [0m [96m│[0m [1m2486              [0m [96m│[0m 251 - 25891             [96m│[0m
+   [96m├─────────────────────────┼────────────────────┼─────────────────────────┤[0m
+   [96m│[0m [94mDetected Genes         [0m [96m│[0m [1m1072              [0m [96m│[0m 143 - 5583              [96m│[0m
+   [96m├─────────────────────────┼────────────────────┼─────────────────────────┤[0m
+   [96m│[0m [94mMitochondrial %        [0m [96m│[0m [1m0.0%              [0m [96m│[0m 0.0% - 0.0%             [96m│[0m
+   [96m├─────────────────────────┼────────────────────┼─────────────────────────┤[0m
+   [96m│[0m [94mRibosomal %            [0m [96m│[0m [1m0.0%              [0m [96m│[0m 0.0% - 0.0%             [96m│[0m
+   [96m├─────────────────────────┼────────────────────┼─────────────────────────┤[0m
+   [96m│[0m [94mHemoglobin %           [0m [96m│[0m [1m0.0%              [0m [96m│[0m 0.0% - 0.0%             [96m│[0m
+   [96m└─────────────────────────┴────────────────────┴─────────────────────────┘[0m
+
+   [96m📈 Original cell count: [1m499,933[0m
+
+[95m[1m🔧 Step 2: Quality Filtering (SEURAT)[0m
+   [96mThresholds: mito≤0.05, nUMIs≥749, genes≥249[0m
+   [94m📊 Seurat Filter Results:[0m
+     [96m• nUMIs filter (≥749): [1m17,524[0m[96m cells failed (3.5%)[0m
+     [96m• Genes filter (≥249): [1m1,570[0m[96m cells failed (0.3%)[0m
+     [96m• Mitochondrial filter (≤0.05): [1m0[0m[96m cells failed (0.0%)[0m
+   [92m✓ Filters applied successfully[0m
+   [92m✓ Combined QC filters: [1m17,524[0m[92m cells removed (3.5%)[0m
+
+[95m[1m🎯 Step 3: Final Filtering[0m
+   [96mParameters: min_genes=0, min_cells=0[0m
+   [96mRatios: max_genes_ratio=1, max_cells_ratio=1[0m
+   [92m✓ Final filtering: [1m0[0m[92m cells, [1m0[0m[92m genes removed[0m
+
+[94m📊 Step 4: Doublet detection disabled[0m
+>>> qc: 3.0 s <<<
+🔍 [2026-12-21 15:09:31] Running preprocessing in 'cpu' mode...
+[96mBegin robust gene identification[0m
+[96mBegin size normalization: shiftlog and HVGs selection pearson[0m
+[94m    Time to analyze data (out-of-memory): 3.17 seconds.[0m
+✅ Preprocessing completed successfully.
+[92m    Added:[0m
+[96m        'highly_variable_features', boolean vector (adata.var)[0m
+[96m        'means', float vector (adata.var)[0m
+[96m        'variances', float vector (adata.var)[0m
+[96m        'residual_variances', float vector (adata.var)[0m
+[96m        'counts', raw counts layer (adata.layers)[0m
+[94m    End of size normalization: shiftlog and HVGs selection pearson[0m
+>>> hvg: 3.2 s <<<
+[AnnDataOOM] copy(): shallow copy — obs/var/obsm are independent copies, X still reads from the same backing file (no memory cost).
+  Use adata.copy(to_memory=True) or adata.to_adata() to materialise into RAM.
+computing PCA🔍
+    with n_comps=30
+>>> pca: 50.3 s <<<
+...Begin using harmony to correct batch effect
+[AnnDataOOM] copy(): shallow copy — obs/var/obsm are independent copies, X still reads from the same backing file (no memory cost).
+  Use adata.copy(to_memory=True) or adata.to_adata() to materialise into RAM.
+🖥️ Using NumPy CPU acceleration for Harmony
+[96m    Data: 30 PCs × 482409 cells[0m
+[96m    Batch variables: ['sample'][0m
+[96m    Max iterations: [1m10[0m
+[96m    Convergence threshold: [1m0.0001[0m
+[96m    Initializing centroids (K=100) ...[0m done
+🔍 [2026-12-21 15:10:49] Running Harmony integration...
+Harmony iterations:   0%|          | 0/10 [00:00<?, ?it/s]Harmony iteration 1/10:   0%|          | 0/10 [00:46<?, ?it/s]Harmony iteration 1/10:  10%|█         | 1/10 [00:46<06:57, 46.44s/it]Harmony iteration 2/10:  10%|█         | 1/10 [01:32<06:57, 46.44s/it]Harmony iteration 2/10:  20%|██        | 2/10 [01:32<06:10, 46.27s/it]Harmony iteration 3/10:  20%|██        | 2/10 [02:18<06:10, 46.27s/it]Harmony iteration 3/10:  30%|███       | 3/10 [02:18<05:23, 46.20s/it]Harmony iteration 4/10:  30%|███       | 3/10 [03:05<05:23, 46.20s/it]Harmony iteration 4/10:  40%|████      | 4/10 [03:05<04:37, 46.30s/it]Harmony iteration 5/10:  40%|████      | 4/10 [03:51<04:37, 46.30s/it]Harmony iteration 5/10:  50%|█████     | 5/10 [03:51<03:51, 46.31s/it]Harmony iteration 6/10:  50%|█████     | 5/10 [04:37<03:51, 46.31s/it]Harmony iteration 6/10:  60%|██████    | 6/10 [04:37<03:05, 46.25s/it]Harmony iteration 7/10:  60%|██████    | 6/10 [05:23<03:05, 46.25s/it]Harmony iteration 7/10:  70%|███████   | 7/10 [05:23<02:18, 46.24s/it]Harmony iteration 8/10:  70%|███████   | 7/10 [06:10<02:18, 46.24s/it]Harmony iteration 8/10:  80%|████████  | 8/10 [06:10<01:32, 46.24s/it]Harmony iteration 9/10:  80%|████████  | 8/10 [06:56<01:32, 46.24s/it]Harmony iteration 9/10:  90%|█████████ | 9/10 [06:56<00:46, 46.23s/it]Harmony iteration 10/10:  90%|█████████ | 9/10 [07:42<00:46, 46.23s/it]Harmony iteration 10/10: 100%|██████████| 10/10 [07:42<00:00, 46.22s/it]Harmony iteration 10/10: 100%|██████████| 10/10 [07:42<00:00, 46.25s/it]
+⚠️ Harmony stopped before convergence after 10 iterations
+>>> harmony: 487.2 s <<<
+🖥️ Using Scanpy CPU to calculate neighbors...
+
+[95m[1m🔍 K-Nearest Neighbors Graph Construction:[0m
+   [96mMode: [1mcpu[0m
+   [96mNeighbors: [1m15[0m
+   [96mMethod: [1mumap[0m
+   [96mMetric: [1meuclidean[0m
+   [96mRepresentation: [1mX_pca_harmony[0m
+   [92m🔍 Computing neighbor distances...[0m
+   [92m🔍 Computing connectivity matrix...[0m
+   [96m💡 Using UMAP-style connectivity[0m
+   [92m✓ Graph is fully connected[0m
+
+[92m✅ KNN Graph Construction Completed Successfully![0m
+   [92m✓ Processed: [1m482,409[0m[92m cells with [1m15[0m[92m neighbors each[0m
+   [92m✓ Results added to AnnData object:[0m
+     [96m• 'neighbors': [1mNeighbors metadata[0m[96m (adata.uns)[0m
+     [96m• 'distances': [1mDistance matrix[0m[96m (adata.obsp)[0m
+     [96m• 'connectivities': [1mConnectivity matrix[0m[96m (adata.obsp)[0m
+>>> knn_snn: 8.3 s <<<
+🖥️ Using Scanpy CPU Leiden...
+running Leiden clustering
+    finished (1.32s)
+    found 11 clusters and added
+    'leiden', the cluster labels (adata.obs, categorical)
+>>> cluster: 1.3 s <<<
+🔍 [2026-12-21 15:18:41] Running UMAP in 'cpu' mode...
+🖥️ Using Scanpy CPU UMAP...
+
+[95m[1m🔍 UMAP Dimensionality Reduction:[0m
+   [96mMode: [1mcpu[0m
+   [96mMethod: [1mumap[0m
+   [96mComponents: [1m2[0m
+   [96mMin distance: [1m0.5[0m
+{'n_neighbors': 15, 'method': 'umap', 'random_state': 0, 'metric': 'euclidean', 'use_rep': 'X_pca_harmony'}
+   [92m🔍 Computing UMAP parameters...[0m
+   [92m🔍 Computing UMAP embedding (classic method)...[0m
+
+[92m✅ UMAP Dimensionality Reduction Completed Successfully![0m
+   [92m✓ Embedding shape: [1m482,409[0m[92m cells × [1m2[0m[92m dimensions[0m
+   [92m✓ Results added to AnnData object:[0m
+     [96m• 'X_umap': [1mUMAP coordinates[0m[96m (adata.obsm)[0m
+     [96m• 'umap': [1mUMAP parameters[0m[96m (adata.uns)[0m
+✅ UMAP completed successfully.
+>>> umap: 39.4 s <<<
+[96m🔍 Finding marker genes[0m | [1mmethod:[0m cosg | [1mgroupby:[0m Group | [1mn_groups:[0m 12 | [1mn_genes:[0m 18926
+**finished identifying marker genes by COSG**
+[92m✅ Done[0m | 12 groups × 18926 genes | stored in [1madata.uns['rank_genes_groups'][0m
+>>> dge: 1.9 s <<<
+Traceback (most recent call last):
+  File "/bench/pipelines/omicverse_pipeline.py", line 133, in <module>
+    ov.pp.tsne(adata, use_rep="X_pca_harmony", perplexity=30, n_jobs=THREADS)
+  File "/usr/local/lib/python3.12/site-packages/omicverse/_monitor.py", line 371, in wrapper
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/omicverse/_registry.py", line 1267, in wrapper
+    return _oom_call(func, args, kwargs, _oom_is_native(func))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/omicverse/_oom_guard.py", line 298, in call
+    raise MemoryError(
+MemoryError: ov.pp.tsne() needs the data in memory, but the disk-backed AnnDataOOM (482,409 x 2,000) would take ~43.49 GB and only 22.10 GB RAM is available (limit 80%). Options: subset first (adata[cells, genes]), read with ov.read(path, storage='memory') on a larger machine, use an OOM-native function (ov.pp.*, ov.single.find_markers, ov.pl.*), or convert explicitly with ov.utils.to_memory(adata).
+Command exited with non-zero status 1
+	Command being timed: "python /bench/pipelines/omicverse_pipeline.py /data /out"
+	User time (seconds): 2305.79
+	System time (seconds): 53.15
+	Percent of CPU this job got: 342%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:28.37
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5318176
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 5106538
+	Voluntary context switches: 277677
+	Involuntary context switches: 52946
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 560987
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+exit=1

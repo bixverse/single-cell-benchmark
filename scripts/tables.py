@@ -61,9 +61,12 @@ COLUMNS = {
 # native macOS runs (scripts/run_native.sh): another environment and memory
 # metric (peak footprint), so they get their own tables
 NATIVE = {
-    "native CPU": ["bixverse_native"],
-    "native wgpu": ["bixverse_gpu"],
-    "native MLX": ["bixverse_mlx"],
+    "native CPU": ["bixverse_py_native"],
+    "native wgpu": ["bixverse_py_gpu"],
+    "native MLX": ["bixverse_py_mlx"],
+    "R native CPU": ["bixverse_native"],
+    "R native wgpu": ["bixverse_gpu"],
+    "R native MLX": ["bixverse_mlx"],
 }
 
 

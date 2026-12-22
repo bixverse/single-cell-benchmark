@@ -1,0 +1,26 @@
+omicverse 2.5.0, anndataoom-fast 0.1.6
+Command terminated by signal 9
+	Command being timed: "python /bench/pipelines/omicverse_pipeline.py /data /out"
+	User time (seconds): 32.05
+	System time (seconds): 7.38
+	Percent of CPU this job got: 133%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:29.43
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 25323852
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 12634
+	Minor (reclaiming a frame) page faults: 284464
+	Voluntary context switches: 18706
+	Involuntary context switches: 10179
+	Swaps: 0
+	File system inputs: 235376
+	File system outputs: 223216
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit=137

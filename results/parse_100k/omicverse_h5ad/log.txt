@@ -1,0 +1,358 @@
+omicverse 2.5.0, anndataoom-fast 0.1.6
+CPU mode activated
+[92m🔍 Filtering genes...[0m
+   [96mParameters: min_cells≥5[0m
+   [92m✓ Filtered: [1m29,997[0m[92m genes removed[0m
+
+[34m╭─ SUMMARY: filter_genes ────────────────────────────────────────────╮[0m
+[34m│[0m  Duration: [33m0.9006s[0m                                                 [34m│[0m
+[34m│[0m  Shape:    [33m100,000 x 60,664[0m -> [32m100,000 x 30,667[0m                    [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [1m[36mCHANGES DETECTED[0m                                                  [34m│[0m
+[34m│[0m  [2m────────────────[0m                                                  [34m│[0m
+[34m╰────────────────────────────────────────────────────────────────────╯[0m
+[92m🔍 Filtering cells...[0m
+   [96mParameters: min_genes≥100[0m
+   [92m✓ Filtered: [1m3[0m[92m cells removed[0m
+
+[34m╭─ SUMMARY: filter_cells ────────────────────────────────────────────╮[0m
+[34m│[0m  Duration: [33m0.4311s[0m                                                 [34m│[0m
+[34m│[0m  Shape:    [33m100,000 x 30,667[0m -> [32m99,997 x 30,667[0m                     [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [1m[36mCHANGES DETECTED[0m                                                  [34m│[0m
+[34m│[0m  [2m────────────────[0m                                                  [34m│[0m
+[34m╰────────────────────────────────────────────────────────────────────╯[0m
+[92m🔍 Filtering cells...[0m
+   [96mParameters: min_counts≥250[0m
+   [92m✓ Filtered: [1m283[0m[92m cells removed[0m
+
+[34m╭─ SUMMARY: filter_cells ────────────────────────────────────────────╮[0m
+[34m│[0m  Duration: [33m0.4308s[0m                                                 [34m│[0m
+[34m│[0m  Shape:    [33m99,997 x 30,667[0m -> [32m99,714 x 30,667[0m                      [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [1m[36mCHANGES DETECTED[0m                                                  [34m│[0m
+[34m│[0m  [2m────────────────[0m                                                  [34m│[0m
+[34m╰────────────────────────────────────────────────────────────────────╯[0m
+>>> load: 2.6 s <<<
+[95m[1m🖥️ Using CPU mode for QC...[0m
+
+[95m[1m📊 Step 1: Calculating QC Metrics[0m
+
+[92m   ✓ Gene Family Detection:[0m
+   [96m┌──────────────────────────────┬────────────────────┬────────────────────┐[0m
+   [96m│[0m [1mGene Family                 [0m [96m│[0m [1mGenes Found       [0m [96m│[0m [1mDetection Method  [0m [96m│[0m
+   [96m├──────────────────────────────┼────────────────────┼────────────────────┤[0m
+   [96m│[0m [94mMitochondrial               [0m [96m│[0m [92m24                [0m [96m│[0m Custom list        [96m│[0m
+   [96m├──────────────────────────────┼────────────────────┼────────────────────┤[0m
+   [96m│[0m [94mRibosomal                   [0m [96m│[0m [91m0 ⚠️              [0m [96m│[0m Auto (RPS/RPL)     [96m│[0m
+   [96m├──────────────────────────────┼────────────────────┼────────────────────┤[0m
+   [96m│[0m [94mHemoglobin                  [0m [96m│[0m [91m0 ⚠️              [0m [96m│[0m Auto (regex)       [96m│[0m
+   [96m└──────────────────────────────┴────────────────────┴────────────────────┘[0m
+
+[92m   ✓ QC Metrics Summary:[0m
+   [96m┌─────────────────────────┬────────────────────┬─────────────────────────┐[0m
+   [96m│[0m [1mMetric                 [0m [96m│[0m [1mMean              [0m [96m│[0m [1mRange (Min - Max)      [0m [96m│[0m
+   [96m├─────────────────────────┼────────────────────┼─────────────────────────┤[0m
+   [96m│[0m [94mnUMIs                  [0m [96m│[0m [1m2107              [0m [96m│[0m 250 - 129467            [96m│[0m
+   [96m├─────────────────────────┼────────────────────┼─────────────────────────┤[0m
+   [96m│[0m [94mDetected Genes         [0m [96m│[0m [1m1196              [0m [96m│[0m 122 - 11062             [96m│[0m
+   [96m├─────────────────────────┼────────────────────┼─────────────────────────┤[0m
+   [96m│[0m [94mMitochondrial %        [0m [96m│[0m [1m3.8%              [0m [96m│[0m 0.0% - 72.7%            [96m│[0m
+   [96m├─────────────────────────┼────────────────────┼─────────────────────────┤[0m
+   [96m│[0m [94mRibosomal %            [0m [96m│[0m [1m0.0%              [0m [96m│[0m 0.0% - 0.0%             [96m│[0m
+   [96m├─────────────────────────┼────────────────────┼─────────────────────────┤[0m
+   [96m│[0m [94mHemoglobin %           [0m [96m│[0m [1m0.0%              [0m [96m│[0m 0.0% - 0.0%             [96m│[0m
+   [96m└─────────────────────────┴────────────────────┴─────────────────────────┘[0m
+
+   [96m📈 Original cell count: [1m99,714[0m
+
+[95m[1m🔧 Step 2: Quality Filtering (SEURAT)[0m
+   [96mThresholds: mito≤0.05, nUMIs≥749, genes≥249[0m
+   [94m📊 Seurat Filter Results:[0m
+     [96m• nUMIs filter (≥749): [1m15,892[0m[96m cells failed (15.9%)[0m
+     [96m• Genes filter (≥249): [1m833[0m[96m cells failed (0.8%)[0m
+     [96m• Mitochondrial filter (≤0.05): [1m18,969[0m[96m cells failed (19.0%)[0m
+   [92m✓ Filters applied successfully[0m
+   [92m✓ Combined QC filters: [1m30,302[0m[92m cells removed (30.4%)[0m
+
+[95m[1m🎯 Step 3: Final Filtering[0m
+   [96mParameters: min_genes=0, min_cells=0[0m
+   [96mRatios: max_genes_ratio=1, max_cells_ratio=1[0m
+   [92m✓ Final filtering: [1m0[0m[92m cells, [1m0[0m[92m genes removed[0m
+
+[94m📊 Step 4: Doublet detection disabled[0m
+
+[34m╭─ SUMMARY: qc ──────────────────────────────────────────────────────╮[0m
+[34m│[0m  Duration: [33m0.4808s[0m                                                 [34m│[0m
+[34m│[0m  Shape:    [32m99,714 x 30,667[0m [2m(Unchanged)[0m                             [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [1m[36mCHANGES DETECTED[0m                                                  [34m│[0m
+[34m│[0m  [2m────────────────[0m                                                  [34m│[0m
+[34m│[0m  [36m●[0m [1mOBS   [0m │ [32m✚[0m [33mcell_complexity[0m [2m(float)[0m                              [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mdetected_genes[0m [2m(int)[0m                                 [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mhb_perc[0m [2m(float)[0m                                      [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mmito_perc[0m [2m(float)[0m                                    [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mnUMIs[0m [2m(float)[0m                                        [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mn_counts[0m [2m(float)[0m                                     [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mn_genes[0m [2m(int)[0m                                        [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mn_genes_by_counts[0m [2m(int)[0m                              [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mpassing_mt[0m [2m(bool)[0m                                    [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mpassing_nUMIs[0m [2m(bool)[0m                                 [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mpassing_ngenes[0m [2m(bool)[0m                                [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mpct_counts_hb[0m [2m(float)[0m                                [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mpct_counts_mt[0m [2m(float)[0m                                [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mpct_counts_ribo[0m [2m(float)[0m                              [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mribo_perc[0m [2m(float)[0m                                    [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mtotal_counts[0m [2m(float)[0m                                 [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [36m●[0m [1mVAR   [0m │ [32m✚[0m [33mhb[0m [2m(bool)[0m                                            [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mmt[0m [2m(bool)[0m                                            [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mribo[0m [2m(bool)[0m                                          [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m╰────────────────────────────────────────────────────────────────────╯[0m
+>>> qc: 0.5 s <<<
+🔍 [2026-12-21 16:20:33] Running preprocessing in 'cpu' mode...
+[96mBegin robust gene identification[0m
+[96mBegin size normalization: shiftlog and HVGs selection pearson[0m
+
+[95m[1m🔍 Count Normalization:[0m
+   [96mTarget sum: [1m500000.0[0m
+   [96mExclude highly expressed: [1mTrue[0m
+   [96mMax fraction threshold: [1m0.2[0m
+   ⚠️ [93mExcluding [1m0[0m[93m highly-expressed genes from normalization computation[0m
+   [93mExcluded genes: [1m[][0m
+
+[92m✅ Count Normalization Completed Successfully![0m
+   [92m✓ Processed: [1m69,412[0m[92m cells × [1m30,667[0m[92m genes[0m
+   [92m✓ Runtime: [1m0.14s[0m
+
+[95m[1m🔍 Highly Variable Genes Selection (Experimental):[0m
+   [96mMethod: [1mpearson_residuals[0m
+   [96mTarget genes: [1m2,000[0m
+   [96mTheta (overdispersion): [1m100[0m
+
+[92m✅ Experimental HVG Selection Completed Successfully![0m
+   [92m✓ Selected: [1m2,000[0m[92m highly variable genes out of [1m30,667[0m[92m total (6.5%)[0m
+   [92m✓ Results added to AnnData object:[0m
+     [96m• 'highly_variable': [1mBoolean vector[0m[96m (adata.var)[0m
+     [96m• 'highly_variable_rank': [1mFloat vector[0m[96m (adata.var)[0m
+     [96m• 'highly_variable_nbatches': [1mInt vector[0m[96m (adata.var)[0m
+     [96m• 'highly_variable_intersection': [1mBoolean vector[0m[96m (adata.var)[0m
+     [96m• 'means': [1mFloat vector[0m[96m (adata.var)[0m
+     [96m• 'variances': [1mFloat vector[0m[96m (adata.var)[0m
+     [96m• 'residual_variances': [1mFloat vector[0m[96m (adata.var)[0m
+[94m    Time to analyze data in cpu: 1.91 seconds.[0m
+✅ Preprocessing completed successfully.
+[92m    Added:[0m
+[96m        'highly_variable_features', boolean vector (adata.var)[0m
+[96m        'means', float vector (adata.var)[0m
+[96m        'variances', float vector (adata.var)[0m
+[96m        'residual_variances', float vector (adata.var)[0m
+[96m        'counts', raw counts layer (adata.layers)[0m
+[94m    End of size normalization: shiftlog and HVGs selection pearson[0m
+
+[34m╭─ SUMMARY: preprocess ──────────────────────────────────────────────╮[0m
+[34m│[0m  Duration: [33m1.9302s[0m                                                 [34m│[0m
+[34m│[0m  Shape:    [32m69,412 x 30,667[0m [2m(Unchanged)[0m                             [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [1m[36mCHANGES DETECTED[0m                                                  [34m│[0m
+[34m│[0m  [2m────────────────[0m                                                  [34m│[0m
+[34m│[0m  [36m●[0m [1mVAR   [0m │ [32m✚[0m [33mhighly_variable[0m [2m(bool)[0m                               [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mhighly_variable_features[0m [2m(bool)[0m                      [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mhighly_variable_rank[0m [2m(float)[0m                         [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mmeans[0m [2m(float)[0m                                        [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mresidual_variances[0m [2m(float)[0m                           [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mvariances[0m [2m(float)[0m                                    [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [36m●[0m [1mUNS   [0m │ [32m✚[0m [33mhvg[0m                                                  [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mlog1p[0m                                                [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [36m●[0m [1mLAYERS[0m │ [32m✚[0m [33mcounts[0m [2m(sparse matrix, 69412x30667)[0m                  [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m╰────────────────────────────────────────────────────────────────────╯[0m
+>>> hvg: 1.9 s <<<
+
+[34m╭─ SUMMARY: scale ───────────────────────────────────────────────────╮[0m
+[34m│[0m  Duration: [33m0.0337s[0m                                                 [34m│[0m
+[34m│[0m  Shape:    [32m69,412 x 2,000[0m [2m(Unchanged)[0m                              [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [1m[36mCHANGES DETECTED[0m                                                  [34m│[0m
+[34m│[0m  [2m────────────────[0m                                                  [34m│[0m
+[34m│[0m  [36m●[0m [1mLAYERS[0m │ [32m✚[0m [33mscaled[0m [2m(array, 69412x2000)[0m                           [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m╰────────────────────────────────────────────────────────────────────╯[0m
+computing PCA🔍
+    with n_comps=30
+   🖥️ Using sklearn PCA for CPU computation
+   [96m🖥️ sklearn PCA backend: CPU computation[0m
+   [96m📊 PCA input data type: ArrayView, shape: (69412, 2000), dtype: float64[0m
+   [96m🔧 PCA solver used: covariance_eigh[0m
+    finished✅ (3.62s)
+
+[34m╭─ SUMMARY: pca ─────────────────────────────────────────────────────╮[0m
+[34m│[0m  Duration: [33m3.6212s[0m                                                 [34m│[0m
+[34m│[0m  Shape:    [32m69,412 x 2,000[0m [2m(Unchanged)[0m                              [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [1m[36mCHANGES DETECTED[0m                                                  [34m│[0m
+[34m│[0m  [2m────────────────[0m                                                  [34m│[0m
+[34m│[0m  [36m●[0m [1mUNS   [0m │ [32m✚[0m [33mpca[0m                                                  [34m│[0m
+[34m│[0m           │ [2m└─ params:[0m [33m{'zero_center': True, 'use_highly_variable': Tr...[0m[34m│[0m
+[34m│[0m           │ [32m✚[0m [33mscaled|original|cum_sum_eigenvalues[0m                  [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mscaled|original|pca_var_ratios[0m                       [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [36m●[0m [1mOBSM  [0m │ [32m✚[0m [33mX_pca[0m [2m(array, 69412x30)[0m                              [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mscaled|original|X_pca[0m [2m(array, 69412x30)[0m              [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m╰────────────────────────────────────────────────────────────────────╯[0m
+>>> pca: 4.7 s <<<
+...Begin using harmony to correct batch effect
+🖥️ Using NumPy CPU acceleration for Harmony
+[96m    Data: 30 PCs × 69412 cells[0m
+[96m    Batch variables: ['sample'][0m
+[96m    Max iterations: [1m10[0m
+[96m    Convergence threshold: [1m0.0001[0m
+[96m    Initializing centroids (K=100) ...[0m done
+🔍 [2026-12-21 16:21:04] Running Harmony integration...
+Harmony iterations:   0%|          | 0/10 [00:00<?, ?it/s]Harmony iteration 1/10:   0%|          | 0/10 [00:03<?, ?it/s]Harmony iteration 1/10:  10%|█         | 1/10 [00:03<00:34,  3.82s/it]Harmony iteration 2/10:  10%|█         | 1/10 [00:07<00:34,  3.82s/it]Harmony iteration 2/10:  20%|██        | 2/10 [00:07<00:29,  3.69s/it]Harmony iteration 3/10:  20%|██        | 2/10 [00:11<00:29,  3.69s/it]Harmony iteration 3/10:  30%|███       | 3/10 [00:11<00:25,  3.70s/it]Harmony iteration 4/10:  30%|███       | 3/10 [00:14<00:25,  3.70s/it]Harmony iteration 4/10:  40%|████      | 4/10 [00:14<00:22,  3.69s/it]Harmony iteration 5/10:  40%|████      | 4/10 [00:18<00:22,  3.69s/it]Harmony iteration 5/10:  50%|█████     | 5/10 [00:18<00:18,  3.73s/it]Harmony iteration 6/10:  50%|█████     | 5/10 [00:21<00:18,  3.73s/it]Harmony iteration 6/10:  60%|██████    | 6/10 [00:21<00:14,  3.58s/it]Harmony iteration 7/10:  60%|██████    | 6/10 [00:24<00:14,  3.58s/it]Harmony iteration 7/10:  70%|███████   | 7/10 [00:24<00:10,  3.35s/it]Harmony iteration 8/10:  70%|███████   | 7/10 [00:27<00:10,  3.35s/it]Harmony iteration 8/10:  80%|████████  | 8/10 [00:27<00:06,  3.13s/it]Harmony iteration 9/10:  80%|████████  | 8/10 [00:29<00:06,  3.13s/it]Harmony iteration 9/10:  90%|█████████ | 9/10 [00:29<00:02,  2.79s/it]Harmony iteration 10/10:  90%|█████████ | 9/10 [00:31<00:02,  2.79s/it]Harmony iteration 10/10: 100%|██████████| 10/10 [00:31<00:00,  2.56s/it]Harmony iteration 10/10: 100%|██████████| 10/10 [00:31<00:00,  3.15s/it]
+⚠️ Harmony stopped before convergence after 10 iterations
+
+[34m╭─ SUMMARY: batch_correction ────────────────────────────────────────╮[0m
+[34m│[0m  Duration: [33m31.8588s[0m                                                [34m│[0m
+[34m│[0m  Shape:    [32m69,412 x 2,000[0m [2m(Unchanged)[0m                              [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [1m[36mCHANGES DETECTED[0m                                                  [34m│[0m
+[34m│[0m  [2m────────────────[0m                                                  [34m│[0m
+[34m│[0m  [36m●[0m [1mOBSM  [0m │ [32m✚[0m [33mX_harmony[0m [2m(array, 69412x30)[0m                          [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mX_pca_harmony[0m [2m(array, 69412x30)[0m                      [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m╰────────────────────────────────────────────────────────────────────╯[0m
+>>> harmony: 55.6 s <<<
+🖥️ Using Scanpy CPU to calculate neighbors...
+
+[95m[1m🔍 K-Nearest Neighbors Graph Construction:[0m
+   [96mMode: [1mcpu[0m
+   [96mNeighbors: [1m15[0m
+   [96mMethod: [1mumap[0m
+   [96mMetric: [1meuclidean[0m
+   [96mRepresentation: [1mX_pca_harmony[0m
+   [92m🔍 Computing neighbor distances...[0m
+   [92m🔍 Computing connectivity matrix...[0m
+   [96m💡 Using UMAP-style connectivity[0m
+   [92m✓ Graph is fully connected[0m
+
+[92m✅ KNN Graph Construction Completed Successfully![0m
+   [92m✓ Processed: [1m69,412[0m[92m cells with [1m15[0m[92m neighbors each[0m
+   [92m✓ Results added to AnnData object:[0m
+     [96m• 'neighbors': [1mNeighbors metadata[0m[96m (adata.uns)[0m
+     [96m• 'distances': [1mDistance matrix[0m[96m (adata.obsp)[0m
+     [96m• 'connectivities': [1mConnectivity matrix[0m[96m (adata.obsp)[0m
+
+[34m╭─ SUMMARY: neighbors ───────────────────────────────────────────────╮[0m
+[34m│[0m  Duration: [33m0.6083s[0m                                                 [34m│[0m
+[34m│[0m  Shape:    [32m69,412 x 2,000[0m [2m(Unchanged)[0m                              [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [1m[36mCHANGES DETECTED[0m                                                  [34m│[0m
+[34m│[0m  [2m────────────────[0m                                                  [34m│[0m
+[34m│[0m  [36m●[0m [1mUNS   [0m │ [32m✚[0m [33mneighbors[0m                                            [34m│[0m
+[34m│[0m           │ [2m└─ params:[0m [33m{'n_neighbors': 15, 'method': 'umap', 'random_s...[0m[34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [36m●[0m [1mOBSP  [0m │ [32m✚[0m [33mconnectivities[0m [2m(sparse matrix, 69412x69412)[0m          [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mdistances[0m [2m(sparse matrix, 69412x69412)[0m               [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m╰────────────────────────────────────────────────────────────────────╯[0m
+>>> knn_snn: 0.6 s <<<
+🖥️ Using Scanpy CPU Leiden...
+running Leiden clustering
+    finished (0.20s)
+    found 22 clusters and added
+    'leiden', the cluster labels (adata.obs, categorical)
+
+[34m╭─ SUMMARY: leiden ──────────────────────────────────────────────────╮[0m
+[34m│[0m  Duration: [33m0.1975s[0m                                                 [34m│[0m
+[34m│[0m  Shape:    [32m69,412 x 2,000[0m [2m(Unchanged)[0m                              [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [1m[36mCHANGES DETECTED[0m                                                  [34m│[0m
+[34m│[0m  [2m────────────────[0m                                                  [34m│[0m
+[34m│[0m  [36m●[0m [1mOBS   [0m │ [32m✚[0m [33mleiden[0m [2m(category)[0m                                    [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [36m●[0m [1mUNS   [0m │ [32m✚[0m [33mleiden[0m                                               [34m│[0m
+[34m│[0m           │ [2m└─ params:[0m [33m{'resolution': 1.0, 'random_state': 0, 'n_itera...[0m[34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m╰────────────────────────────────────────────────────────────────────╯[0m
+>>> cluster: 0.2 s <<<
+🔍 [2026-12-21 16:21:36] Running UMAP in 'cpu' mode...
+🖥️ Using Scanpy CPU UMAP...
+
+[95m[1m🔍 UMAP Dimensionality Reduction:[0m
+   [96mMode: [1mcpu[0m
+   [96mMethod: [1mumap[0m
+   [96mComponents: [1m2[0m
+   [96mMin distance: [1m0.5[0m
+{'n_neighbors': 15, 'method': 'umap', 'random_state': 0, 'metric': 'euclidean', 'use_rep': 'X_pca_harmony'}
+   [92m🔍 Computing UMAP parameters...[0m
+   [92m🔍 Computing UMAP embedding (classic method)...[0m
+
+[92m✅ UMAP Dimensionality Reduction Completed Successfully![0m
+   [92m✓ Embedding shape: [1m69,412[0m[92m cells × [1m2[0m[92m dimensions[0m
+   [92m✓ Results added to AnnData object:[0m
+     [96m• 'X_umap': [1mUMAP coordinates[0m[96m (adata.obsm)[0m
+     [96m• 'umap': [1mUMAP parameters[0m[96m (adata.uns)[0m
+✅ UMAP completed successfully.
+
+[34m╭─ SUMMARY: umap ────────────────────────────────────────────────────╮[0m
+[34m│[0m  Duration: [33m6.4023s[0m                                                 [34m│[0m
+[34m│[0m  Shape:    [32m69,412 x 2,000[0m [2m(Unchanged)[0m                              [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [1m[36mCHANGES DETECTED[0m                                                  [34m│[0m
+[34m│[0m  [2m────────────────[0m                                                  [34m│[0m
+[34m│[0m  [36m●[0m [1mUNS   [0m │ [32m✚[0m [33mumap[0m                                                 [34m│[0m
+[34m│[0m           │ [2m└─ params:[0m [33m{'a': np.float64(0.5830300203968329), 'b': np.f...[0m[34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [36m●[0m [1mOBSM  [0m │ [32m✚[0m [33mX_umap[0m [2m(array, 69412x2)[0m                              [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m╰────────────────────────────────────────────────────────────────────╯[0m
+>>> umap: 6.4 s <<<
+[96m🔍 Finding marker genes[0m | [1mmethod:[0m cosg | [1mgroupby:[0m sample | [1mn_groups:[0m 24 | [1mn_genes:[0m 30667
+**finished identifying marker genes by COSG**
+[92m✅ Done[0m | 24 groups × 30667 genes | stored in [1madata.uns['rank_genes_groups'][0m
+>>> dge: 0.4 s <<<
+🖥️ Using sklearn CPU t-SNE...
+
+[34m╭─ SUMMARY: tsne ────────────────────────────────────────────────────╮[0m
+[34m│[0m  Duration: [33m90.3863s[0m                                                [34m│[0m
+[34m│[0m  Shape:    [32m69,412 x 2,000[0m [2m(Unchanged)[0m                              [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [1m[36mCHANGES DETECTED[0m                                                  [34m│[0m
+[34m│[0m  [2m────────────────[0m                                                  [34m│[0m
+[34m│[0m  [36m●[0m [1mUNS   [0m │ [32m✚[0m [33mtsne[0m                                                 [34m│[0m
+[34m│[0m           │ [2m└─ params:[0m [33m{'n_components': 2, 'perplexity': 30, 'early_ex...[0m[34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [36m●[0m [1mOBSM  [0m │ [32m✚[0m [33mX_tsne[0m [2m(array, 69412x2)[0m                              [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m╰────────────────────────────────────────────────────────────────────╯[0m
+>>> tsne_default: 90.4 s <<<
+cells after QC: 69412, clusters: 22
+	Command being timed: "python /bench/pipelines/omicverse_pipeline.py /data /out"
+	User time (seconds): 831.00
+	System time (seconds): 3.50
+	Percent of CPU this job got: 480%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:53.71
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6081584
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 944192
+	Voluntary context switches: 115822
+	Involuntary context switches: 11135
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 254037
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit=0

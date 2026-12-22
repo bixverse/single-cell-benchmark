@@ -1,36 +1,36 @@
->>> load: 21.0 s <<<
+>>> load: 20.5 s <<<
 >>> qc: 3.6 s <<<
 >>> hvg: 4.2 s <<<
 >>> normalise: 2.8 s <<<
 >>> pca: 7.2 s <<<
->>> harmony: 6.8 s <<<
+>>> harmony: 6.7 s <<<
 >>> knn_snn: 66.9 s <<<
->>> cluster: 13.8 s <<<
->>> umap: 44.4 s <<<
-2026-11-23 02:12:27.530 | INFO     | illico.asymptotic_wilcoxon:asymptotic_wilcoxon:464 - Found 24 unique groups (min size: 8144 cells; max size: 22326 cells), with reference group: None
-  0%|          | 0.00/882k [00:00<?, ?it/s]  1%|          | 6.14k/882k [00:00<01:55, 7.59kit/s]  2%|▏         | 18.4k/882k [00:00<00:43, 19.8kit/s]  5%|▍         | 43.0k/882k [00:01<00:20, 41.1kit/s]  8%|▊         | 67.6k/882k [00:01<00:19, 41.5kit/s] 10%|█         | 92.2k/882k [00:01<00:16, 48.2kit/s] 13%|█▎        | 117k/882k [00:02<00:16, 46.8kit/s]  17%|█▋        | 147k/882k [00:02<00:12, 56.7kit/s] 20%|██        | 178k/882k [00:03<00:13, 53.2kit/s] 24%|██▍       | 215k/882k [00:03<00:12, 55.1kit/s] 29%|██▉       | 258k/882k [00:04<00:10, 57.3kit/s] 34%|███▍      | 301k/882k [00:04<00:09, 62.5kit/s] 39%|███▉      | 344k/882k [00:05<00:08, 65.7kit/s] 44%|████▍     | 386k/882k [00:05<00:07, 67.3kit/s] 49%|████▊     | 429k/882k [00:05<00:06, 72.0kit/s] 54%|█████▍    | 478k/882k [00:06<00:05, 78.2kit/s] 60%|█████▉    | 527k/882k [00:06<00:04, 84.3kit/s] 65%|██████▌   | 576k/882k [00:06<00:03, 89.7kit/s] 71%|███████   | 625k/882k [00:06<00:02, 95.2kit/s] 76%|███████▋  | 674k/882k [00:06<00:02, 100kit/s]  82%|████████▏ | 723k/882k [00:06<00:01, 105kit/s] 88%|████████▊ | 772k/882k [00:07<00:01, 110kit/s] 93%|█████████▎| 821k/882k [00:07<00:00, 115kit/s] 99%|█████████▊| 870k/882k [00:07<00:00, 119kit/s]100%|██████████| 882k/882k [00:07<00:00, 120kit/s]
->>> dge: 17.7 s <<<
->>> tsne_default: 840.3 s <<<
->>> tsne_fft: 106.0 s <<<
-cells after QC: 346259, clusters: 14
+>>> cluster: 12.7 s <<<
+>>> umap: 44.8 s <<<
+2026-12-21 16:30:01.528 | INFO     | illico.asymptotic_wilcoxon:asymptotic_wilcoxon:464 - Found 24 unique groups (min size: 8144 cells; max size: 22326 cells), with reference group: None
+  0%|          | 0.00/882k [00:00<?, ?it/s]  1%|          | 6.14k/882k [00:00<01:53, 7.69kit/s]  2%|▏         | 18.4k/882k [00:00<00:42, 20.4kit/s]  3%|▎         | 30.7k/882k [00:01<00:27, 30.6kit/s]  6%|▋         | 55.3k/882k [00:01<00:23, 35.6kit/s]  9%|▉         | 79.9k/882k [00:01<00:17, 47.2kit/s] 12%|█▏        | 104k/882k [00:02<00:17, 44.1kit/s]  15%|█▍        | 129k/882k [00:02<00:14, 52.0kit/s] 17%|█▋        | 154k/882k [00:03<00:14, 49.5kit/s] 20%|██        | 178k/882k [00:03<00:12, 54.7kit/s] 24%|██▎       | 209k/882k [00:03<00:12, 54.4kit/s] 28%|██▊       | 246k/882k [00:04<00:10, 59.1kit/s] 32%|███▏      | 282k/882k [00:04<00:09, 61.9kit/s] 36%|███▌      | 319k/882k [00:05<00:08, 63.7kit/s] 40%|████      | 356k/882k [00:05<00:07, 66.7kit/s] 44%|████▍     | 392k/882k [00:05<00:07, 68.2kit/s] 49%|████▊     | 429k/882k [00:05<00:06, 72.6kit/s] 54%|█████▍    | 478k/882k [00:06<00:05, 78.8kit/s] 60%|█████▉    | 527k/882k [00:06<00:04, 84.9kit/s] 65%|██████▌   | 576k/882k [00:06<00:03, 90.4kit/s] 71%|███████   | 625k/882k [00:06<00:02, 95.7kit/s] 76%|███████▋  | 674k/882k [00:06<00:02, 100kit/s]  82%|████████▏ | 723k/882k [00:06<00:01, 105kit/s] 88%|████████▊ | 772k/882k [00:07<00:01, 109kit/s] 93%|█████████▎| 821k/882k [00:07<00:00, 114kit/s] 99%|█████████▊| 870k/882k [00:07<00:00, 119kit/s]100%|██████████| 882k/882k [00:07<00:00, 119kit/s]
+>>> dge: 17.9 s <<<
+>>> tsne_default: 786.5 s <<<
+>>> tsne_fft: 104.8 s <<<
+cells after QC: 346259, clusters: 17
 	Command being timed: "python /bench/pipelines/scanpy_pipeline.py /data /out"
-	User time (seconds): 5644.44
-	System time (seconds): 49.63
-	Percent of CPU this job got: 498%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 19:01.50
+	User time (seconds): 5479.88
+	System time (seconds): 18.85
+	Percent of CPU this job got: 506%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 18:04.94
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 15020376
+	Maximum resident set size (kbytes): 15039088
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 24921983
-	Voluntary context switches: 1165787
-	Involuntary context switches: 77943
+	Minor (reclaiming a frame) page faults: 2204619
+	Voluntary context switches: 1049902
+	Involuntary context switches: 79952
 	Swaps: 0
 	File system inputs: 0
-	File system outputs: 139664
+	File system outputs: 150237
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

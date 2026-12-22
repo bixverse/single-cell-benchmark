@@ -1,42 +1,37 @@
-WARNING: `obsm` slot in H5ad file is empty.
 WARNING: 20055 feature names in 'gene_name' are missing or blank; those features take their IDs as names
-WARNING: `obsm` slot in H5ad file is empty.
-WARNING: `obsm` slot in H5ad file is empty.
-WARNING: `obsm` slot in H5ad file is empty.
-WARNING: `obsm` slot in H5ad file is empty.
 INFO: execution countsImportBand: read=1/1 compute=1/1 write=1/1 fetch=0.00s compute=0.00s readerWait=0.00s computeWait=0.00s held=0 reason=1 compute workers used because each unit needs 3214825092 bytes; 1 writers used because each unit needs 3214825092 bytes
 INFO: execution countsImportBand: read=1/1 compute=1/1 write=1/1 fetch=0.00s compute=0.00s readerWait=0.00s computeWait=0.00s held=0 reason=1 compute workers used because each unit needs 3214825092 bytes; 1 writers used because each unit needs 3214825092 bytes
 INFO: execution countsImportBand: read=1/1 compute=1/1 write=1/1 fetch=0.00s compute=0.00s readerWait=0.00s computeWait=0.00s held=0 reason=1 compute workers used because each unit needs 3214825092 bytes; 1 writers used because each unit needs 3214825092 bytes
 INFO: execution countsImportBand: read=1/1 compute=1/1 write=1/1 fetch=0.00s compute=0.00s readerWait=0.00s computeWait=0.00s held=0 reason=1 compute workers used because each unit needs 3214825092 bytes; 1 writers used because each unit needs 3214825092 bytes
->>> load: 180.4 s <<<
+>>> load: 135.5 s <<<
 >>> qc: 0.1 s <<<
->>> hvg: 34.8 s <<<
->>> normalise: 27.5 s <<<
->>> pca: 39.7 s <<<
->>> harmony: 232.6 s <<<
->>> knn_snn: 180.2 s <<<
->>> cluster: 17.5 s <<<
->>> umap: 592.0 s <<<
->>> dge: 42.1 s <<<
-cells after QC: 684935, clusters: 27
+>>> hvg: 28.1 s <<<
+>>> normalise: 22.3 s <<<
+>>> pca: 33.5 s <<<
+>>> harmony: 236.5 s <<<
+>>> knn_snn: 171.6 s <<<
+>>> cluster: 17.6 s <<<
+>>> umap: 584.0 s <<<
+>>> dge: 36.4 s <<<
+cells after QC: 684935, clusters: 25
 	Command being timed: "python /bench/pipelines/cytearc_pipeline.py /data /out /scratch"
-	User time (seconds): 4312.41
-	System time (seconds): 302.20
-	Percent of CPU this job got: 341%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 22:29.75
+	User time (seconds): 4243.42
+	System time (seconds): 76.42
+	Percent of CPU this job got: 340%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 21:07.87
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 8038572
+	Maximum resident set size (kbytes): 8708716
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 50
-	Minor (reclaiming a frame) page faults: 164011552
-	Voluntary context switches: 804527
-	Involuntary context switches: 361463
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 14671574
+	Voluntary context switches: 566178
+	Involuntary context switches: 306144
 	Swaps: 0
-	File system inputs: 776
-	File system outputs: 17139296
+	File system inputs: 0
+	File system outputs: 20608858
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

@@ -106,10 +106,11 @@ kill "$watchdog" 2> /dev/null || true
 # what the tool left on disk (bixverse's store, BPCells' matrix dirs); input data excluded
 docker run --rm -v scbench-scratch:/s --entrypoint du "$image" -sk /s 2> /dev/null | cut -f1 > "$out/scratch_kb" || true
 # docker kill, or an OOM kill of the whole container, takes the entrypoint
-# with it, so it never writes the exit line
+# with it, so it never writes the exit line. The leading newline ends a
+# progress bar left without one
 if [ -f "$out/TIMEOUT" ]; then
-  echo "exit=124" >> "$out/log.txt"
+  printf '\nexit=124\n' >> "$out/log.txt"
 elif ! grep -q "^exit=" "$out/log.txt"; then
-  echo "exit=$status" >> "$out/log.txt"
+  printf '\nexit=%s\n' "$status" >> "$out/log.txt"
 fi
 exit "$status"

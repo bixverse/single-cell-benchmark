@@ -1,0 +1,138 @@
+omicverse 2.5.0, anndataoom-fast 0.1.6
+CPU mode activated
+[92m🔍 Filtering genes...[0m
+   [96mParameters: min_cells≥5[0m
+   [92m✓ Filtered: [1m252[0m[92m genes removed[0m
+
+[34m╭─ SUMMARY: filter_genes ────────────────────────────────────────────╮[0m
+[34m│[0m  Duration: [33m9.9136s[0m                                                 [34m│[0m
+[34m│[0m  Shape:    [33m1,000,000 x 19,273[0m -> [32m1,000,000 x 19,021[0m                [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [1m[36mCHANGES DETECTED[0m                                                  [34m│[0m
+[34m│[0m  [2m────────────────[0m                                                  [34m│[0m
+[34m╰────────────────────────────────────────────────────────────────────╯[0m
+[92m🔍 Filtering cells...[0m
+   [96mParameters: min_genes≥100[0m
+   [92m✓ Filtered: [1m7[0m[92m cells removed[0m
+
+[34m╭─ SUMMARY: filter_cells ────────────────────────────────────────────╮[0m
+[34m│[0m  Duration: [33m10.626s[0m                                                 [34m│[0m
+[34m│[0m  Shape:    [33m1,000,000 x 19,021[0m -> [32m999,993 x 19,021[0m                  [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [1m[36mCHANGES DETECTED[0m                                                  [34m│[0m
+[34m│[0m  [2m────────────────[0m                                                  [34m│[0m
+[34m╰────────────────────────────────────────────────────────────────────╯[0m
+[92m🔍 Filtering cells...[0m
+   [96mParameters: min_counts≥250[0m
+   [92m✓ Filtered: [1m116[0m[92m cells removed[0m
+
+[34m╭─ SUMMARY: filter_cells ────────────────────────────────────────────╮[0m
+[34m│[0m  Duration: [33m6.1945s[0m                                                 [34m│[0m
+[34m│[0m  Shape:    [33m999,993 x 19,021[0m -> [32m999,877 x 19,021[0m                    [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [1m[36mCHANGES DETECTED[0m                                                  [34m│[0m
+[34m│[0m  [2m────────────────[0m                                                  [34m│[0m
+[34m╰────────────────────────────────────────────────────────────────────╯[0m
+>>> load: 30.4 s <<<
+[95m[1m🖥️ Using CPU mode for QC...[0m
+
+[95m[1m📊 Step 1: Calculating QC Metrics[0m
+
+[92m   ✓ Gene Family Detection:[0m
+   [96m┌──────────────────────────────┬────────────────────┬────────────────────┐[0m
+   [96m│[0m [1mGene Family                 [0m [96m│[0m [1mGenes Found       [0m [96m│[0m [1mDetection Method  [0m [96m│[0m
+   [96m├──────────────────────────────┼────────────────────┼────────────────────┤[0m
+   [96m│[0m [94mMitochondrial               [0m [96m│[0m [91m0 ⚠️              [0m [96m│[0m Custom list        [96m│[0m
+   [96m├──────────────────────────────┼────────────────────┼────────────────────┤[0m
+   [96m│[0m [94mRibosomal                   [0m [96m│[0m [91m0 ⚠️              [0m [96m│[0m Auto (RPS/RPL)     [96m│[0m
+   [96m├──────────────────────────────┼────────────────────┼────────────────────┤[0m
+   [96m│[0m [94mHemoglobin                  [0m [96m│[0m [91m0 ⚠️              [0m [96m│[0m Auto (regex)       [96m│[0m
+   [96m└──────────────────────────────┴────────────────────┴────────────────────┘[0m
+
+[92m   ✓ QC Metrics Summary:[0m
+   [96m┌─────────────────────────┬────────────────────┬─────────────────────────┐[0m
+   [96m│[0m [1mMetric                 [0m [96m│[0m [1mMean              [0m [96m│[0m [1mRange (Min - Max)      [0m [96m│[0m
+   [96m├─────────────────────────┼────────────────────┼─────────────────────────┤[0m
+   [96m│[0m [94mnUMIs                  [0m [96m│[0m [1m2488              [0m [96m│[0m 250 - 39965             [96m│[0m
+   [96m├─────────────────────────┼────────────────────┼─────────────────────────┤[0m
+   [96m│[0m [94mDetected Genes         [0m [96m│[0m [1m1073              [0m [96m│[0m 130 - 6632              [96m│[0m
+   [96m├─────────────────────────┼────────────────────┼─────────────────────────┤[0m
+   [96m│[0m [94mMitochondrial %        [0m [96m│[0m [1m0.0%              [0m [96m│[0m 0.0% - 0.0%             [96m│[0m
+   [96m├─────────────────────────┼────────────────────┼─────────────────────────┤[0m
+   [96m│[0m [94mRibosomal %            [0m [96m│[0m [1m0.0%              [0m [96m│[0m 0.0% - 0.0%             [96m│[0m
+   [96m├─────────────────────────┼────────────────────┼─────────────────────────┤[0m
+   [96m│[0m [94mHemoglobin %           [0m [96m│[0m [1m0.0%              [0m [96m│[0m 0.0% - 0.0%             [96m│[0m
+   [96m└─────────────────────────┴────────────────────┴─────────────────────────┘[0m
+
+   [96m📈 Original cell count: [1m999,877[0m
+
+[95m[1m🔧 Step 2: Quality Filtering (SEURAT)[0m
+   [96mThresholds: mito≤0.05, nUMIs≥749, genes≥249[0m
+   [94m📊 Seurat Filter Results:[0m
+     [96m• nUMIs filter (≥749): [1m35,114[0m[96m cells failed (3.5%)[0m
+     [96m• Genes filter (≥249): [1m3,308[0m[96m cells failed (0.3%)[0m
+     [96m• Mitochondrial filter (≤0.05): [1m0[0m[96m cells failed (0.0%)[0m
+   [92m✓ Filters applied successfully[0m
+   [92m✓ Combined QC filters: [1m35,114[0m[92m cells removed (3.5%)[0m
+
+[95m[1m🎯 Step 3: Final Filtering[0m
+   [96mParameters: min_genes=0, min_cells=0[0m
+   [96mRatios: max_genes_ratio=1, max_cells_ratio=1[0m
+   [92m✓ Final filtering: [1m0[0m[92m cells, [1m0[0m[92m genes removed[0m
+
+[94m📊 Step 4: Doublet detection disabled[0m
+
+[34m╭─ SUMMARY: qc ──────────────────────────────────────────────────────╮[0m
+[34m│[0m  Duration: [33m4.7621s[0m                                                 [34m│[0m
+[34m│[0m  Shape:    [32m999,877 x 19,021[0m [2m(Unchanged)[0m                            [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [1m[36mCHANGES DETECTED[0m                                                  [34m│[0m
+[34m│[0m  [2m────────────────[0m                                                  [34m│[0m
+[34m│[0m  [36m●[0m [1mOBS   [0m │ [32m✚[0m [33mcell_complexity[0m [2m(float)[0m                              [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mdetected_genes[0m [2m(int)[0m                                 [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mhb_perc[0m [2m(float)[0m                                      [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mmito_perc[0m [2m(float)[0m                                    [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mnUMIs[0m [2m(float)[0m                                        [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mn_counts[0m [2m(float)[0m                                     [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mn_genes[0m [2m(int)[0m                                        [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mn_genes_by_counts[0m [2m(int)[0m                              [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mpassing_mt[0m [2m(bool)[0m                                    [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mpassing_nUMIs[0m [2m(bool)[0m                                 [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mpassing_ngenes[0m [2m(bool)[0m                                [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mpct_counts_hb[0m [2m(float)[0m                                [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mpct_counts_mt[0m [2m(float)[0m                                [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mpct_counts_ribo[0m [2m(float)[0m                              [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mribo_perc[0m [2m(float)[0m                                    [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mtotal_counts[0m [2m(float)[0m                                 [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m│[0m  [36m●[0m [1mVAR   [0m │ [32m✚[0m [33mhb[0m [2m(bool)[0m                                            [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mmt[0m [2m(bool)[0m                                            [34m│[0m
+[34m│[0m           │ [32m✚[0m [33mribo[0m [2m(bool)[0m                                          [34m│[0m
+[34m│[0m                                                                    [34m│[0m
+[34m╰────────────────────────────────────────────────────────────────────╯[0m
+>>> qc: 4.8 s <<<
+Command terminated by signal 9
+	Command being timed: "python /bench/pipelines/omicverse_pipeline.py /data /out"
+	User time (seconds): 82.12
+	System time (seconds): 19.51
+	Percent of CPU this job got: 202%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:50.09
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 25328204
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 186720
+	Minor (reclaiming a frame) page faults: 949012
+	Voluntary context switches: 230141
+	Involuntary context switches: 11832
+	Swaps: 0
+	File system inputs: 4515512
+	File system outputs: 223407
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit=137

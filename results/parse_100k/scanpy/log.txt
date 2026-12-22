@@ -1,36 +1,36 @@
->>> load: 23.1 s <<<
+>>> load: 22.4 s <<<
 >>> qc: 0.7 s <<<
 >>> hvg: 2.0 s <<<
 >>> normalise: 1.5 s <<<
->>> pca: 1.8 s <<<
+>>> pca: 1.7 s <<<
 >>> harmony: 5.6 s <<<
->>> knn_snn: 66.7 s <<<
->>> cluster: 2.1 s <<<
->>> umap: 11.2 s <<<
-2026-11-22 23:00:48.126 | INFO     | illico.asymptotic_wilcoxon:asymptotic_wilcoxon:464 - Found 24 unique groups (min size: 1640 cells; max size: 4461 cells), with reference group: None
-  0%|          | 0.00/736k [00:00<?, ?it/s]  1%|          | 6.14k/736k [00:00<00:21, 34.6kit/s]  8%|▊         | 55.3k/736k [00:00<00:03, 172kit/s]  14%|█▍        | 104k/736k [00:00<00:02, 223kit/s]  21%|██        | 154k/736k [00:00<00:02, 245kit/s] 28%|██▊       | 203k/736k [00:00<00:01, 268kit/s] 34%|███▍      | 252k/736k [00:00<00:01, 283kit/s] 41%|████      | 301k/736k [00:00<00:01, 302kit/s] 49%|████▉     | 362k/736k [00:01<00:01, 326kit/s] 68%|██████▊   | 497k/736k [00:01<00:00, 409kit/s] 89%|████████▉ | 656k/736k [00:01<00:00, 487kit/s]100%|██████████| 736k/736k [00:01<00:00, 537kit/s]
->>> dge: 8.2 s <<<
->>> tsne_default: 98.3 s <<<
->>> tsne_fft: 32.9 s <<<
+>>> knn_snn: 65.1 s <<<
+>>> cluster: 1.9 s <<<
+>>> umap: 10.9 s <<<
+2026-12-21 15:46:23.248 | INFO     | illico.asymptotic_wilcoxon:asymptotic_wilcoxon:464 - Found 24 unique groups (min size: 1640 cells; max size: 4461 cells), with reference group: None
+  0%|          | 0.00/736k [00:00<?, ?it/s]  1%|          | 6.14k/736k [00:00<00:19, 36.6kit/s]  8%|▊         | 55.3k/736k [00:00<00:03, 173kit/s]  14%|█▍        | 104k/736k [00:00<00:02, 222kit/s]  21%|██        | 154k/736k [00:00<00:02, 244kit/s] 28%|██▊       | 203k/736k [00:00<00:01, 267kit/s] 34%|███▍      | 252k/736k [00:00<00:01, 285kit/s] 41%|████      | 301k/736k [00:00<00:01, 302kit/s] 48%|████▊     | 356k/736k [00:01<00:01, 325kit/s] 67%|██████▋   | 491k/736k [00:01<00:00, 407kit/s] 90%|█████████ | 663k/736k [00:01<00:00, 505kit/s]100%|██████████| 736k/736k [00:01<00:00, 546kit/s]
+>>> dge: 8.1 s <<<
+>>> tsne_default: 94.7 s <<<
+>>> tsne_fft: 32.3 s <<<
 cells after QC: 69412, clusters: 14
 	Command being timed: "python /bench/pipelines/scanpy_pipeline.py /data /out"
-	User time (seconds): 780.37
-	System time (seconds): 5.55
-	Percent of CPU this job got: 300%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:21.18
+	User time (seconds): 765.12
+	System time (seconds): 4.94
+	Percent of CPU this job got: 302%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:14.19
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 7415080
+	Maximum resident set size (kbytes): 7416668
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 2
-	Minor (reclaiming a frame) page faults: 1342642
-	Voluntary context switches: 261063
-	Involuntary context switches: 5751
+	Major (requiring I/O) page faults: 381
+	Minor (reclaiming a frame) page faults: 1111699
+	Voluntary context switches: 257012
+	Involuntary context switches: 10371
 	Swaps: 0
-	File system inputs: 152
-	File system outputs: 140560
+	File system inputs: 920816
+	File system outputs: 142698
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0
