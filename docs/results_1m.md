@@ -49,6 +49,9 @@ fitted to the PBMC data ([methods](methods.md#data)).
 
 ### 100k cells (96,342 after QC)
 
+<details>
+<summary>Seconds per step, every framework and input</summary>
+
 | step | bixverse-py mtx | bixverse-py h5ad | bixverse-py zarr | Scanpy mtx | Scanpy h5ad | Scanpy zarr | Scanpy dask | Scanpy dask zarr | Scanpy scbix h5ad | scrapper mtx | scrapper h5ad | Seurat std mtx | Seurat std h5ad | Seurat BPCells | CyteArc mtx | CyteArc h5ad | brisc h5ad | omicverse h5ad | omicverse disk |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | load | 1.9 | 1.6 | 1.9 | 20.1 | 4.0 | 2.3 | 17.2 | 4.1 | 4.1 | 33.3 | 5.4 | 36.2 | 7.9 | 15.2 | 48.1 | 11.8 | 1.1 | 2.4 | 10.3 |
@@ -71,7 +74,12 @@ fitted to the PBMC data ([methods](methods.md#data)).
 | peak swap GB | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | on-disk store GB | 0.3 | 0.3 | 0.3 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1.2 | 0.8 | 0.8 | 0.0 | 0.0 | 0.0 |
 
+</details>
+
 ### 500k cells (482,409 after QC)
+
+<details>
+<summary>Seconds per step, every framework and input</summary>
 
 | step | bixverse-py mtx | bixverse-py h5ad | bixverse-py zarr | Scanpy mtx | Scanpy h5ad | Scanpy zarr | Scanpy dask | Scanpy dask zarr | Scanpy scbix h5ad | scrapper mtx | scrapper h5ad | Seurat std mtx | Seurat std h5ad | Seurat BPCells | CyteArc mtx | CyteArc h5ad | brisc h5ad | omicverse h5ad | omicverse disk |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -95,7 +103,12 @@ fitted to the PBMC data ([methods](methods.md#data)).
 | peak swap GB | 0.0 | 0.0 | 0.0 | 3.6 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 2.2 | 2.3 | 3.9 | 2.9 | 0.0 | 0.0 | 0.0 | 0.0 | 2.7 | 0.0 |
 | on-disk store GB | 1.4 | 1.4 | 1.4 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 6.2 | 4.2 | 4.2 | 0.0 | 0.0 | 0.0 |
 
+</details>
+
 ### 1M cells (964,763 after QC)
+
+<details>
+<summary>Seconds per step, every framework and input</summary>
 
 | step | bixverse-py mtx | bixverse-py h5ad | bixverse-py zarr | Scanpy mtx | Scanpy h5ad | Scanpy zarr | Scanpy dask | Scanpy dask zarr | Scanpy scbix h5ad | scrapper mtx | scrapper h5ad | Seurat std mtx | Seurat std h5ad | Seurat BPCells | CyteArc mtx | CyteArc h5ad | brisc h5ad | omicverse h5ad | omicverse disk |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -118,6 +131,8 @@ fitted to the PBMC data ([methods](methods.md#data)).
 | **peak GB** | **8.0** | **7.9** | **7.9** | **23.9** | **23.9** | **23.9** | **18.5** | **18.1** | **23.9** | **23.9** | **23.9** | **23.9** | **23.9** | **10.9** | **10.3** | **12.2** | **16.2** | **23.9** | **8.9** |
 | peak swap GB | 0.0 | 0.0 | 0.0 | 3.6 | 3.3 | 2.1 | 0.0 | 0.0 | 1.5 | 3.9 | 3.8 | 3.7 | 3.8 | 0.0 | 0.0 | 0.0 | 0.0 | 4.0 | 0.0 |
 | on-disk store GB | 2.7 | 2.7 | 2.7 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 12.5 | 8.5 | 8.5 | 0.0 | 0.0 | 0.0 |
+
+</details>
 
 ### Quality
 
@@ -244,6 +259,9 @@ the DGE groups are the 24 samples.
 
 ### 100k cells (69,412 after QC)
 
+<details>
+<summary>Seconds per step, every framework and input</summary>
+
 | step | bixverse-py mtx | bixverse-py h5ad | Scanpy mtx | Scanpy h5ad | Scanpy zarr | Scanpy dask | Scanpy dask zarr | Scanpy scbix h5ad | scrapper mtx | scrapper h5ad | Seurat std mtx | Seurat std h5ad | Seurat BPCells | CyteArc mtx | CyteArc h5ad | brisc h5ad | omicverse h5ad | omicverse disk |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | load | 3.4 | 1.7 | 22.4 | 4.3 | 2.6 | 17.7 | 4.5 | 4.2 | 37.4 | 5.6 | 39.5 | 8.3 | 16.7 | 55.6 | 19.7 | 1.0 | 2.6 | 10.6 |
@@ -266,7 +284,12 @@ the DGE groups are the 24 samples.
 | peak swap GB | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | on-disk store GB | 0.3 | 0.3 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1.2 | 0.9 | 0.9 | 0.0 | 0.0 | 0.0 |
 
+</details>
+
 ### 500k cells (346,259 after QC)
+
+<details>
+<summary>Seconds per step, every framework and input</summary>
 
 | step | bixverse-py mtx | bixverse-py h5ad | Scanpy mtx | Scanpy h5ad | Scanpy zarr | Scanpy dask | Scanpy dask zarr | Scanpy scbix h5ad | scrapper mtx | scrapper h5ad | Seurat std mtx | Seurat std h5ad | Seurat BPCells | CyteArc mtx | CyteArc h5ad | brisc h5ad | omicverse h5ad | omicverse disk |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -290,7 +313,12 @@ the DGE groups are the 24 samples.
 | peak swap GB | 0.0 | 0.0 | 4.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 3.4 | 0.0 | 3.8 | 4.0 | 0.0 | 0.0 | 0.0 | 0.0 | 4.0 | 0.0 |
 | on-disk store GB | 1.3 | 1.3 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 5.8 | 4.1 | 4.1 | 0.0 | 0.0 | 0.0 |
 
+</details>
+
 ### Full data set (684,932 after QC)
+
+<details>
+<summary>Seconds per step, every framework and input</summary>
 
 | step | bixverse-py mtx | bixverse-py h5ad | Scanpy mtx | Scanpy h5ad | Scanpy zarr | Scanpy dask | Scanpy dask zarr | Scanpy scbix h5ad | scrapper mtx | scrapper h5ad | Seurat std mtx | Seurat std h5ad | Seurat BPCells | CyteArc mtx | CyteArc h5ad | brisc h5ad | omicverse h5ad | omicverse disk |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -313,6 +341,8 @@ the DGE groups are the 24 samples.
 | **peak GB** | **8.1** | **8.2** | **23.9** | **23.9** | **23.9** | **18.0** | **20.5** | **23.9** | **23.9** | **23.5** | **23.9** | **23.9** | **9.6** | **8.7** | **11.1** | **17.8** | **23.9** | **6.9** |
 | peak swap GB | 0.0 | 0.0 | 3.6 | 4.0 | 2.7 | 0.0 | 0.0 | 3.2 | 3.8 | 3.9 | 4.0 | 4.0 | 0.0 | 0.0 | 0.0 | 0.0 | 3.1 | 0.0 |
 | on-disk store GB | 2.6 | 2.6 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 11.5 | 8.1 | 8.1 | 0.0 | 0.0 | 0.0 |
+
+</details>
 
 brisc keeps a few more cells than the rest (69,454, 346,448 and 685,299): its
 MT cut is <= 5% where the others use < 5%.
