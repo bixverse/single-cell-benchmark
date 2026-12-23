@@ -49,6 +49,10 @@ dt[, family := sub(" .*", "", column)]
 dt[, column := factor(column, levels = column_order)]
 dt[, step := factor(step, levels = step_order)]
 
+# heatmaps are split by framework, so the tile labels drop the family name
+run_label <- function(x) sub("^\\S+ ", "", x)
+split_gap <- unit(0.3, "cm")
+
 theme_bench <- function(base_size = 10) {
   theme_minimal(base_size = base_size) +
     theme(
@@ -131,7 +135,7 @@ scaling_bars <- function(labels, title, file) {
       subtitle = "Under a 24 GB, 8 core cap. One repeat per run; a run that died shows where.",
       caption = paste(
         "Docker runs only; the native bixverse runs (CPU, wgpu, MLX) are in their own table in docs/results_1m.md.",
-        "DGE: brisc runs a detection-rate ranking and omicverse a COSG score, neither a test. A run that timed out in tSNE keeps its time without tSNE.",
+        "DGE: brisc runs a detection-rate ranking and omicverse a COSG score, neither a test. A run that timed out or failed in tSNE keeps its time without tSNE.",
         sep = "\n"
       ),
       theme = theme_bench(14)
@@ -219,6 +223,7 @@ step_heatmap <- function(labels, title, file, height, width = 13, base_size = 10
   d <- d[, if (any(!is.na(value))) .SD, by = .(size, step)]
   d[, size_label := factor(labels[size], levels = labels)]
   d[, column := factor(column, levels = column_order)]
+  d[, family := factor(family, levels = names(family_cols))]
   d[, step := factor(step, levels = rev(c(step_order, tot_name)))]
   d[, light := is.na(scaled) | (scaled > 0.2 & scaled < 0.6)]
 
@@ -232,7 +237,9 @@ step_heatmap <- function(labels, title, file, height, width = 13, base_size = 10
       name = if (metric == "time") "against the fastest" else "against the leanest"
     ) +
     scale_colour_manual(values = c(`FALSE` = "#ffffff", `TRUE` = ink)) +
-    facet_wrap(~size_label, ncol = 1, scales = "free_x") +
+    scale_x_discrete(labels = run_label, expand = c(0, 0)) +
+    scale_y_discrete(expand = c(0, 0)) +
+    facet_grid(size_label ~ family, scales = "free", space = "free", axes = "all_x") +
     labs(
       title = title,
       subtitle = if (metric == "time") {
@@ -245,11 +252,15 @@ step_heatmap <- function(labels, title, file, height, width = 13, base_size = 10
         )
       },
       caption = paste(
-        "Grey: n/a (step not in that framework), OOM or TIMEOUT where the run died, - not reached.",
+        "Grey: n/a (step not in that framework), OOM, TIMEOUT or error where the run died, - not reached.",
         "DGE*: brisc ranks by detection rate and omicverse by COSG score, with no test; the rest run Wilcoxon or AUC.",
         "Docker runs only; the native bixverse runs are in their own table.",
-        "bixverse-py and scbix build their tSNE kNN with kmknn. (qd) steps are not in the total.",
-        if (metric == "memory") "Steps under ~1 s read the sample nearest their midpoint." else NULL,
+        "bixverse-py and scbix build their tSNE kNN with kmknn.",
+        if (metric == "memory") {
+          "Steps under ~1 s read the sample nearest their midpoint."
+        } else {
+          "cluster_fast and the tSNE steps are not in the total."
+        },
         sep = "\n"
       ),
       x = NULL, y = NULL
@@ -257,11 +268,16 @@ step_heatmap <- function(labels, title, file, height, width = 13, base_size = 10
     theme_bench(base_size) +
     theme(
       panel.grid.major = element_blank(),
+      panel.spacing.x = split_gap,
+      panel.spacing.y = unit(0.6, "cm"),
       axis.text.x = element_text(angle = 35, hjust = 1),
+      strip.text.x = element_text(hjust = 0.5),
+      strip.text.y = element_text(hjust = 0.5),
+      strip.clip = "off",
       legend.key.width = unit(1.6, "cm")
     )
   # the size is in the title already
-  if (length(labels) == 1) p <- p + theme(strip.text = element_blank())
+  if (length(labels) == 1) p <- p + theme(strip.text.y = element_blank())
 
   ggsave(file.path(fig_dir, paste0(file, ".png")), p, width = width, height = height, dpi = 300, bg = surface)
   ggsave(file.path(fig_dir, paste0(file, ".pdf")), p, width = width, height = height, bg = surface)
@@ -289,9 +305,9 @@ for (m in names(metric_title)) {
 
 #### figure 3: speed-up per step against a Scanpy reference ------------------
 
-# normalisation is deferred in Dask, scrapper (normalizeCounts(delayed = TRUE)) and CyteArc:
+# normalisation is deferred in Dask, scrapper (normalizeCounts(delayed = TRUE)), BPCells and CyteArc:
 # the cost lands in later steps, so a fold change against or of it is meaningless
-lazy_cols <- c("Scanpy dask", "Scanpy dask zarr", "scrapper h5ad", "CyteArc mtx", "CyteArc h5ad")
+lazy_cols <- c("Scanpy dask", "Scanpy dask zarr", "scrapper mtx", "scrapper h5ad", "Seurat BPCells", "CyteArc mtx", "CyteArc h5ad")
 
 speedup_plot <- function(size_key, ref_col, title, subtitle, caption, file, height) {
   d <- dt[size == size_key & status == "ok"]
@@ -304,6 +320,7 @@ speedup_plot <- function(size_key, ref_col, title, subtitle, caption, file, heig
   fc[, lazy := step == "normalise" & (column %in% lazy_cols | ref_col %in% lazy_cols)]
   fc[lazy == TRUE, fold := NA_real_]
   fc[, step := factor(step, levels = c(step_order, "total (no tSNE)"))]
+  fc[, family := factor(sub(" .*", "", column), levels = names(family_cols))]
   fc[, column := factor(column, levels = rev(column_order))]
   fc[, lab := fcase(
     lazy, "lazy",
@@ -316,7 +333,7 @@ speedup_plot <- function(size_key, ref_col, title, subtitle, caption, file, heig
   p <- ggplot(fc, aes(step, column)) +
     geom_tile(aes(fill = pmax(pmin(log2(fold), lim), -lim)), colour = surface, linewidth = 0.8) +
     geom_text(
-      aes(label = lab, colour = is.na(fold) | log2(fold) < -2 | log2(fold) > 2.7),
+      aes(label = lab, colour = !is.na(fold) & (log2(fold) < -2 | log2(fold) > 2.7)),
       size = 3.6, show.legend = FALSE
     ) +
     scale_colour_manual(values = c(`FALSE` = ink, `TRUE` = "#ffffff")) +
@@ -329,10 +346,17 @@ speedup_plot <- function(size_key, ref_col, title, subtitle, caption, file, heig
       labels = c("16x slower", "4x slower", "same", "4x faster", "16x faster"),
       name = NULL
     ) +
+    scale_x_discrete(expand = c(0, 0)) +
+    scale_y_discrete(labels = run_label, expand = c(0, 0)) +
+    facet_grid(family ~ ., scales = "free_y", space = "free_y", switch = "y") +
     labs(title = title, subtitle = subtitle, caption = caption, x = NULL, y = NULL) +
     theme_bench(14) +
     theme(
       panel.grid.major = element_blank(),
+      panel.spacing.y = split_gap,
+      strip.placement = "outside",
+      strip.text.y.left = element_text(angle = 0, hjust = 1),
+      strip.clip = "off",
       axis.text.x = element_text(angle = 35, hjust = 1),
       legend.key.width = unit(2.2, "cm")
     )
@@ -344,9 +368,9 @@ speedup_plot <- function(size_key, ref_col, title, subtitle, caption, file, heig
 speedup_plot(
   "parse_500k", "Scanpy h5ad",
   title = "Speed-up per step against in-memory Scanpy (h5ad), 500k",
-  subtitle = "The largest size in-memory Scanpy survives. Only runs that completed at 500k.",
+  subtitle = "The largest size in-memory Scanpy finishes without hitting the 24 GB cap. Only runs that got through DGE.",
   caption = paste(
-    "bixverse-py normalises during load.",
+    "bixverse-py normalises during load, omicverse in its hvg step. lazy: normalisation is deferred and its cost lands in later steps.",
     "DGE: brisc ranks by detection rate and omicverse by COSG score, with no test; the rest run Wilcoxon or AUC.",
     "tsne_quick (qdtsne) and cluster_fast (Leiden on k-means centroids) are not shown and not in the total.",
     sep = "\n"
@@ -358,9 +382,9 @@ speedup_plot(
 speedup_plot(
   "parse_full", "Scanpy dask zarr",
   title = "Speed-up per step against Scanpy with Dask on Zarr, full data set",
-  subtitle = "In-memory Scanpy from mtx and Zarr dies at load, Dask from h5ad times out in DGE. Only runs that completed.",
+  subtitle = "In-memory Scanpy from mtx and Zarr dies at load, Dask from h5ad times out in DGE. Only runs that got through DGE.",
   caption = paste(
-    "bixverse-py normalises during load; Dask defers normalisation, so the normalise column carries no fold change.",
+    "bixverse-py normalises during load, omicverse in its hvg step; Dask defers normalisation, so the normalise column carries no fold change.",
     "DGE: brisc ranks by detection rate and omicverse by COSG score, with no test; the rest run Wilcoxon or AUC.",
     sep = "\n"
   ),
@@ -456,7 +480,7 @@ fig5 <- ggplot(fc, aes(step, column)) +
     caption = paste(
       "(CPU): the same CPU code in every row, so these tiles show run-to-run noise. Default tSNE runs the Barnes-Hut optimiser on the CPU.",
       "Peak footprint: GPU over CPU peak (macOS /usr/bin/time -l, whole run), coloured red when the GPU row needs more.",
-      "(qd) steps tsne_quick and cluster_fast are not in the total. M1 Max, 8 threads, Python 3.12.",
+      "cluster_fast and the tSNE steps are not in the total. M1 Max, 8 threads, Python 3.12.",
       sep = "\n"
     ),
     x = NULL, y = NULL

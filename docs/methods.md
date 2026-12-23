@@ -246,7 +246,7 @@ scrapper's batch correction via `block =` plus MNN, Seurat's sketching.
    graph, Seurat and bixverse a Jaccard sNN pruned at 1/15 and 1/16, scrapper a rank-weighted sNN
    without pruning, brisc an sNN that keeps pairs sharing at least 3
    neighbours. brisc's default minimum cluster size is 5, so tiny fragments
-   survive: at 1M it reports 76 clusters, of which 65 hold 393 cells between
+   survive: at 1M it reports 31 clusters, of which 19 hold 114 cells between
    them. omicverse's default Leiden is a C++ port of brisc's, not leidenalg.
    - `cluster_fast (qd)`: k-means on the Harmony embedding down to
      4 x sqrt(n) centroids, a graph over the centroids (k = 15), Leiden at
@@ -254,7 +254,7 @@ scrapper's batch correction via `block =` plus MNN, Seurat's sketching.
      centroid's label. The step time covers k-means and both Leiden runs.
      sqrt(n), the IVF and bluster `TwoStepParam` default, left the rare group
      merged with three neighbours at 100k (rare F1 0.09); 4 x sqrt(n) separates
-     it (0.27 against 0.26 for plain Leiden on bixverse). Coarsening still trades resolution for speed:
+     it (0.29 against 0.25 for plain Leiden on bixverse-py). Coarsening still trades resolution for speed:
      a group needs a few centroids of its own to survive. bixverse
      `fast_cluster_sc` (`fast_cluster_gpu_sc` on the GPU and MLX rows, k-means
      on the device); the centroid graph and k-means settings are each
@@ -379,7 +379,7 @@ the same code. Purity and batch mixing are the stable scores.
   The h5ad readers inflate chunk by chunk. How much either costs is not
   measured yet.
 - **Peak memory includes tSNE.** It is the whole-run peak.
-- **Docker on macOS runs in a VM.** bixverse-py from mtx runs 1.08x to 1.16x
+- **Docker on macOS runs in a VM.** bixverse-py from mtx runs 1.09x to 1.17x
   faster natively without tSNE (43 against 37 s at 1M). The other frameworks likely pay a similar VM
   tax; only bixverse was run both ways. On a Linux host it should be smaller;
   not measured.
@@ -406,7 +406,7 @@ the same code. Purity and batch mixing are the stable scores.
   it the step writes a gene-major copy of the data (7.7 GB on the full PBMC
   data). The split between transpose and marker test is not timed.
 - **brisc's DGE is not a test.** It ranks by detection rate and fold change
-  in detection rate with no test at all, so its 0.0 to 0.3 s DGE step does
+  in detection rate with no test at all, so its 0.0 to 0.2 s DGE step does
   not compare with the others, and it ranks detectable markers poorly
   (R-precision 0.29 to 0.34 against 0.63 to 0.94 for the rest). Marked * in
   the step heatmaps.
@@ -414,7 +414,7 @@ the same code. Purity and batch mixing are the stable scores.
   at 100k and 1,123 s at 500k on the simulation, against 9 and 20 s in
   memory, and times out in DGE on the full PBMC data. From Zarr it takes 86
   and 313 s.
-- **omicverse's markers are not a test either.** Its 0.2 to 3.5 s DGE step is
+- **omicverse's markers are not a test either.** Its 0.2 to 6.8 s DGE step is
   a COSG score and does not compare with the Wilcoxon rows. Marked * in the
   step heatmaps.
 - **omicverse's disk row needs a workaround.** Its disk tutorial subsets to the
@@ -434,7 +434,7 @@ the same code. Purity and batch mixing are the stable scores.
   from 500k up omicverse refuses (it estimates 24 to 87 GB), so those runs exit
   with an error after DGE. That is what a standard caller gets, and it is left
   in.
-- **omicverse's Harmony is single-threaded NumPy on the CPU.** It takes 70%
+- **omicverse's Harmony is single-threaded NumPy on the CPU.** It takes 64%
   to 76% of the disk row's time without tSNE. Its faster CUDA and MLX paths
   need a GPU that Docker does not give it. This works against omicverse.
 - **The gzip h5ads count against omicverse's disk row.** It streams X from the
@@ -442,13 +442,15 @@ the same code. Purity and batch mixing are the stable scores.
   each pass. How much is not measured.
 - **omicverse's clustering varies between runs.** At 100k the disk row gave 13
   clusters in one run and 15 in another. Its ARI is lower than Scanpy's (0.70
-  against 0.96 at 100k) at similar Harmony purity; the cause is not checked.
-- **`cluster_fast` on the CPU does not beat the Leiden it replaces.**
-  bixverse-py 1.6 against 1.5 s at 500k and 4.2 against 3.3 s at 1M; scrapper 194 against 94 s. It is
+  against 0.97 at 100k) at similar Harmony purity; the cause is not checked.
+- **`cluster_fast` on the CPU barely beats the Leiden it replaces, if at all.**
+  bixverse-py takes 0.3 against 0.4 s at 100k, 1.6 s for both at 500k and 4.2
+  against 3.3 s at 1M on the simulation, and 1.1 against 1.4 s at 500k on PBMC;
+  scrapper 192 against 91 s at 500k on the simulation. It is
   in the tables as an option, not in the totals.
-- **scrapper survives 500k on swap.** Both scrapper rows reach the 24 GB cap
-  at 500k (PBMC and simulation) and finish by swapping, so their 500k times
-  include swap traffic. In the earlier run on the plain `DGE.mtx` the PBMC
+- **scrapper survives 500k on swap.** Both scrapper rows on the simulation and the
+  mtx row on PBMC reach the 24 GB cap at 500k and finish by swapping, so those
+  times include swap traffic. The PBMC h5ad row peaks at 21.6 GB without swap. In the earlier run on the plain `DGE.mtx` the PBMC
   500k mtx row died at load; whether the gzip read is what saves it now is
   not tested.
 - **No scrapper HDF5 row.** scrapper on an `HDF5Array::H5ADMatrix` ran in
@@ -485,7 +487,7 @@ the same code. Purity and batch mixing are the stable scores.
   (with `project.dim = TRUE`); Scanpy, scrapper, bixverse, CyteArc and brisc
   their own; omicverse a bundled port of an older harmonypy.
 - **Per-step times of the lazy rows shift work between steps.** Scanpy Dask,
-  BPCells, CyteArc and omicverse defer computation, so a step can pay for work
+  BPCells, scrapper, CyteArc and omicverse defer computation, so a step can pay for work
   queued earlier. Compare their totals, not single steps.
 - **brisc runs on OpenBLAS.** MKL is x86-only and Accelerate macOS-only, so
   linux/arm64 gets OpenBLAS, which brisc's docs call slower. This works
