@@ -49,6 +49,10 @@ dt[, family := sub(" .*", "", column)]
 dt[, column := factor(column, levels = column_order)]
 dt[, step := factor(step, levels = step_order)]
 
+# heatmaps are split by framework, so the tile labels drop the family name
+run_label <- function(x) sub("^\\S+ ", "", x)
+split_gap <- unit(0.3, "cm")
+
 theme_bench <- function(base_size = 10) {
   theme_minimal(base_size = base_size) +
     theme(
@@ -219,6 +223,7 @@ step_heatmap <- function(labels, title, file, height, width = 13, base_size = 10
   d <- d[, if (any(!is.na(value))) .SD, by = .(size, step)]
   d[, size_label := factor(labels[size], levels = labels)]
   d[, column := factor(column, levels = column_order)]
+  d[, family := factor(family, levels = names(family_cols))]
   d[, step := factor(step, levels = rev(c(step_order, tot_name)))]
   d[, light := is.na(scaled) | (scaled > 0.2 & scaled < 0.6)]
 
@@ -232,7 +237,9 @@ step_heatmap <- function(labels, title, file, height, width = 13, base_size = 10
       name = if (metric == "time") "against the fastest" else "against the leanest"
     ) +
     scale_colour_manual(values = c(`FALSE` = "#ffffff", `TRUE` = ink)) +
-    facet_wrap(~size_label, ncol = 1, scales = "free_x") +
+    scale_x_discrete(labels = run_label, expand = c(0, 0)) +
+    scale_y_discrete(expand = c(0, 0)) +
+    facet_grid(size_label ~ family, scales = "free", space = "free", axes = "all_x") +
     labs(
       title = title,
       subtitle = if (metric == "time") {
@@ -248,8 +255,12 @@ step_heatmap <- function(labels, title, file, height, width = 13, base_size = 10
         "Grey: n/a (step not in that framework), OOM or TIMEOUT where the run died, - not reached.",
         "DGE*: brisc ranks by detection rate and omicverse by COSG score, with no test; the rest run Wilcoxon or AUC.",
         "Docker runs only; the native bixverse runs are in their own table.",
-        "bixverse-py and scbix build their tSNE kNN with kmknn. (qd) steps are not in the total.",
-        if (metric == "memory") "Steps under ~1 s read the sample nearest their midpoint." else NULL,
+        "bixverse-py and scbix build their tSNE kNN with kmknn.",
+        if (metric == "memory") {
+          "Steps under ~1 s read the sample nearest their midpoint."
+        } else {
+          "cluster_fast and the tSNE steps are not in the total."
+        },
         sep = "\n"
       ),
       x = NULL, y = NULL
@@ -257,11 +268,16 @@ step_heatmap <- function(labels, title, file, height, width = 13, base_size = 10
     theme_bench(base_size) +
     theme(
       panel.grid.major = element_blank(),
+      panel.spacing.x = split_gap,
+      panel.spacing.y = unit(0.6, "cm"),
       axis.text.x = element_text(angle = 35, hjust = 1),
+      strip.text.x = element_text(hjust = 0.5),
+      strip.text.y = element_text(hjust = 0.5),
+      strip.clip = "off",
       legend.key.width = unit(1.6, "cm")
     )
   # the size is in the title already
-  if (length(labels) == 1) p <- p + theme(strip.text = element_blank())
+  if (length(labels) == 1) p <- p + theme(strip.text.y = element_blank())
 
   ggsave(file.path(fig_dir, paste0(file, ".png")), p, width = width, height = height, dpi = 300, bg = surface)
   ggsave(file.path(fig_dir, paste0(file, ".pdf")), p, width = width, height = height, bg = surface)
@@ -304,6 +320,7 @@ speedup_plot <- function(size_key, ref_col, title, subtitle, caption, file, heig
   fc[, lazy := step == "normalise" & (column %in% lazy_cols | ref_col %in% lazy_cols)]
   fc[lazy == TRUE, fold := NA_real_]
   fc[, step := factor(step, levels = c(step_order, "total (no tSNE)"))]
+  fc[, family := factor(sub(" .*", "", column), levels = names(family_cols))]
   fc[, column := factor(column, levels = rev(column_order))]
   fc[, lab := fcase(
     lazy, "lazy",
@@ -316,7 +333,7 @@ speedup_plot <- function(size_key, ref_col, title, subtitle, caption, file, heig
   p <- ggplot(fc, aes(step, column)) +
     geom_tile(aes(fill = pmax(pmin(log2(fold), lim), -lim)), colour = surface, linewidth = 0.8) +
     geom_text(
-      aes(label = lab, colour = is.na(fold) | log2(fold) < -2 | log2(fold) > 2.7),
+      aes(label = lab, colour = !is.na(fold) & (log2(fold) < -2 | log2(fold) > 2.7)),
       size = 3.6, show.legend = FALSE
     ) +
     scale_colour_manual(values = c(`FALSE` = ink, `TRUE` = "#ffffff")) +
@@ -329,10 +346,17 @@ speedup_plot <- function(size_key, ref_col, title, subtitle, caption, file, heig
       labels = c("16x slower", "4x slower", "same", "4x faster", "16x faster"),
       name = NULL
     ) +
+    scale_x_discrete(expand = c(0, 0)) +
+    scale_y_discrete(labels = run_label, expand = c(0, 0)) +
+    facet_grid(family ~ ., scales = "free_y", space = "free_y", switch = "y") +
     labs(title = title, subtitle = subtitle, caption = caption, x = NULL, y = NULL) +
     theme_bench(14) +
     theme(
       panel.grid.major = element_blank(),
+      panel.spacing.y = split_gap,
+      strip.placement = "outside",
+      strip.text.y.left = element_text(angle = 0, hjust = 1),
+      strip.clip = "off",
       axis.text.x = element_text(angle = 35, hjust = 1),
       legend.key.width = unit(2.2, "cm")
     )

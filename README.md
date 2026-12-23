@@ -50,6 +50,11 @@ MLX) need Metal, so they run natively and sit in
 [their own tables](docs/results_1m.md#native-runs-cpu-against-gpu), against
 the same CPU pipeline run natively.
 
+[![Wall time per step on the 1M simulation, split by framework, coloured against the fastest run per step](docs/figures/steps_heatmap_splat_1m.png)](docs/figures/steps_heatmap_splat_1m.png)
+
+Seconds per step at 1M cells, every input format. Other sizes, peak memory and
+the real data are in [results](docs/results_1m.md).
+
 - **bixverse-py and brisc are in a league of their own.** Level with each
   other, 9x to 21x faster than in-memory Scanpy at a third of its memory from
   500k. brisc is in memory and loads faster; bixverse-py is out of core, wins
