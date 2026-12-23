@@ -135,7 +135,7 @@ scaling_bars <- function(labels, title, file) {
       subtitle = "Under a 24 GB, 8 core cap. One repeat per run; a run that died shows where.",
       caption = paste(
         "Docker runs only; the native bixverse runs (CPU, wgpu, MLX) are in their own table in docs/results_1m.md.",
-        "DGE: brisc runs a detection-rate ranking and omicverse a COSG score, neither a test. A run that timed out in tSNE keeps its time without tSNE.",
+        "DGE: brisc runs a detection-rate ranking and omicverse a COSG score, neither a test. A run that timed out or failed in tSNE keeps its time without tSNE.",
         sep = "\n"
       ),
       theme = theme_bench(14)
@@ -252,7 +252,7 @@ step_heatmap <- function(labels, title, file, height, width = 13, base_size = 10
         )
       },
       caption = paste(
-        "Grey: n/a (step not in that framework), OOM or TIMEOUT where the run died, - not reached.",
+        "Grey: n/a (step not in that framework), OOM, TIMEOUT or error where the run died, - not reached.",
         "DGE*: brisc ranks by detection rate and omicverse by COSG score, with no test; the rest run Wilcoxon or AUC.",
         "Docker runs only; the native bixverse runs are in their own table.",
         "bixverse-py and scbix build their tSNE kNN with kmknn.",
@@ -305,9 +305,9 @@ for (m in names(metric_title)) {
 
 #### figure 3: speed-up per step against a Scanpy reference ------------------
 
-# normalisation is deferred in Dask, scrapper (normalizeCounts(delayed = TRUE)) and CyteArc:
+# normalisation is deferred in Dask, scrapper (normalizeCounts(delayed = TRUE)), BPCells and CyteArc:
 # the cost lands in later steps, so a fold change against or of it is meaningless
-lazy_cols <- c("Scanpy dask", "Scanpy dask zarr", "scrapper h5ad", "CyteArc mtx", "CyteArc h5ad")
+lazy_cols <- c("Scanpy dask", "Scanpy dask zarr", "scrapper mtx", "scrapper h5ad", "Seurat BPCells", "CyteArc mtx", "CyteArc h5ad")
 
 speedup_plot <- function(size_key, ref_col, title, subtitle, caption, file, height) {
   d <- dt[size == size_key & status == "ok"]
@@ -368,9 +368,9 @@ speedup_plot <- function(size_key, ref_col, title, subtitle, caption, file, heig
 speedup_plot(
   "parse_500k", "Scanpy h5ad",
   title = "Speed-up per step against in-memory Scanpy (h5ad), 500k",
-  subtitle = "The largest size in-memory Scanpy survives. Only runs that completed at 500k.",
+  subtitle = "The largest size in-memory Scanpy finishes without hitting the 24 GB cap. Only runs that got through DGE.",
   caption = paste(
-    "bixverse-py normalises during load.",
+    "bixverse-py normalises during load, omicverse in its hvg step. lazy: normalisation is deferred and its cost lands in later steps.",
     "DGE: brisc ranks by detection rate and omicverse by COSG score, with no test; the rest run Wilcoxon or AUC.",
     "tsne_quick (qdtsne) and cluster_fast (Leiden on k-means centroids) are not shown and not in the total.",
     sep = "\n"
@@ -382,9 +382,9 @@ speedup_plot(
 speedup_plot(
   "parse_full", "Scanpy dask zarr",
   title = "Speed-up per step against Scanpy with Dask on Zarr, full data set",
-  subtitle = "In-memory Scanpy from mtx and Zarr dies at load, Dask from h5ad times out in DGE. Only runs that completed.",
+  subtitle = "In-memory Scanpy from mtx and Zarr dies at load, Dask from h5ad times out in DGE. Only runs that got through DGE.",
   caption = paste(
-    "bixverse-py normalises during load; Dask defers normalisation, so the normalise column carries no fold change.",
+    "bixverse-py normalises during load, omicverse in its hvg step; Dask defers normalisation, so the normalise column carries no fold change.",
     "DGE: brisc ranks by detection rate and omicverse by COSG score, with no test; the rest run Wilcoxon or AUC.",
     sep = "\n"
   ),
@@ -480,7 +480,7 @@ fig5 <- ggplot(fc, aes(step, column)) +
     caption = paste(
       "(CPU): the same CPU code in every row, so these tiles show run-to-run noise. Default tSNE runs the Barnes-Hut optimiser on the CPU.",
       "Peak footprint: GPU over CPU peak (macOS /usr/bin/time -l, whole run), coloured red when the GPU row needs more.",
-      "(qd) steps tsne_quick and cluster_fast are not in the total. M1 Max, 8 threads, Python 3.12.",
+      "cluster_fast and the tSNE steps are not in the total. M1 Max, 8 threads, Python 3.12.",
       sep = "\n"
     ),
     x = NULL, y = NULL

@@ -1,7 +1,8 @@
 # Results: up to 1M cells
 
 Seconds per step, one repeat each. **OOM** marks the step where the container
-was killed; **TIMEOUT** where no step finished for 45 min. Peak GB is cgroup
+was killed; **TIMEOUT** where no step finished for 45 min; **error 1** where
+omicverse disk refuses its tSNE ([methods](methods.md#caveats)). Peak GB is cgroup
 anon plus shared memory over the whole run, tSNE included. On-disk store GB is
 what a run leaves in its scratch volume. Everything above the
 [native runs](#native-runs-cpu-against-gpu) ran in Docker (8 cores, 24 GB);
@@ -184,20 +185,19 @@ row. Definitions in [methods](methods.md#quality-scores).
 - **bixverse-py and brisc are in a league of their own.** From h5ad without
   tSNE: bixverse-py 5, 19 and 39 s, brisc 4, 18 and 39 s. Next come
   Scanpy + scbix (41, 97 and 182 s), Scanpy (105, 214 and 362 s, h5ad) and
-  scrapper (80 and 428 s, OOM at 1M). bixverse-py is 9x to 21x faster than
-  in-memory Scanpy, at a third of its memory at 500k and 1M (4.3 against
+  scrapper (80 and 428 s, OOM at 1M). bixverse-py is 9x to 23x faster than in-memory Scanpy, at a third of its memory at 500k and 1M (4.3 against
   12.8 GB, 7.9 against 23.9 GB).
 - **brisc gets there in memory, bixverse-py out of core.** Their totals are
   level; how they get there differs. brisc loads in 4.5 s at 500k against
   6.8 s and its Leiden and DGE take under a second (its DGE is no test).
-  bixverse-py wins PCA and the kNN (3.2 against 6.3 s at 500k, 7.3 against
+  bixverse-py wins PCA from 500k and the kNN (3.2 against 6.3 s at 500k, 7.3 against
   14.8 s at 1M) and peaks lower at 1M (7.9 against 16.2 GB).
 - **scbix takes Scanpy's slow steps out.** Same Scanpy pipeline, four steps
   swapped: kNN 65 to 21 s, UMAP 13 to 0.7 s, DGE 8.7 to 0.5 s and Barnes-Hut
   tSNE 143 to 38 s at 100k. The total with tSNE drops from 284 to 88 s at
   100k and from 1,579 to 425 s at 500k, and scbix finishes 1M where Scanpy
   times out in tSNE. Scanpy's load, QC, PCA and Leiden stay, so it stays
-  2x to 5x behind bixverse-py without tSNE.
+  5x to 9x behind bixverse-py without tSNE.
 - **At 1M the in-memory heavyweights run out of road.** scrapper and Seurat
   standard OOM at load (Seurat already in PCA at 500k), omicverse in memory
   OOMs in HVG. Scanpy from h5ad and Zarr and Scanpy + scbix reach the 24 GB
@@ -208,9 +208,10 @@ row. Definitions in [methods](methods.md#quality-scores).
   established frameworks: Harmony purity 0.969 to 0.971 (others 0.946 to
   0.975), DGE R-precision on the shared genes 0.973 to 0.975, level with
   Scanpy and Seurat. brisc keeps the most of the rare group (rare purity 0.36
-  to 0.41 against 0.26 to 0.30) but its DGE ranks detectable markers poorly
+  to 0.41 against 0.26 to 0.30 for bixverse-py and 0.13 to 0.31 for the rest) but its DGE ranks detectable markers poorly
   (0.29 to 0.34 against 0.63 to 0.94), since it is not a test. Scanpy +
-  scbix scores like Scanpy.
+  scbix scores like Scanpy, bar one Leiden cluster fewer at 100k (rare F1 0.15
+  against 0.24).
 - **Cluster counts move, and ARI with them.** bixverse-py finds 11 clusters
   at 100k (ARI 0.98) and 12 from 500k (0.87). brisc's sNN fragments into 31
   clusters at 1M (ARI 0.87). The Scanpy rows find 10 or 11 (0.95 to
@@ -221,7 +222,8 @@ row. Definitions in [methods](methods.md#quality-scores).
   BPCells and 264 to 2,125 s for Scanpy dask's Wilcoxon (86 to 472 s from
   Zarr). brisc's 0.0 to
   0.2 s is no test.
-- **tSNE: bixverse-py and scbix are about 5x faster than Scanpy.** Barnes-Hut
+- **tSNE: bixverse-py and scbix are 4x to 6x faster than Scanpy on Barnes-Hut,
+  2x to 4x on FFT.** Barnes-Hut
   at 500k: 224 to 256 s against 1,213 to 1,288 s for the Scanpy rows and
   1,282 s for BPCells. FFT: 49 to 72 s against 149 to 162 s. Both build their
   kNN with kmknn, an exact search, at every size.
@@ -342,8 +344,9 @@ MT cut is <= 5% where the others use < 5%.
   gene-major included. CyteArc converts up front (136 s from h5ad, 519 s from
   mtx), then spends 584 s in UMAP and 237 s in Harmony. omicverse disk spends
   746 s in Harmony.
-- **scrapper survives 500k on swap.** The mtx row reaches the cap and
-  finishes in 523 s without tSNE; the h5ad row peaks at 21.6 GB.
+- **scrapper survives 500k from mtx on swap.** The mtx row reaches the cap and
+  finishes in 523 s without tSNE; the h5ad row peaks at 21.6 GB
+  without swapping.
 
 ## Warm start
 
@@ -475,7 +478,6 @@ Seconds without tSNE and peak footprint:
 - **FFT tSNE is 3x to 4x faster on the GPU** (splat 1M: 105 s against 26 s).
   The default Barnes-Hut optimiser runs on the CPU in every row, so it barely
   moves (splat 1M: 481 s native CPU, 439 to 504 s on the GPU rows).
-- **The GPU rows need more memory.** Peak footprint up to 1.6x the native
-  CPU's (splat 1M: 8.8 GB against 14.3 and 13.0 GB). Not split by step.
-- **Docker costs bixverse-py little.** The same CPU pipeline runs 1.08x to
-  1.16x faster natively without tSNE (splat 1M from mtx: 37 s against 43 s).
+- **The GPU rows need more memory.** Peak footprint up to 1.7x the native
+  CPU's (2.9 against 1.7 GB at 100k; splat 1M: 8.8 GB against 14.3 and 13.0 GB). Not split by step.
+- **Docker costs bixverse-py little.** The same CPU pipeline runs 1.09x to 1.17x faster natively without tSNE (splat 1M from mtx: 37 s against 43 s).
