@@ -31,6 +31,9 @@ def main():
     TRUTH = (data / "cells_truth.tsv.gz").exists()
     DGE_COL = "Group" if TRUTH else os.environ.get("DGE_COL", "sample")
     BATCH_COL = os.environ.get("BATCH_COL", "sample")
+    # Parse 10M: each of DGE_CASES against DGE_REF instead of one-vs-rest
+    DGE_CASES = [c for c in os.environ.get("DGE_CASES", "").split(",") if c]
+    DGE_REF = os.environ.get("DGE_REF", "")
     store = str(scratch / "cytearc.zarr")
 
     with step("load"):
@@ -87,7 +90,15 @@ def main():
 
     with step("dge"):
         groups = ds.snapshot_cluster_labels(DGE_COL, cell_selection=cells)
-        markers = ds.markers.search(groups, features=genes)
+        if DGE_CASES:
+            # no reference group in search: one call per contrast on its two groups
+            contrasts = {}
+            for c in DGE_CASES:
+                pair = ds.select_cells(groups, include=[DGE_REF, c])
+                labels = ds.snapshot_cluster_labels(groups, cell_selection=pair)
+                contrasts[c] = ds.markers.search(labels, features=genes)
+        else:
+            markers = ds.markers.search(groups, features=genes)
 
     # last, as the slowest step: a timeout then only loses UMAP
     with step("umap"):
@@ -99,6 +110,12 @@ def main():
 
     ids = ds.cells.fetch_all("ids")[values(cells).astype(bool)]
     pd.DataFrame({"leiden": values(leiden)}, index=pd.Index(ids, name="cell_id")).to_csv(out / "clusters.csv")
+    for c in DGE_CASES:
+        table = ds.markers.load(marker=contrasts[c], min_frac_exp=None, min_auc=None, max_p_adj=None)
+        table = table[table["group_id"] == c]
+        table.assign(score=table["auc"] - 0.5).rename(columns={"feature_name": "gene"}).to_csv(
+            out / f"dge_{c}.csv", index=False
+        )
     if TRUTH:
         table = ds.markers.load(marker=markers, min_frac_exp=None, min_auc=None, max_p_adj=None)
         # AUC centred at 0, as for scrapper: signed, higher = more up

@@ -56,9 +56,8 @@ if __name__ == "__main__":
         )
         ad.io.write_elem(g, "obs", obs)
         ad.io.write_elem(g, "var", var)
-    pd.DataFrame(
-        {"bc_wells": obs.index, "donor": obs["donor"].values, "cell_type": obs["cell_type"].values}
-    ).to_csv(d / "cell_metadata.csv", index=False)
+    cols = ["donor", "cytokine", "cell_type"]
+    obs[cols].rename_axis("bc_wells").reset_index().to_csv(d / "cell_metadata.csv", index=False)
     pd.DataFrame({"gene_id": var.index, "gene_name": var.index}).to_csv(d / "all_genes.csv", index=False)
 
     with ProcessPoolExecutor(3) as ex:

@@ -39,24 +39,42 @@ step("umap", {
 })
 
 step("dge", {
-  Idents(obj) <- dge_col
+  # only the cells of the contrasts, so BPCells transposes those alone
+  de <- if (length(dge_cases)) {
+    subset(obj, cells = colnames(obj)[obj[[dge_col, drop = TRUE]] %in% c(dge_ref, dge_cases)])
+  } else {
+    obj
+  }
+  Idents(de) <- dge_col
   # On BPCells, FindAllMarkers skips presto and runs BPCells::marker_features
   # per group, which needs gene-major storage and otherwise transposes the whole
   # matrix on every call. Transpose the data layer once, as its warning advises;
   # the cost stays in this step.
   if (exists("on_bpcells")) {
-    LayerData(obj, layer = "data") <- BPCells::transpose_storage_order(
-      LayerData(obj, layer = "data"),
+    LayerData(de, layer = "data") <- BPCells::transpose_storage_order(
+      LayerData(de, layer = "data"),
       outdir = file.path(scratch, "data_gene_major"),
       tmpdir = scratch
     )
   }
-  markers <- as.data.table(FindAllMarkers(obj, verbose = FALSE))
+  if (length(dge_cases)) {
+    contrasts <- lapply(setNames(dge_cases, dge_cases), function(ct) {
+      as.data.table(FindMarkers(de, ident.1 = ct, ident.2 = dge_ref, verbose = FALSE), keep.rownames = "gene")
+    })
+  } else {
+    markers <- as.data.table(FindAllMarkers(de, verbose = FALSE))
+  }
 })
 
 # all score.py inputs before the tSNE steps, so a tSNE timeout only loses its rows
 clusters <- data.table(cell_id = colnames(obj), cluster = obj$seurat_clusters)
 fwrite(clusters, file.path(out, "clusters.csv"))
+for (ct in dge_cases) {
+  fwrite(
+    contrasts[[ct]][, score := sign(avg_log2FC) * -log10(pmax(p_val, 1e-300))],
+    file.path(out, sprintf("dge_%s.csv", ct))
+  )
+}
 emb <- function(r) Embeddings(obj, reduction = r)
 if (truth) {
   write_truth_outputs(

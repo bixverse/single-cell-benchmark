@@ -49,6 +49,9 @@ if SCBIX:
 TRUTH = (data / "cells_truth.tsv.gz").exists()
 DGE_COL = "Group" if TRUTH else os.environ.get("DGE_COL", "sample")
 BATCH_COL = os.environ.get("BATCH_COL", "sample")
+# Parse 10M: each of DGE_CASES against DGE_REF instead of one-vs-rest
+DGE_CASES = [c for c in os.environ.get("DGE_CASES", "").split(",") if c]
+DGE_REF = os.environ.get("DGE_REF", "")
 
 with step("load"):
     if INPUT == "h5ad":
@@ -148,7 +151,12 @@ with step("umap"):
 dge_method = os.environ.get("DGE_METHOD")
 with step("dge"):
     kw = {"method": dge_method} if dge_method else {}
-    if SCBIX:
+    if DGE_CASES:
+        sub = adata[adata.obs[DGE_COL].isin([DGE_REF, *DGE_CASES]).values].copy()
+        sc.tl.rank_genes_groups(
+            sub, f"obs.{DGE_COL}", groups=DGE_CASES, reference=DGE_REF, n_genes=sub.n_vars, **kw
+        )
+    elif SCBIX:
         sb.tl.rank_genes_groups(adata, DGE_COL, n_genes=adata.n_vars)
     else:
         sc.tl.rank_genes_groups(adata, f"obs.{DGE_COL}", n_genes=adata.n_vars, **kw)
@@ -162,6 +170,9 @@ def write_emb(name, key):
 
 # all score.py inputs before the tSNE steps, so a tSNE timeout only loses its rows
 adata.obs[["leiden"]].to_csv(out / "clusters.csv")
+for c in DGE_CASES:
+    df = sc.get.rank_genes_groups_df(sub, group=c)
+    df.rename(columns={"names": "gene", "scores": "score"}).to_csv(out / f"dge_{c}.csv", index=False)
 if TRUTH:
     df = sc.get.rank_genes_groups_df(adata, group=None)
     df.rename(columns={"names": "gene", "scores": "score"})[["group", "gene", "score"]].to_csv(

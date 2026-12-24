@@ -29,6 +29,9 @@ mt_ids <- genes[grepl("^MT-", gene_name), gene_id]
 truth <- file.exists(file.path(data, "cells_truth.tsv.gz"))
 dge_col <- if (truth) "Group" else Sys.getenv("DGE_COL", "sample")
 batch_col <- Sys.getenv("BATCH_COL", "sample")
+# Parse 10M: each of dge_cases against dge_ref instead of one-vs-rest
+dge_cases <- strsplit(Sys.getenv("DGE_CASES"), ",")[[1]]
+dge_ref <- Sys.getenv("DGE_REF")
 
 # embs: named list of cells x dims matrices with cell ids as rownames;
 # markers: data.table(group, gene, score), score signed, higher = more up

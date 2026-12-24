@@ -21,9 +21,12 @@ warm="${WARM:-0}"; suffix=""; [ "$warm" = 1 ] && suffix="_warm"
 out="$root/results/$dataset/$tool${suffix}${TAG:+_$TAG}"
 rm -rf "$out"; mkdir -p "$out"
 
-# Parse 10M: Harmony on donor, markers on cell_type, no tSNE
-batch_col=sample; dge_col=sample; tsne=1
-case "$dataset" in parse_10m*) batch_col=donor; dge_col=cell_type; tsne=0 ;; esac
+# Parse 10M: Harmony on donor, five cytokines each against PBS, no tSNE
+batch_col=sample; dge_col=sample; dge_cases=""; dge_ref=""; tsne=1
+case "$dataset" in parse_10m*)
+  batch_col=donor; dge_col=cytokine; dge_ref=PBS; tsne=0
+  dge_cases=IFN-gamma,IFN-beta,TNF-alpha,IL-4,IL-2 ;;
+esac
 
 net=bridge
 case "$tool" in
@@ -100,7 +103,7 @@ status=0
 # /dev/shm at the memory cap, not Docker's 64 MB: brisc reads h5ads into Python
 # shared memory, which falls back to a file on disk when /dev/shm is too small
 docker run --rm --name scbench-run --network "$net" --cpus=8 --memory="$mem" --memory-swap="$memswap" --shm-size="${SHM:-$mem}" \
-  -e BATCH_COL="$batch_col" -e DGE_COL="$dge_col" -e TSNE="$tsne" -e MARKER_BUDGET="$step_timeout" \
+  -e BATCH_COL="$batch_col" -e DGE_COL="$dge_col" -e DGE_CASES="$dge_cases" -e DGE_REF="$dge_ref" -e TSNE="$tsne" \
   -e LOAD_ONLY="${LOAD_ONLY:-0}" -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8 -e RAYON_NUM_THREADS=8 -e NUMBA_NUM_THREADS=8 -e INPUT="${INPUT:-mtx}" -e CHUNK="${CHUNK:-50000}" -e BIX_CSC_GB="${BIX_CSC_GB:-8}" -e BIX_KNN="${BIX_KNN:-nndescent}" -e BIX_TSNE_KNN="${BIX_TSNE_KNN:-kmknn}" -e DGE_METHOD="${DGE_METHOD:-}" -e SCBIX="$([ "$tool" = scanpy_scbix ] && echo 1 || echo 0)" \
   -v "$data_src:/data:ro" \
   -v "$out:/out" \

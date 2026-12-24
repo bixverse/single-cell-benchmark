@@ -37,8 +37,7 @@ def step(name):
 
 
 TRUTH = (data / "cells_truth.tsv.gz").exists()
-DGE_COL = "Group" if TRUTH else os.environ.get("DGE_COL", "sample")
-BATCH_COL = os.environ.get("BATCH_COL", "sample")
+DGE_COL = "Group" if TRUTH else "sample"
 
 with step("load"):
     adata = ov.read(str(data / "DGE.h5ad"), storage=STORAGE)
@@ -82,7 +81,7 @@ with step("pca"):
     ov.pp.pca(adata, layer="scaled", n_pcs=30)
 
 with step("harmony"):
-    ov.single.batch_correction(adata, batch_key=BATCH_COL, methods="harmony", n_pcs=30)
+    ov.single.batch_correction(adata, batch_key="sample", methods="harmony", n_pcs=30)
 
 with step("knn_snn"):
     ov.pp.neighbors(adata, n_neighbors=15, use_rep="X_pca_harmony")
@@ -129,10 +128,6 @@ if TRUTH:
     pl.DataFrame({"gene": hvg}).write_csv(out / "hvg.csv")
     for name, key in [("pca", "X_pca"), ("harmony", "X_pca_harmony"), ("umap", "X_umap")]:
         write_emb(name, key)
-
-if os.environ.get("TSNE") == "0":
-    print(f"cells after QC: {len(ids)}, clusters: {clusters.n_unique()}")
-    sys.exit(0)
 
 with step("tsne_default"):
     ov.pp.tsne(adata, use_rep="X_pca_harmony", perplexity=30, n_jobs=THREADS)

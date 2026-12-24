@@ -33,6 +33,9 @@ def step(name):
 TRUTH = (data / "cells_truth.tsv.gz").exists()
 DGE_COL = "Group" if TRUTH else os.environ.get("DGE_COL", "sample")
 BATCH_COL = os.environ.get("BATCH_COL", "sample")
+# Parse 10M: each of DGE_CASES against DGE_REF instead of one-vs-rest
+DGE_CASES = [c for c in os.environ.get("DGE_CASES", "").split(",") if c]
+DGE_REF = os.environ.get("DGE_REF", "")
 
 with step("load"):
     # num_threads defaults to os.cpu_count(), the VM's core count, not the cap
@@ -93,12 +96,26 @@ with step("umap"):
     sc = sc.umap(PC_key="harmony")
 
 with step("dge"):
-    markers = sc.find_markers(DGE_COL, all_genes=True)
+    if DGE_CASES:
+        # no reference group in find_markers: one call per contrast on its two groups
+        contrasts = {
+            c: sc.find_markers(
+                DGE_COL,
+                QC_column=pl.col("passed_QC") & pl.col(DGE_COL).cast(pl.String).is_in([DGE_REF, c]),
+                cell_types=c,
+                all_genes=True,
+            )
+            for c in DGE_CASES
+        }
+    else:
+        markers = sc.find_markers(DGE_COL, all_genes=True)
 
 passed = sc.obs["passed_QC"].to_numpy()
 ids = sc.obs[:, 0].filter(sc.obs["passed_QC"]).cast(pl.String).alias("cell_id")
 clusters = sc.obs["cluster"].filter(sc.obs["passed_QC"]).alias("leiden")
 pl.DataFrame([ids, clusters]).write_csv(out / "clusters.csv")
+for c in DGE_CASES:
+    contrasts[c].rename({"fold_change": "score"}).write_csv(out / f"dge_{c}.csv")
 
 if TRUTH:
     # fold change in detection rate is inf for genes detected only in the group,
