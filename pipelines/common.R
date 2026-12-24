@@ -27,7 +27,8 @@ mt_ids <- genes[grepl("^MT-", gene_name), gene_id]
 # Real data: DGE one-vs-rest over samples, a workload that is the same for
 # every tool, unlike their clusters.
 truth <- file.exists(file.path(data, "cells_truth.tsv.gz"))
-dge_col <- if (truth) "Group" else "sample"
+dge_col <- if (truth) "Group" else Sys.getenv("DGE_COL", "sample")
+batch_col <- Sys.getenv("BATCH_COL", "sample")
 
 # embs: named list of cells x dims matrices with cell ids as rownames;
 # markers: data.table(group, gene, score), score signed, higher = more up

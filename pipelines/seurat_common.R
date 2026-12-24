@@ -23,7 +23,7 @@ step("pca", {
 })
 
 step("harmony", {
-  obj <- RunHarmony(obj, group.by.vars = "sample", ncores = threads, verbose = FALSE)
+  obj <- RunHarmony(obj, group.by.vars = batch_col, ncores = threads, verbose = FALSE)
 })
 
 step("knn_snn", {
@@ -64,6 +64,11 @@ if (truth) {
     embs = list(pca = emb("pca"), harmony = emb("harmony"), umap = emb("umap")),
     markers = markers[, .(group = cluster, gene, score = sign(avg_log2FC) * -log10(pmax(p_val, 1e-300)))]
   )
+}
+
+if (Sys.getenv("TSNE") == "0") {
+  message(sprintf("cells after QC: %d, clusters: %d", nrow(clusters), uniqueN(clusters$cluster)))
+  quit(save = "no")
 }
 
 step("tsne_default", {

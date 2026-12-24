@@ -1,6 +1,7 @@
 """bixverse (Python) on the Parse 10M PBMC cytokine data, the 10M plan in
 docs/results_10m.md: Harmony on donor, DGE of a fixed set of cytokines against
-PBS, UMAP, then markers on cell_type under a wall-clock budget (MARKER_BUDGET
+PBS (dge_cytokine, bixverse only), UMAP, then one-vs-rest markers on cell_type
+(dge, the step every framework runs) under a wall-clock budget (MARKER_BUDGET
 seconds, default 2700); past it the process dies and only that row is lost.
 No tSNE at 10M. BACKEND=cpu (default), wgpu or mlx as bixverse_pipeline.py.
 Usage: bixverse_10m.py <data_dir> <out_dir> <scratch_dir>"""
@@ -142,7 +143,7 @@ ids = pl.Series("cell_id", sc.cell_ids(kept).astype(str))
 for col, f in [("leiden", "clusters"), ("leiden_fast", "clusters_fast")]:
     pl.DataFrame([ids, obs[col]]).write_csv(out / f"{f}.csv")
 
-with step("dge"):
+with step("dge_cytokine"):
     cyto = obs["cytokine"].cast(pl.String)
     pbs = obs.filter(cyto == "PBS")["cell_idx"].to_numpy()
     for c in CYTOKINES:
@@ -161,6 +162,6 @@ print(f"cells after QC: {len(ids)}, clusters: {obs['leiden'].n_unique()}, fast c
 
 # SIGALRM without a Python handler terminates the process, even inside Rust
 signal.alarm(MARKER_BUDGET)
-with step("markers_cell_type"):
+with step("dge"):
     markers = bv.de.find_all_markers(sc, "cell_type", verbose=False)
 markers.write_csv(out / "markers_cell_type.csv")

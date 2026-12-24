@@ -21,6 +21,10 @@ warm="${WARM:-0}"; suffix=""; [ "$warm" = 1 ] && suffix="_warm"
 out="$root/results/$dataset/$tool${suffix}${TAG:+_$TAG}"
 rm -rf "$out"; mkdir -p "$out"
 
+# Parse 10M: Harmony on donor, markers on cell_type, no tSNE
+batch_col=sample; dge_col=sample; tsne=1
+case "$dataset" in parse_10m*) batch_col=donor; dge_col=cell_type; tsne=0 ;; esac
+
 net=bridge
 case "$tool" in
   scanpy) image=scbench-py; cmd=(python /bench/pipelines/scanpy_pipeline.py /data /out) ;;
@@ -29,7 +33,7 @@ case "$tool" in
   # omicverse tracks its users on import, so it gets no network at all
   omicverse) image=scbench-omicverse; net=none; cmd=(python /bench/pipelines/omicverse_pipeline.py /data /out) ;;
   bixverse_py)
-    image=scbench-bixverse-py; script=bixverse_pipeline.py; [ "$warm" = 1 ] && script=bixverse_py_warm.py
+    image=scbench-bixverse-py; script=bixverse_pipeline.py; [ "$tsne" = 0 ] && script=bixverse_10m.py; [ "$warm" = 1 ] && script=bixverse_py_warm.py
     cmd=(python "/bench/pipelines/$script" /data /out /scratch) ;;
   cytearc)
     image=scbench-cytearc; script=cytearc_pipeline.py; [ "$warm" = 1 ] && script=cytearc_warm.py
@@ -96,6 +100,7 @@ status=0
 # /dev/shm at the memory cap, not Docker's 64 MB: brisc reads h5ads into Python
 # shared memory, which falls back to a file on disk when /dev/shm is too small
 docker run --rm --name scbench-run --network "$net" --cpus=8 --memory="$mem" --memory-swap="$memswap" --shm-size="${SHM:-$mem}" \
+  -e BATCH_COL="$batch_col" -e DGE_COL="$dge_col" -e TSNE="$tsne" -e MARKER_BUDGET="$step_timeout" \
   -e LOAD_ONLY="${LOAD_ONLY:-0}" -e OMP_NUM_THREADS=8 -e OPENBLAS_NUM_THREADS=8 -e RAYON_NUM_THREADS=8 -e NUMBA_NUM_THREADS=8 -e INPUT="${INPUT:-mtx}" -e CHUNK="${CHUNK:-50000}" -e BIX_CSC_GB="${BIX_CSC_GB:-8}" -e BIX_KNN="${BIX_KNN:-nndescent}" -e BIX_TSNE_KNN="${BIX_TSNE_KNN:-kmknn}" -e DGE_METHOD="${DGE_METHOD:-}" -e SCBIX="$([ "$tool" = scanpy_scbix ] && echo 1 || echo 0)" \
   -v "$data_src:/data:ro" \
   -v "$out:/out" \

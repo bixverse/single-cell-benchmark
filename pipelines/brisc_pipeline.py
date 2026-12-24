@@ -31,7 +31,8 @@ def step(name):
 
 
 TRUTH = (data / "cells_truth.tsv.gz").exists()
-DGE_COL = "Group" if TRUTH else "sample"
+DGE_COL = "Group" if TRUTH else os.environ.get("DGE_COL", "sample")
+BATCH_COL = os.environ.get("BATCH_COL", "sample")
 
 with step("load"):
     # num_threads defaults to os.cpu_count(), the VM's core count, not the cap
@@ -80,7 +81,7 @@ with step("pca"):
     sc = sc.pca(num_PCs=30)
 
 with step("harmony"):
-    sc = sc.harmonize(batch_column="sample")
+    sc = sc.harmonize(batch_column=BATCH_COL)
 
 with step("knn_snn"):
     sc = sc.neighbors(PC_key="harmony", num_neighbors=15).shared_neighbors()

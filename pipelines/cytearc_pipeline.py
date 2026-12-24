@@ -29,7 +29,8 @@ def main():
 
     INPUT = os.environ.get("INPUT", "mtx")
     TRUTH = (data / "cells_truth.tsv.gz").exists()
-    DGE_COL = "Group" if TRUTH else "sample"
+    DGE_COL = "Group" if TRUTH else os.environ.get("DGE_COL", "sample")
+    BATCH_COL = os.environ.get("BATCH_COL", "sample")
     store = str(scratch / "cytearc.zarr")
 
     with step("load"):
@@ -74,7 +75,7 @@ def main():
         pca = ds.reduction.pca(normalized, dims=30)
 
     with step("harmony"):
-        harmony = ds.reduction.harmony(pca, ["sample"])
+        harmony = ds.reduction.harmony(pca, [BATCH_COL])
 
     with step("knn_snn"):
         ann = ds.graph.ann_index(harmony)
@@ -84,13 +85,14 @@ def main():
     with step("cluster"):
         leiden = ds.clusters.leiden(graph, resolution=1.0)
 
-    with step("umap"):
-        # their recipe seeds UMAP with k-means on the same coordinates as the graph
-        umap = ds.embeddings.umap(graph, ds.embeddings.initialization(harmony))
-
     with step("dge"):
         groups = ds.snapshot_cluster_labels(DGE_COL, cell_selection=cells)
         markers = ds.markers.search(groups, features=genes)
+
+    # last, as the slowest step: a timeout then only loses UMAP
+    with step("umap"):
+        # their recipe seeds UMAP with k-means on the same coordinates as the graph
+        umap = ds.embeddings.umap(graph, ds.embeddings.initialization(harmony))
 
     def values(ref, key="values"):
         return np.asarray(ds.artifacts.load(ref)[key][:])

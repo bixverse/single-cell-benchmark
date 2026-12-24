@@ -47,7 +47,8 @@ if SCBIX:
 # Real data: DGE one-vs-rest over samples, a workload that is the same for
 # every tool, unlike their clusters.
 TRUTH = (data / "cells_truth.tsv.gz").exists()
-DGE_COL = "Group" if TRUTH else "sample"
+DGE_COL = "Group" if TRUTH else os.environ.get("DGE_COL", "sample")
+BATCH_COL = os.environ.get("BATCH_COL", "sample")
 
 with step("load"):
     if INPUT == "h5ad":
@@ -124,7 +125,7 @@ with step("pca"):
         adata.obsm["pca"] = np.asarray(adata.obsm["pca"].compute())
 
 with step("harmony"):
-    sc.pp.harmony_integrate(adata, "obs.sample")
+    sc.pp.harmony_integrate(adata, f"obs.{BATCH_COL}")
 
 with step("knn_snn"):
     if SCBIX:
@@ -171,6 +172,10 @@ if TRUTH:
     )
     for name, key in [("pca", "pca"), ("harmony", "pca_harmony"), ("umap", "umap")]:
         write_emb(name, key)
+
+if os.environ.get("TSNE") == "0":
+    print(f"cells after QC: {adata.n_obs}, clusters: {adata.obs['leiden'].nunique()}")
+    sys.exit(0)
 
 with step("tsne_default"):
     if SCBIX:
