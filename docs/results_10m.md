@@ -1,6 +1,6 @@
 # Results: 10M cells
 
-Work in progress: one test run so far (below). The step up from [1M](results_1m.md): the
+Work in progress: test runs only so far (below). The step up from [1M](results_1m.md): the
 Parse Biosciences 10M PBMC data set, 12 donors treated with 90 cytokines plus
 a PBS control, in one experiment and one h5ad. It replaces the Tahoe-100M
 two-plate run planned earlier: a real donor batch effect for Harmony to
@@ -29,15 +29,70 @@ machine (Harmony 5 h 18 min, UMAP 2 h 25 min).
 
 ## Plan
 
-- Docker, 8 cores, 48 GB cap, 5 h wall per run, one framework per window,
-  cold file cache.
-- Steps: load, QC (MT computed by each framework, cut to be set from the
-  distribution), HVG, PCA, Harmony on `donor`, kNN/sNN, Leiden, DGE on a fixed
-  list of cytokines against PBS, UMAP last, so a timeout only loses UMAP.
-- Scores: cluster ARI against `cell_type`, donor mixing after Harmony.
-- Frameworks: bixverse (R and Python), Scanpy dask, CyteArc,
-  Seurat + BPCells, brisc. Then bixverse natively on the CPU against wgpu and
-  MLX.
+- Docker, 8 cores, 46 GB cap without swap, one framework at a time, cold file
+  cache. The VM has 48.9 GB, so a 48 GB cap would leave the system nothing.
+- 60 min per step instead of the 45 min at 1M. A run is killed when no step
+  finishes in that time.
+- Steps: load, QC as at 1M (MT < 5%, library size >= 750, >= 250 genes), HVG,
+  PCA, Harmony on `donor`, kNN/sNN, Leiden, DGE, UMAP. No tSNE. bixverse and
+  CyteArc run DGE before UMAP, Scanpy, Seurat and brisc after it.
+- DGE: IFN-gamma, IFN-beta, TNF-alpha, IL-4 and IL-2, each against PBS. 95k to
+  111k cells per cytokine, 630k for PBS (before QC).
+- Frameworks: bixverse-py, Scanpy dask, CyteArc, Seurat + BPCells, and brisc to
+  show where in-memory ends. Then bixverse natively on the CPU against wgpu and
+  MLX. bixverse (R) waits for its refresh.
+- Scores: cluster ARI against `cell_type`, donor mixing after Harmony. Not
+  implemented yet.
+
+omicverse from disk is out: its COSG on a two-group subset of the h5ad ran out
+of memory at 12 GB on 1,379 cells.
+
+How each framework gets the contrast:
+
+| framework | DGE against PBS |
+|---|---|
+| bixverse-py | `find_markers` on the two groups, Wilcoxon |
+| Scanpy dask | `rank_genes_groups` with `reference="PBS"` on the cells of the six conditions, Wilcoxon |
+| CyteArc | `markers.search` on the cells of each pair, Mann-Whitney |
+| Seurat + BPCells | `FindMarkers` on the cells of the six conditions, Wilcoxon; the gene-major copy covers those cells only |
+| brisc | `find_markers` on the cells of each pair, no test |
+
+On the first 20,000 cells, bixverse, Scanpy, CyteArc and Seurat rank the genes
+alike (Spearman 0.88 to 1.0 per cytokine).
+
+What could bias it:
+
+- Scanpy dask reads a Zarr store converted beforehand (`scripts/prep_10m.py`),
+  and the conversion is not timed. Everyone else loads the gzipped h5ad. This
+  favours Scanpy.
+- BPCells makes its own copy of the h5ad before filtering, inside the load step.
+  Without it the load timed out (below).
+- brisc needs at least 150 GB for the counts. Its reader falls back to a file on
+  disk when `/dev/shm` is too small, so it dies with a bus error (exit code -7
+  of a reader process), not a clean out-of-memory kill. We think the VM disk
+  fills up; not confirmed.
+- BPCells needs about 80 GB of scratch by the end of DGE, scaled up from 20,000
+  cells, on a VM disk with about 135 GB free. The sort's temporary files come on
+  top and are not measured.
+
+`results/queue_10m.sh` (not in git) runs the Docker rows.
+
+## Earlier attempts in Docker
+
+One run each on 19 and 20 December 2026, 45 min per step, 46 GB cap unless
+stated. Not benchmark rows: the settings above came out of them.
+
+| run | outcome | peak memory |
+|---|---|---|
+| bixverse-py 0.6.0 | finished, 1,035 s | 22.2 GiB |
+| bixverse-py 0.6.0, 24 GB cap | finished, 973 s | 22.5 GiB |
+| CyteArc | TIMEOUT at Harmony, after 2,431 s of finished steps | 20.2 GiB |
+| Scanpy dask, h5ad | TIMEOUT at load | 10.1 GiB |
+| Seurat + BPCells, h5ad without its own copy | TIMEOUT at load | 2.6 GiB |
+| brisc 0.3.0 | reader process died at load | - |
+
+The bixverse totals leave out the markers on `cell_type` that those runs also
+did (85 and 90 s). Peak memory is cgroup anon plus shmem, as at 1M.
 
 ## First test run: bixverse-py natively on MLX
 
