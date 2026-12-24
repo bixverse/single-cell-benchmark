@@ -4,8 +4,8 @@ Work in progress: test runs only so far (below). The step up from [1M](results_1
 Parse Biosciences 10M PBMC data set, 12 donors treated with 90 cytokines plus
 a PBS control, in one experiment and one h5ad. It replaces the Tahoe-100M
 two-plate run planned earlier: a real donor batch effect for Harmony to
-remove, cell type labels to score against, and one file, so every framework
-loads the same way.
+remove, cell type labels to score against, and one file for every framework
+(converted to Zarr for Scanpy dask).
 
 ## Data
 
@@ -86,7 +86,7 @@ stated. Not benchmark rows: the settings above came out of them.
 |---|---|---|
 | bixverse-py 0.6.0 | finished, 1,035 s | 22.2 GiB |
 | bixverse-py 0.6.0, 24 GB cap | finished, 973 s | 22.5 GiB |
-| CyteArc | TIMEOUT at Harmony, after 2,431 s of finished steps | 20.2 GiB |
+| CyteArc | TIMEOUT at Harmony, after 2,430 s of finished steps | 20.2 GiB |
 | Scanpy dask, h5ad | TIMEOUT at load | 10.1 GiB |
 | Seurat + BPCells, h5ad without its own copy | TIMEOUT at load | 2.6 GiB |
 | brisc 0.3.0 | reader process died at load | - |
