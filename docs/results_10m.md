@@ -1,6 +1,7 @@
 # Results: 10M cells
 
-Work in progress: test runs only so far (below). The step up from [1M](results_1m.md): the
+Work in progress: the first Docker runs are [in](#docker-runs), Seurat + BPCells
+is still to be rerun with a longer limit. The step up from [1M](results_1m.md): the
 Parse Biosciences 10M PBMC data set, 12 donors treated with 90 cytokines plus
 a PBS control, in one experiment and one h5ad. It replaces the Tahoe-100M
 two-plate run planned earlier: a real donor batch effect for Harmony to
@@ -32,7 +33,8 @@ machine (Harmony 5 h 18 min, UMAP 2 h 25 min).
 - Docker, 8 cores, 46 GB cap without swap, one framework at a time, cold file
   cache. The VM has 48.9 GB, so a 48 GB cap would leave the system nothing.
 - 60 min per step instead of the 45 min at 1M. A run is killed when no step
-  finishes in that time.
+  finishes in that time. CyteArc and Seurat + BPCells hit it and get a second
+  run at 4 h per step.
 - Steps: load, QC as at 1M (MT < 5%, library size >= 750, >= 250 genes), HVG,
   PCA, Harmony on `donor`, kNN/sNN, Leiden, DGE, UMAP. No tSNE. bixverse and
   CyteArc run DGE before UMAP, Scanpy, Seurat and brisc after it.
@@ -67,6 +69,14 @@ What could bias it:
   favours Scanpy.
 - BPCells makes its own copy of the h5ad before filtering, inside the load step.
   Without it the load timed out (below).
+- CyteArc and Seurat + BPCells get 4 h per step after failing at 60 min. No one
+  else needed it: Scanpy and brisc ran out of memory or crashed.
+- Everyone runs their own defaults, and for Harmony that matters: bixverse-py
+  stops at its cap of 10 rounds with 4 k-means passes each (40 passes, last
+  change 1.1% against a tolerance of 1%). CyteArc runs to convergence, 15
+  rounds and 243 passes. So 6x the passes, on top of about 29x the time per
+  pass.
+- One run each, no repeats.
 - brisc needs at least 150 GB for the counts. Its reader falls back to a file on
   disk when `/dev/shm` is too small, so it dies with a bus error (exit code -7
   of a reader process), not a clean out-of-memory kill. We think the VM disk
@@ -75,7 +85,51 @@ What could bias it:
   cells, on a VM disk with about 135 GB free. The sort's temporary files come on
   top and are not measured.
 
-`results/queue_10m.sh` (not in git) runs the Docker rows.
+`results/queue_10m.sh` and `results/queue_10m_4h.sh` (not in git) run the
+Docker rows.
+
+## Docker runs
+
+25 and 26 December 2026, one run each, versions as at [1M](results_1m.md).
+9,284,886 cells after QC in both runs that finished. bixverse-py is through in
+14 min, CyteArc in 6.5 h: 28x slower at about the same memory. Nobody else has
+finished yet.
+
+| step (s) | bixverse-py h5ad | Scanpy dask zarr | CyteArc h5ad (4 h limit) | Seurat BPCells h5ad | brisc h5ad |
+|---|---|---|---|---|---|
+| load | 477.2 | 560.9 | 1319.3 | 1462.2 | **error 1** |
+| qc | 10.6 | 97.3 | 0.9 | 122.0 | - |
+| normalise | n/a | 0.0 | 374.8 | 73.2 | - |
+| hvg | 17.9 | 423.8 | 204.7 | 426.6 | - |
+| pca | 35.5 | 235.2 | 491.8 | **TIMEOUT** (60 min) | - |
+| harmony | 26.1 | 65.0 | 4533.4 | - | - |
+| knn_snn | 89.9 | 194.7 | 3444.5 | - | - |
+| cluster | 47.4 | **OOM** | 73.4 | - | - |
+| cluster_fast (qd) | 118.8 | n/a | n/a | n/a | n/a |
+| dge | 39.3 | - | 875.3 | - | - |
+| umap | 98.7 | - | 12088.9 | - | - |
+| **total** | **843** | failed | **23407** | failed | failed |
+| **peak GB** | **21.3** | **45.9** | **20.3** | **7.3** | **2.1** |
+| on-disk store GB | 42.9 | 0.0 | 110.5 | 59.0 | 0.0 |
+| Leiden clusters | 34 | - | 30 | - | - |
+
+As at 1M, `cluster_fast` stays out of the total (962 s with it). Peak and store
+of a failed run are up to the point it died. No run swapped.
+
+- **Scanpy dask** gets to the kNN graph in 1,577 s, against 657 s for
+  bixverse-py. Then it dies at the 46 GB cap in the Leiden step, 2 min in. From
+  the source and the memory trace, it's the graph conversion for igraph and not
+  Leiden itself: every edge goes into a Python list of tuples. Not profiled.
+- **CyteArc** timed out at Harmony in its 60 min run, after 2,404 s of finished
+  steps. With 4 h per step Harmony takes 76 min, the kNN 57 min and UMAP 3 h
+  21 min.
+- **Seurat + BPCells** has the lowest memory of the runs that got past the load,
+  but PCA doesn't finish in 60 min. The 4 h run is still to come.
+- **brisc** dies at the load after writing about 150 GB: a reader process fails
+  with exit code -7. The peak doesn't show what it needs.
+
+Not scored yet: cluster ARI and donor mixing are still missing, so the cluster
+counts are all there is on quality.
 
 ## Earlier attempts in Docker
 
