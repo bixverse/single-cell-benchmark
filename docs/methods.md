@@ -4,7 +4,9 @@
 
 - **Machine**: M1 Max, Docker Desktop, containers capped at
   `--cpus=8 --memory=24g`. The VM itself has ~23.4 GB plus ~4 GB swap, and that
-  is the limit that actually bites. Slightly stricter than an Air.
+  is the limit that actually bites. Slightly stricter than an Air. The 10M runs
+  use a bigger VM (48.9 GB) and `MEM=46g MEMSWAP=46g`, so they do not compare
+  with the 1M tables; see [results_10m](results_10m.md).
 - **GPU**: Docker has no Metal access, so the GPU rows run natively on macOS
   (`scripts/run_native.sh`, `TOOL=py`), on macOS 27.0.1 with Python 3.12.
   Two backends of bixverse-gpu: wgpu (the GPU row) and MLX (the MLX row).
@@ -48,7 +50,8 @@
   (`LOAD_ONLY=1`), is 3.7 GB on 1M simulated cells, against 12.5 GB after a
   full run.
 - **Watchdog**: a run is killed when no step finishes for `STEP_TIMEOUT`
-  seconds (45 min by default). The tables mark it as **TIMEOUT**.
+  seconds (45 min by default, 60 min for the 10M runs). The tables mark it as
+  **TIMEOUT**.
 - **Repeats**: one per run. Treat differences of a few seconds as noise.
 - **bixverse**: loaders run at their default `csc_mem_gb = 8`; the sNN kNN is
   NNDescent at every size (`BIX_KNN=nndescent`, the harness default). Every
@@ -294,7 +297,10 @@ scrapper's batch correction via `block =` plus MNN, Seurat's sketching.
     and rank only those 2,000 genes, so the harness passes the full gene set.
     On the simulation the groups are
     the true ones, so this tests the DE engine rather than the clustering. On
-    PBMC they are the 24 samples, the same workload for everyone.
+    PBMC they are the 24 samples, the same workload for everyone. Parse 10M
+    tests five cytokines against PBS instead, see [results_10m](results_10m.md).
+    CyteArc runs DGE before UMAP, its slowest step, so a timeout there only
+    loses UMAP.
 11. **tsne**: perplexity 30, each tSNE builds its own kNN at k = 3 x
     perplexity.
     - `tsne_default`: each framework's standard Barnes-Hut.
@@ -505,6 +511,11 @@ the same code. Purity and batch mixing are the stable scores.
 # PBMC
 uv run scripts/subsample.py ~/Desktop/parse_pbmc_1m data/parse_100k 100000
 uv run scripts/to_h5ad.py data/parse_100k
+
+# Parse 10M: the h5ad from Parse as data/parse_10m/DGE.h5ad. run.sh sets the
+# batch, the DGE contrasts and no tSNE for parse_10m* itself
+uv run scripts/prep_10m.py data/parse_10m   # DGE.zarr and the csv side files
+MEM=46g MEMSWAP=46g STEP_TIMEOUT=3600 INPUT=dask_zarr TAG=dask_zarr scripts/run.sh scanpy parse_10m
 
 # simulation (splatter-sc 0.1.1: cargo install splatter-sc --version 0.1.1).
 # The configs in sim/ are committed; they came from these two lines

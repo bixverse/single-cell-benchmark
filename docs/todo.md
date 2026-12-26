@@ -16,7 +16,12 @@ git history.
 
 ## 10M
 
-[Results at 10M](results_10m.md) has one test run (bixverse-py natively on
-MLX). Still to run, per the plan there: bixverse (R and Python, Docker),
-Scanpy dask, CyteArc, Seurat + BPCells and brisc on `parse_10m`, then bixverse
-natively on the CPU against wgpu and MLX. `bench_10m` is not run.
+Plan, settings and earlier attempts in [Results at 10M](results_10m.md).
+
+- Run `results/queue_10m.sh`: brisc, bixverse-py, Scanpy dask from Zarr,
+  CyteArc, Seurat + BPCells.
+- Then bixverse-py natively on the CPU against wgpu and MLX, without the markers
+  on `cell_type`, which the pipeline no longer runs.
+- Add `parse_10m` to `scripts/tables.py`, and write the scores (ARI against
+  `cell_type`, donor mixing).
+- bixverse (R) once it is refreshed.

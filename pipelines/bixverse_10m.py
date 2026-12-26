@@ -1,12 +1,10 @@
 """bixverse (Python) on the Parse 10M PBMC cytokine data, the 10M plan in
 docs/results_10m.md: Harmony on donor, DGE of a fixed set of cytokines against
-PBS, UMAP, then markers on cell_type under a wall-clock budget (MARKER_BUDGET
-seconds, default 2700); past it the process dies and only that row is lost.
+PBS, UMAP.
 No tSNE at 10M. BACKEND=cpu (default), wgpu or mlx as bixverse_pipeline.py.
 Usage: bixverse_10m.py <data_dir> <out_dir> <scratch_dir>"""
 
 import os
-import signal
 import sys
 import time
 from contextlib import contextmanager
@@ -33,9 +31,8 @@ print(f"bixverse {version('bixverse')}, manifolds-rs {version('manifolds-rs')}, 
 
 KNN_METHOD = os.environ.get("BIX_KNN", "nndescent")
 CSC_MEM_GB = float(os.environ.get("BIX_CSC_GB", "8"))
-MARKER_BUDGET = int(os.environ.get("MARKER_BUDGET", "2700"))
 # strong, distinct responses with ~100k cells each; PBS has 629k
-CYTOKINES = ["IFN-gamma", "IFN-beta", "TNF-alpha", "IL-4", "IL-2"]
+CYTOKINES = os.environ.get("DGE_CASES", "IFN-gamma,IFN-beta,TNF-alpha,IL-4,IL-2").split(",")
 HARMONY = "harmony_gpu" if GPU else "harmony"
 
 steps = open(out / "steps.csv", "w")
@@ -158,9 +155,3 @@ with step("umap"):
         )
 
 print(f"cells after QC: {len(ids)}, clusters: {obs['leiden'].n_unique()}, fast clusters: {obs['leiden_fast'].n_unique()}", flush=True)
-
-# SIGALRM without a Python handler terminates the process, even inside Rust
-signal.alarm(MARKER_BUDGET)
-with step("markers_cell_type"):
-    markers = bv.de.find_all_markers(sc, "cell_type", verbose=False)
-markers.write_csv(out / "markers_cell_type.csv")
