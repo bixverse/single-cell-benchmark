@@ -486,12 +486,14 @@ of cells whose type is the most common one in their cluster).
   rates are not matched; `sc.tl.tsne` hard-codes `learning_rate = 1000`.
 - **UMAP settings are each framework's own.** Epochs, optimiser and graph
   weights are not matched.
-- **UMAP optimisation is single-threaded outside bixverse, scbix, omicverse and brisc.**
-  umap-learn under Scanpy, uwot under Seurat (`n_sgd_threads = 0`) and scrapper's `runUmap`
-  (`parallel.optimization = FALSE`) run the SGD on one thread by default;
-  bixverse's default optimiser (`adam_parallel`, also under scbix) and
-  brisc's Adam use all 8. CyteArc's `embeddings.umap` defaults to one thread
-  as well. This favours bixverse, scbix, omicverse and brisc.
+- **UMAP optimisation is single-threaded in Seurat, scrapper and CyteArc.** uwot under
+  Seurat (`n_sgd_threads = 0`), scrapper's `runUmap`
+  (`parallel.optimization = FALSE`) and CyteArc's `embeddings.umap`
+  (`parallel=False`) run it on one thread by default. Everyone else uses all 8:
+  bixverse and scbix (`adam_parallel`), brisc (Adam), omicverse, and Scanpy, whose
+  `ScanpyV2Preview` preset picks umap-learn 0.6's Adam. `sc.tl.umap` passes
+  `parallel=False` there, but that kernel ignores it: about 7 cores busy on 60k
+  simulated cells. This favours the multi-threaded ones.
 - **Harmony is not one implementation.** Seurat runs the R harmony package
   (with `project.dim = TRUE`); Scanpy, scrapper, bixverse, CyteArc and brisc
   their own; omicverse a bundled port of an older harmonypy.

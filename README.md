@@ -204,8 +204,8 @@ in [omicverse#1139](https://github.com/omicverse/omicverse/issues/1139).
   The other frameworks likely pay a similar tax; only bixverse was run both ways.
 - scbix is written by bixverse's author too.
 - Defaults that favour bixverse: its UMAP optimiser (also under scbix) is
-  multi-threaded where Scanpy's, Seurat's, scrapper's and CyteArc's run on
-  one thread. UMAP settings (epochs, optimiser, graph weights) are each
+  multi-threaded where Seurat's, scrapper's and CyteArc's run on one thread.
+  Scanpy's is multi-threaded too. UMAP settings (epochs, optimiser, graph weights) are each
   framework's own.
 - omicverse's Harmony is single-threaded NumPy on the CPU; its CUDA and MLX
   paths can't run in Docker. That works against omicverse.
