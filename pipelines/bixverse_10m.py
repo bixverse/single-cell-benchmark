@@ -1,4 +1,4 @@
-"""bixverse (Python) on the Parse 10M PBMC cytokine data, the 10M plan in
+"""bixverse (Python) on the Parse 10M PBMC cytokine data, the setup in
 docs/results_10m.md: Harmony on donor, DGE of a fixed set of cytokines against
 PBS, UMAP.
 No tSNE at 10M. BACKEND=cpu (default), wgpu or mlx as bixverse_pipeline.py.

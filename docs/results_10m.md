@@ -29,7 +29,7 @@ the out-of-core designs run, plus one brisc attempt to show where in-memory
 ends. Parse's own Scanpy tutorial on this file took about 13 h on a large
 machine (Harmony 5 h 18 min, UMAP 2 h 25 min).
 
-## Plan
+## Setup
 
 - Docker, 8 cores, 46 GiB cap (49 GB) without swap, one framework at a time,
   cold file cache. The VM has 48.9 GiB, so a 48 GiB cap would leave the system
@@ -221,8 +221,7 @@ Bold is the best of the Leiden rows.
   to 0.79 with 34 to 38 for bixverse-py, and the higher NMI. ARI is level. The gap
   is naive against memory T cells: 7% of all cells are CD4 memory cells in a
   mostly CD4 naive cluster in bixverse-py (Docker, CPU and wgpu), 2% in CyteArc.
-  The why is not checked: the pipelines differ in normalisation, PCA, Harmony
-  passes and graph.
+  We haven't tested why, see [below](#why-is-cytearc-cleaner).
 - **ARI is low for everyone (0.35 to 0.39)** because Leiden at resolution 1 splits
   the big T cell and monocyte types into several clusters. The fast clustering
   scores higher (0.49 to 0.53) with 20 to 22 clusters, but it loses rare types:
@@ -234,6 +233,25 @@ Bold is the best of the Leiden rows.
 - **B cells, NK, CD16 monocytes and dendritic cells are easy**, F1 0.85 and up
   everywhere. NKT is hard for everyone (0.28 to 0.34).
 - **No donor clusters.** ARI against the donor is 0.02 in every run.
+
+### Why is CyteArc cleaner?
+
+Not tested. Both take 2,000 HVGs, scale them, keep 30 PCs, use k = 15 and run
+Leiden at resolution 1. These are the differences we know of
+([methods](methods.md#workflow)), any of which could do it, alone or together:
+
+- **The graph.** CyteArc clusters a UMAP-style fuzzy graph, bixverse-py a Jaccard
+  sNN pruned at 1/16. Resolution 1 doesn't mean the same on both.
+- **The kNN.** hnswlib against NNDescent, both approximate. Recall at this size is
+  not measured for either.
+- **Harmony.** CyteArc runs to convergence (243 k-means passes), bixverse-py stops
+  at its cap (40).
+- **Normalisation.** CyteArc scales to 1,000 counts over the HVGs, bixverse-py to
+  10,000 over all genes.
+- **The HVGs.** Each picks its own 2,000. The overlap is not measured.
+
+Everyone keeps their defaults in the benchmark, so finding out would take separate
+runs that swap one of these at a time.
 
 ## Earlier attempts in Docker
 

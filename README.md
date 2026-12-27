@@ -164,8 +164,9 @@ Scanpy's Zarr conversion is not timed.
 
 bixverse-py is 28x faster than CyteArc at about the same memory. Against Parse's
 cell types the two are level on ARI (0.36 and 0.38), but CyteArc's clusters are
-purer (0.86 against 0.77): bixverse-py mixes more naive and memory T cells. Natively on
-macOS it takes 8.7 min on the CPU, 7.9 on wgpu and 7.5 on MLX, so the GPU barely
+purer (0.86 against 0.77): bixverse-py mixes more naive and memory T cells. We haven't tested why
+([candidates](docs/results_10m.md#why-is-cytearc-cleaner)). Natively on macOS
+bixverse-py takes 8.7 min on the CPU, 7.9 on wgpu and 7.5 on MLX, so the GPU barely
 pays here either. Per-step tables, memory over the runs, the native runs and the
 caveats are in [results_10m](docs/results_10m.md).
 
