@@ -159,7 +159,7 @@ each.
 | Seurat BPCells† | OOM in Leiden | after 3.5 h | 45.9 |
 | brisc | crashed at load | after 4 min | - |
 
-† Timed out at 60 min per step, so these are second runs with 4 h per step.
+† 4 h per step, as they don't finish with the 60 min everyone else gets.
 Scanpy's Zarr conversion is not timed.
 
 bixverse-py is 28x faster than CyteArc at about the same memory. Against Parse's

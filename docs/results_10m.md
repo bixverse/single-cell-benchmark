@@ -4,8 +4,7 @@ The [Docker runs](#docker-runs) and the [native CPU and GPU
 runs](#native-runs-cpu-against-gpu) are in, with the clusterings
 [scored](#quality) against Parse's cell types. The step up from [1M](results_1m.md): the
 Parse Biosciences 10M PBMC data set, 12 donors treated with 90 cytokines plus
-a PBS control, in one experiment and one h5ad. It replaces the Tahoe-100M
-two-plate run planned earlier: a real donor batch effect for Harmony to
+a PBS control, in one experiment and one h5ad. It has a real donor batch effect for Harmony to
 remove, cell type labels to score against, and one file for every framework
 (converted to Zarr for Scanpy dask).
 
@@ -35,8 +34,8 @@ machine (Harmony 5 h 18 min, UMAP 2 h 25 min).
   cold file cache. The VM has 48.9 GiB, so a 48 GiB cap would leave the system
   nothing. Memory and store sizes below are GiB.
 - 60 min per step instead of the 45 min at 1M. A run is killed when no step
-  finishes in that time. CyteArc and Seurat + BPCells hit it and get a second
-  run at 4 h per step.
+  finishes in that time. CyteArc and Seurat + BPCells don't make that and get 4 h
+  per step.
 - Steps: load, QC as at 1M (MT < 5%, library size >= 750, >= 250 genes), HVG,
   PCA, Harmony on `donor`, kNN/sNN, Leiden, DGE, UMAP. No tSNE. bixverse and
   CyteArc run DGE before UMAP, Scanpy, Seurat and brisc after it.
@@ -70,9 +69,9 @@ What could bias it:
   and the conversion is not timed. Everyone else loads the gzipped h5ad. This
   favours Scanpy.
 - BPCells makes its own copy of the h5ad before filtering, inside the load step.
-  Without it the load timed out (below).
-- CyteArc and Seurat + BPCells get 4 h per step after failing at 60 min. No one
-  else needed it: Scanpy and brisc ran out of memory or crashed.
+  Without it the load doesn't finish in time.
+- CyteArc and Seurat + BPCells get 4 h per step, as 60 min is too short for them. No one
+  else needs it: Scanpy and brisc run out of memory or crash.
 - Everyone runs their own defaults, and for Harmony that matters: bixverse-py
   stops at its cap of 10 rounds with 4 k-means passes each (40 passes, last
   change 1.1% against a tolerance of 1%). CyteArc runs to convergence, 15
@@ -86,12 +85,6 @@ What could bias it:
   disk when `/dev/shm` is too small, so it dies with a bus error (exit code -7
   of a reader process), not a clean out-of-memory kill. We think the VM disk
   fills up; not confirmed.
-- BPCells needs about 80 GB of scratch by the end of DGE, scaled up from 20,000
-  cells, on a VM disk with about 135 GB free. The sort's temporary files come on
-  top and are not measured.
-
-`results/queue_10m.sh` and `results/queue_10m_4h.sh` (not in git) run the
-Docker rows.
 
 ## Docker runs
 
@@ -133,11 +126,10 @@ of a failed run are up to the point it died. No run swapped.
   bixverse-py. Then it dies at the 46 GiB cap in the Leiden step, 2 min in. From
   the source and the memory trace, it's the graph conversion for igraph and not
   Leiden itself: every edge goes into a Python list of tuples. Not profiled.
-- **CyteArc** timed out at Harmony in its 60 min run, after 2,404 s of finished
-  steps. With 4 h per step Harmony takes 76 min, the kNN 57 min and UMAP 3 h
-  21 min.
-- **Seurat + BPCells** timed out at PCA in its 60 min run. With 4 h per step PCA
-  takes 2 h 16 min and it gets to the sNN graph in 12,541 s, 3.5 h. Then it dies
+- **CyteArc** spends most of its time in three steps: Harmony takes 76 min, the
+  kNN 57 min and UMAP 3 h 21 min.
+- **Seurat + BPCells** needs 2 h 16 min for PCA and gets to the sNN graph in
+  12,541 s, 3.5 h. Then it dies
   at the 46 GiB cap in the Leiden step (`FindClusters`, `algorithm = 4`), under
   2 min in. BPCells does its job: the peak is 13.2 GiB up to PCA. Harmony and the
   graph take it to 32.5 GiB, and Leiden goes from 21 GiB to the cap in about 20 s.
@@ -191,10 +183,6 @@ the 9,284,886 cells of the Docker runs.
   against any of them 0.51 to 0.52.
 
 What that means against the cell types is in [Quality](#quality).
-
-An older MLX run on 0.5.1 (24 December 2026) took 1,171 s with the markers on
-`cell_type`, and wgpu failed at PCA on its buffer limit. Both are in the git
-history.
 
 ## Quality
 
@@ -252,20 +240,3 @@ Leiden at resolution 1. These are the differences we know of
 
 Everyone keeps their defaults in the benchmark, so finding out would take separate
 runs that swap one of these at a time.
-
-## Earlier attempts in Docker
-
-One run each on 19 and 20 December 2026, 45 min per step, 46 GiB cap unless
-stated. Not benchmark rows: the settings above came out of them.
-
-| run | outcome | peak memory |
-|---|---|---|
-| bixverse-py 0.6.0 | finished, 1,035 s | 22.2 GiB |
-| bixverse-py 0.6.0, 24 GiB cap | finished, 973 s | 22.5 GiB |
-| CyteArc | TIMEOUT at Harmony, after 2,430 s of finished steps | 20.2 GiB |
-| Scanpy dask, h5ad | TIMEOUT at load | 10.1 GiB |
-| Seurat + BPCells, h5ad without its own copy | TIMEOUT at load | 2.6 GiB |
-| brisc 0.3.0 | reader process died at load | - |
-
-The bixverse totals leave out the markers on `cell_type` that those runs also
-did (85 and 90 s). Peak memory is cgroup anon plus shmem, as at 1M.

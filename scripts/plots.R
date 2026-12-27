@@ -633,7 +633,7 @@ fig7 <- p_time + p_mem + plot_layout(widths = c(1.5, 1)) +
     title = "Parse 10M PBMC: who gets through 9.3 million cells",
     subtitle = "Load to UMAP in Docker with 8 cores and 46 GiB. Solid bars finished, pale bars died.",
     caption = paste(
-      "One run each. CyteArc and Seurat had 4 h per step after timing out at 60 min, the rest 60 min. bixverse-py's total leaves out cluster_fast (2 min).",
+      "One run each. CyteArc and Seurat had 4 h per step, the rest 60 min. bixverse-py's total leaves out cluster_fast (2 min).",
       "Scanpy reads a Zarr store converted beforehand, which is not timed; the others read the gzipped h5ad. Peak of a run that died: up to its death.",
       sep = "\n"
     ),

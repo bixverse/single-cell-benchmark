@@ -3,9 +3,7 @@
 ## R bixverse refresh
 
 The R bixverse rows are out of the results until the R packages are
-refreshed. Their last runs (Docker 2026-11-12 on bixverse 0.9.0; native CPU,
-wgpu and MLX 2026-10-28 on bixverse 0.8.4 and bixverse.gpu 0.6.2) are in the
-git history.
+refreshed.
 
 - Rerun `bixverse` (mtx, h5ad) and its warm start in Docker on all six data
   sets, and `scripts/run_native.sh` with the R backend on the simulation.

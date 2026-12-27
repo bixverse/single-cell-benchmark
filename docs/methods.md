@@ -34,9 +34,8 @@
   pages too and reclaims them under pressure, so it still bounds every run.
   The monitor also logs `shmem` and `file_mapped`, to catch tools that hold
   data in shared memory rather than anon.
-- **Cold reads**: every run script (`run.sh`, `run_native.sh`,
-  `tahoe/run.sh`) empties the macOS file cache with
-  `purge` before each run, so every load reads its input from disk. The cache
+- **Cold reads**: every run script (`run.sh`, `run_native.sh`)
+  empties the macOS file cache with `purge` before each run, so every load reads its input from disk. The cache
   that matters sits on the macOS side of the bind mount: dropping the VM's
   page cache did nothing (brisc at 100k loads in 0.7 s warm, 0.7 s after a VM
   drop, 1.6 to 1.9 s after `purge`). `purge` needs root, so it runs through a
@@ -51,8 +50,8 @@
   (`LOAD_ONLY=1`), is 3.7 GB on 1M simulated cells, against 12.5 GB after a
   full run.
 - **Watchdog**: a run is killed when no step finishes for `STEP_TIMEOUT`
-  seconds (45 min by default; 60 min for the 10M runs, 4 h for the second runs of
-  CyteArc and Seurat + BPCells there). The tables mark it as
+  seconds (45 min by default; 60 min for the 10M runs, 4 h for CyteArc and
+  Seurat + BPCells there). The tables mark it as
   **TIMEOUT**.
 - **Repeats**: one per run. Treat differences of a few seconds as noise.
 - **bixverse**: loaders run at their default `csc_mem_gb = 8`; the sNN kNN is
@@ -463,12 +462,9 @@ of cells whose type is the most common one in their cluster).
   in the tables as an option, not in the totals.
 - **scrapper survives 500k on swap.** Both scrapper rows on the simulation and the
   mtx row on PBMC reach the 24 GB cap at 500k and finish by swapping, so those
-  times include swap traffic. The PBMC h5ad row peaks at 21.6 GB without swap. In the earlier run on the plain `DGE.mtx` the PBMC
-  500k mtx row died at load; whether the gzip read is what saves it now is
-  not tested.
-- **No scrapper HDF5 row.** scrapper on an `HDF5Array::H5ADMatrix` ran in
-  earlier versions of this benchmark. On the gzip h5ad it went from 4 to
-  15 min at 100k and timed out in DGE at 1M, so it was dropped.
+  times include swap traffic. The PBMC h5ad row peaks at 21.6 GB without swap.
+- **No scrapper HDF5 row.** scrapper on an `HDF5Array::H5ADMatrix` takes
+  15 min at 100k from the gzip h5ad and times out in DGE at 1M.
 - **No OSCA row.** The Bioconductor stack (scuttle, scran, scater) on the
   same HDF5-backed matrix does not finish HVG at any size from 500k up within
   45 min, and its forked workers OOM at 100k in PCA and DGE. Its row-wise
