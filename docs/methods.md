@@ -4,14 +4,16 @@
 
 - **Machine**: M1 Max, Docker Desktop, containers capped at
   `--cpus=8 --memory=24g`. The VM itself has ~23.4 GB plus ~4 GB swap, and that
-  is the limit that actually bites. Slightly stricter than an Air.
+  is the limit that actually bites. Slightly stricter than an Air. The 10M runs
+  use a bigger VM (48.9 GiB) and `MEM=46g MEMSWAP=46g`, so they do not compare
+  with the 1M tables; see [results_10m](results_10m.md).
 - **GPU**: Docker has no Metal access, so the GPU rows run natively on macOS
   (`scripts/run_native.sh`, `TOOL=py`), on macOS 27.0.1 with Python 3.12.
   Two backends of bixverse-gpu: wgpu (the GPU row) and MLX (the MLX row).
   Native runs skip the VM, so their I/O and compute are faster than in
   Docker; the GPU rows are therefore compared against the bixverse-py CPU
   pipeline run natively too (`BACKEND=cpu`, same parameters as the Docker
-  run), in their own tables. Simulation only. No memory cap there. Peak
+  run), in their own tables. Simulation and Parse 10M only. No memory cap there. Peak
   memory is the process's peak footprint from `/usr/bin/time -l`: dirty
   anonymous and compressed memory plus the process's Metal allocations, but
   not clean file-backed pages, so like cgroup anon it does not charge the
@@ -21,7 +23,8 @@
   library (`brew install mlx-c`, here mlx-c 0.7.0 against MLX 0.32.3) and
   bixverse-gpu built from source with `--features mlx` (tag `py-v0.6.1`); the
   PyPI wheel has no MLX. Apple Silicon only. PCA,
-  Harmony, the kNN, the fast clustering's k-means, UMAP and tSNE run on MLX;
+  Harmony, the kNN and the fast clustering's k-means run on MLX. UMAP and tSNE
+  stay on wgpu, as the Python GPU embeddings have no MLX path in these runs;
   Leiden, DGE and the loaders are the same CPU code as the GPU row.
 - **Memory**: cgroup `anon` sampled once a second (`docker/monitor.sh`). Page
   cache is excluded, so streaming tools are not charged for their files. This
@@ -31,9 +34,8 @@
   pages too and reclaims them under pressure, so it still bounds every run.
   The monitor also logs `shmem` and `file_mapped`, to catch tools that hold
   data in shared memory rather than anon.
-- **Cold reads**: every run script (`run.sh`, `run_native.sh`,
-  `tahoe/run.sh`) empties the macOS file cache with
-  `purge` before each run, so every load reads its input from disk. The cache
+- **Cold reads**: every run script (`run.sh`, `run_native.sh`)
+  empties the macOS file cache with `purge` before each run, so every load reads its input from disk. The cache
   that matters sits on the macOS side of the bind mount: dropping the VM's
   page cache did nothing (brisc at 100k loads in 0.7 s warm, 0.7 s after a VM
   drop, 1.6 to 1.9 s after `purge`). `purge` needs root, so it runs through a
@@ -48,7 +50,9 @@
   (`LOAD_ONLY=1`), is 3.7 GB on 1M simulated cells, against 12.5 GB after a
   full run.
 - **Watchdog**: a run is killed when no step finishes for `STEP_TIMEOUT`
-  seconds (45 min by default). The tables mark it as **TIMEOUT**.
+  seconds (45 min by default; 60 min for the 10M runs, 4 h for CyteArc and
+  Seurat + BPCells there). The tables mark it as
+  **TIMEOUT**.
 - **Repeats**: one per run. Treat differences of a few seconds as noise.
 - **bixverse**: loaders run at their default `csc_mem_gb = 8`; the sNN kNN is
   NNDescent at every size (`BIX_KNN=nndescent`, the harness default). Every
@@ -294,7 +298,10 @@ scrapper's batch correction via `block =` plus MNN, Seurat's sketching.
     and rank only those 2,000 genes, so the harness passes the full gene set.
     On the simulation the groups are
     the true ones, so this tests the DE engine rather than the clustering. On
-    PBMC they are the 24 samples, the same workload for everyone.
+    PBMC they are the 24 samples, the same workload for everyone. Parse 10M
+    tests five cytokines against PBS instead, see [results_10m](results_10m.md).
+    CyteArc runs DGE before UMAP, its slowest step, so a timeout there only
+    loses UMAP.
 11. **tsne**: perplexity 30, each tSNE builds its own kNN at k = 3 x
     perplexity.
     - `tsne_default`: each framework's standard Barnes-Hut.
@@ -366,6 +373,10 @@ Probe ARI from a single Leiden run swings by up to 0.1 on near-identical
 embeddings, as does native ARI between Seurat standard and BPCells, which run
 the same code. Purity and batch mixing are the stable scores.
 
+Parse 10M has no truth. `scripts/score_10m.py` scores its clusters against
+Parse's `cell_type` annotation, with the same ARI, NMI and F1 plus purity (share
+of cells whose type is the most common one in their cluster).
+
 ## Caveats
 
 - **Written by bixverse's author.** The harness, the parameter choices and
@@ -380,7 +391,8 @@ the same code. Purity and batch mixing are the stable scores.
   measured yet.
 - **Peak memory includes tSNE.** It is the whole-run peak.
 - **Docker on macOS runs in a VM.** bixverse-py from mtx runs 1.09x to 1.17x
-  faster natively without tSNE (43 against 37 s at 1M). The other frameworks likely pay a similar VM
+  faster natively without tSNE (43 against 37 s at 1M), and 1.6x at 10M from
+  h5ad (843 against 522 s), most of it in the load. The other frameworks likely pay a similar VM
   tax; only bixverse was run both ways. On a Linux host it should be smaller;
   not measured.
 - **Splat is the easy case.** No gene-gene structure beyond the DE, no
@@ -450,12 +462,9 @@ the same code. Purity and batch mixing are the stable scores.
   in the tables as an option, not in the totals.
 - **scrapper survives 500k on swap.** Both scrapper rows on the simulation and the
   mtx row on PBMC reach the 24 GB cap at 500k and finish by swapping, so those
-  times include swap traffic. The PBMC h5ad row peaks at 21.6 GB without swap. In the earlier run on the plain `DGE.mtx` the PBMC
-  500k mtx row died at load; whether the gzip read is what saves it now is
-  not tested.
-- **No scrapper HDF5 row.** scrapper on an `HDF5Array::H5ADMatrix` ran in
-  earlier versions of this benchmark. On the gzip h5ad it went from 4 to
-  15 min at 100k and timed out in DGE at 1M, so it was dropped.
+  times include swap traffic. The PBMC h5ad row peaks at 21.6 GB without swap.
+- **No scrapper HDF5 row.** scrapper on an `HDF5Array::H5ADMatrix` takes
+  15 min at 100k from the gzip h5ad and times out in DGE at 1M.
 - **No OSCA row.** The Bioconductor stack (scuttle, scran, scater) on the
   same HDF5-backed matrix does not finish HVG at any size from 500k up within
   45 min, and its forked workers OOM at 100k in PCA and DGE. Its row-wise
@@ -477,12 +486,14 @@ the same code. Purity and batch mixing are the stable scores.
   rates are not matched; `sc.tl.tsne` hard-codes `learning_rate = 1000`.
 - **UMAP settings are each framework's own.** Epochs, optimiser and graph
   weights are not matched.
-- **UMAP optimisation is single-threaded outside bixverse, scbix, omicverse and brisc.**
-  umap-learn under Scanpy, uwot under Seurat (`n_sgd_threads = 0`) and scrapper's `runUmap`
-  (`parallel.optimization = FALSE`) run the SGD on one thread by default;
-  bixverse's default optimiser (`adam_parallel`, also under scbix) and
-  brisc's Adam use all 8. CyteArc's `embeddings.umap` defaults to one thread
-  as well. This favours bixverse, scbix, omicverse and brisc.
+- **UMAP optimisation is single-threaded in Seurat, scrapper and CyteArc.** uwot under
+  Seurat (`n_sgd_threads = 0`), scrapper's `runUmap`
+  (`parallel.optimization = FALSE`) and CyteArc's `embeddings.umap`
+  (`parallel=False`) run it on one thread by default. Everyone else uses all 8:
+  bixverse and scbix (`adam_parallel`), brisc (Adam), omicverse, and Scanpy, whose
+  `ScanpyV2Preview` preset picks umap-learn 0.6's Adam. `sc.tl.umap` passes
+  `parallel=False` there, but that kernel ignores it: about 7 cores busy on 60k
+  simulated cells. This favours the multi-threaded ones.
 - **Harmony is not one implementation.** Seurat runs the R harmony package
   (with `project.dim = TRUE`); Scanpy, scrapper, bixverse, CyteArc and brisc
   their own; omicverse a bundled port of an older harmonypy.
@@ -505,6 +516,12 @@ the same code. Purity and batch mixing are the stable scores.
 # PBMC
 uv run scripts/subsample.py ~/Desktop/parse_pbmc_1m data/parse_100k 100000
 uv run scripts/to_h5ad.py data/parse_100k
+
+# Parse 10M: the h5ad from Parse as data/parse_10m/DGE.h5ad. run.sh sets the
+# batch, the DGE contrasts and no tSNE for parse_10m* itself
+uv run scripts/prep_10m.py data/parse_10m   # DGE.zarr and the csv side files
+MEM=46g MEMSWAP=46g STEP_TIMEOUT=3600 INPUT=dask_zarr TAG=dask_zarr scripts/run.sh scanpy parse_10m
+TOOL=py BACKEND=cpu scripts/run_native.sh parse_10m   # or wgpu, mlx
 
 # simulation (splatter-sc 0.1.1: cargo install splatter-sc --version 0.1.1).
 # The configs in sim/ are committed; they came from these two lines
@@ -543,8 +560,10 @@ INPUT=disk TAG=disk scripts/run.sh omicverse <dataset>   # streams the h5ad; INP
 # warm start: reconnect to what the last cold run left in the scratch volume
 WARM=1 scripts/run.sh bixverse_py splat_100k       # or seurat_bpcells, cytearc
 
-uv run scripts/tables.py results
+uv run scripts/tables.py results   # add parse_10m for the 10M tables
 uv run scripts/score.py results/splat_100k data/splat_100k   # writes quality.csv
+INPUT=h5ad TAG=h5ad_24g MEM=24g MEMSWAP=24g STEP_TIMEOUT=3600 scripts/run.sh bixverse_py parse_10m   # the 24 GiB run
+uv run scripts/score_10m.py results/parse_10m data/parse_10m   # the same for Parse 10M
 
 # figures in docs/figures (ggplot2, patchwork)
 uv run scripts/tables.py --long results > docs/figures/results_long.csv

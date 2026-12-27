@@ -1067,3 +1067,40 @@ omicverse disk,splat_1m,964763,cluster,2.94,8.87,2.42,ok
 omicverse disk,splat_1m,964763,umap,78.52,8.87,3.60,ok
 omicverse disk,splat_1m,964763,dge,3.53,8.87,2.43,ok
 omicverse disk,splat_1m,964763,tsne_default,,8.87,2.48,error 1
+bixverse-py h5ad,parse_10m,9284886,load,477.16,21.31,9.72,ok
+bixverse-py h5ad,parse_10m,9284886,qc,10.57,21.31,2.16,ok
+bixverse-py h5ad,parse_10m,9284886,hvg,17.91,21.31,9.87,ok
+bixverse-py h5ad,parse_10m,9284886,pca,35.48,21.31,17.49,ok
+bixverse-py h5ad,parse_10m,9284886,harmony,26.14,21.31,18.79,ok
+bixverse-py h5ad,parse_10m,9284886,knn_snn,89.92,21.31,13.25,ok
+bixverse-py h5ad,parse_10m,9284886,cluster,47.44,21.31,21.16,ok
+bixverse-py h5ad,parse_10m,9284886,cluster_fast,118.81,21.31,9.94,ok
+bixverse-py h5ad,parse_10m,9284886,umap,98.74,21.31,21.31,ok
+bixverse-py h5ad,parse_10m,9284886,dge,39.29,21.31,16.97,ok
+Scanpy dask zarr,parse_10m,9284886,load,560.85,45.87,12.12,ok
+Scanpy dask zarr,parse_10m,9284886,qc,97.26,45.87,9.41,ok
+Scanpy dask zarr,parse_10m,9284886,normalise,0.01,45.87,4.07,ok
+Scanpy dask zarr,parse_10m,9284886,hvg,423.77,45.87,16.47,ok
+Scanpy dask zarr,parse_10m,9284886,pca,235.19,45.87,24.09,ok
+Scanpy dask zarr,parse_10m,9284886,harmony,64.95,45.87,18.38,ok
+Scanpy dask zarr,parse_10m,9284886,knn_snn,194.65,45.87,17.79,ok
+Scanpy dask zarr,parse_10m,9284886,cluster,,45.87,45.87,OOM
+Seurat BPCells,parse_10m,9284886,load,1457.99,45.88,4.77,ok
+Seurat BPCells,parse_10m,9284886,qc,122.10,45.88,6.80,ok
+Seurat BPCells,parse_10m,9284886,normalise,75.89,45.88,7.15,ok
+Seurat BPCells,parse_10m,9284886,hvg,425.54,45.88,7.04,ok
+Seurat BPCells,parse_10m,9284886,pca,8153.26,45.88,13.24,ok
+Seurat BPCells,parse_10m,9284886,harmony,1072.88,45.88,32.40,ok
+Seurat BPCells,parse_10m,9284886,knn_snn,1232.96,45.88,32.54,ok
+Seurat BPCells,parse_10m,9284886,cluster,,45.88,45.88,OOM
+CyteArc h5ad,parse_10m,9284886,load,1319.33,20.32,20.32,ok
+CyteArc h5ad,parse_10m,9284886,qc,0.91,20.32,3.47,ok
+CyteArc h5ad,parse_10m,9284886,normalise,374.80,20.32,5.50,ok
+CyteArc h5ad,parse_10m,9284886,hvg,204.71,20.32,3.64,ok
+CyteArc h5ad,parse_10m,9284886,pca,491.81,20.32,3.83,ok
+CyteArc h5ad,parse_10m,9284886,harmony,4533.36,20.32,16.09,ok
+CyteArc h5ad,parse_10m,9284886,knn_snn,3444.49,20.32,7.09,ok
+CyteArc h5ad,parse_10m,9284886,cluster,73.41,20.32,9.57,ok
+CyteArc h5ad,parse_10m,9284886,umap,12088.87,20.32,14.56,ok
+CyteArc h5ad,parse_10m,9284886,dge,875.32,20.32,4.47,ok
+brisc h5ad,parse_10m,9284886,load,,2.14,2.14,error 1

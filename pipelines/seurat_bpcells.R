@@ -11,15 +11,22 @@ suppressPackageStartupMessages({
 # pre-filter as in bixverse: genes in >= 5 cells first, then cells with
 # >= 100 genes and >= 250 UMIs
 step("load", {
-  mat <- import_matrix_market(
-    file.path(data, "DGE.mtx.gz"),
-    outdir = file.path(scratch, "raw"),
-    row_names = meta$bc_wells,
-    col_names = genes$gene_id,
-    row_major = TRUE,
-    tmpdir = scratch
-  )
-  mat <- t(mat)
+  if (Sys.getenv("INPUT") == "h5ad") {
+    # one pass over the gzipped h5ad, then filter BPCells' own copy, as from mtx
+    mat <- open_matrix_anndata_hdf5(file.path(data, "DGE.h5ad"))
+    mat <- write_matrix_dir(convert_matrix_type(mat, "uint32_t"), file.path(scratch, "raw"))
+    message(sprintf("raw copy written at %s", format(Sys.time())))
+  } else {
+    mat <- import_matrix_market(
+      file.path(data, "DGE.mtx.gz"),
+      outdir = file.path(scratch, "raw"),
+      row_names = meta$bc_wells,
+      col_names = genes$gene_id,
+      row_major = TRUE,
+      tmpdir = scratch
+    )
+    mat <- t(mat)
+  }
   gene_detected <- rowSums(binarize(mat, threshold = 0))
   mat <- mat[gene_detected >= 5, ]
   cell_detected <- colSums(binarize(mat, threshold = 0))

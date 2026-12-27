@@ -49,9 +49,10 @@ COLUMNS = {
     "scrapper h5ad": ["scrapper_h5ad"],
     "Seurat std mtx": ["seurat_standard"],
     "Seurat std h5ad": ["seurat_standard_h5ad"],
-    "Seurat BPCells": ["seurat_bpcells"],
+    # 10M reads the h5ad and got a second run at 4 h per step
+    "Seurat BPCells": ["seurat_bpcells", "seurat_bpcells_h5ad_4h"],
     "CyteArc mtx": ["cytearc"],
-    "CyteArc h5ad": ["cytearc_h5ad"],
+    "CyteArc h5ad": ["cytearc_h5ad_4h", "cytearc_h5ad"],
     "brisc h5ad": ["brisc_h5ad"],
     "omicverse h5ad": ["omicverse_h5ad"],
     "omicverse disk": ["omicverse_disk"],
@@ -253,7 +254,8 @@ def summary(root, kind, columns=COLUMNS):
 
 def long(root, columns=COLUMNS):
     sizes = {"parse_100k": 69412, "parse_500k": 346259, "parse_full": 684932,
-             "splat_100k": 96342, "splat_500k": 482409, "splat_1m": 964763}
+             "splat_100k": 96342, "splat_500k": 482409, "splat_1m": 964763,
+             "parse_10m": 9284886}
     mem_rows = ["column,size,cells,step,seconds,peak_gb,step_peak_gb,status"]
     for ds, cells in sizes.items():
         for col, (name, steps, peak, _, failed) in collect(root / ds, columns).items():

@@ -176,7 +176,7 @@ ratio_cap <- log2(32)
 # window, from the 1 s samples. The memory a step holds includes what earlier
 # steps left resident, so it is the footprint during the step, not its increment.
 step_heatmap <- function(labels, title, file, height, width = 13, base_size = 10, text_size = 2.4,
-                         metric = "time") {
+                         metric = "time", caption = NULL) {
   tot_name <- total_step[[metric]]
   d <- dt_all[size %in% names(labels)]
   d[, family := sub(" .*", "", column)]
@@ -243,7 +243,11 @@ step_heatmap <- function(labels, title, file, height, width = 13, base_size = 10
     labs(
       title = title,
       subtitle = if (metric == "time") {
-        "Seconds per step. Colour is the ratio to the fastest run that finished that step at that size (times under 1 s count as 1 s), capped at 32x."
+        paste(
+          "Seconds per step. Colour is the ratio to the fastest run that finished that step at that size",
+          "(times under 1 s count as 1 s), capped at 32x.",
+          sep = if (width < 13) "\n" else " "
+        )
       } else {
         paste(
           "Peak memory (GB, anon) during each step, including what earlier steps keep resident; sampled once a second.",
@@ -251,7 +255,7 @@ step_heatmap <- function(labels, title, file, height, width = 13, base_size = 10
           sep = "\n"
         )
       },
-      caption = paste(
+      caption = if (!is.null(caption)) caption else paste(
         "Grey: n/a (step not in that framework), OOM, TIMEOUT or error where the run died, - not reached.",
         "DGE*: brisc ranks by detection rate and omicverse by COSG score, with no test; the rest run Wilcoxon or AUC.",
         "Docker runs only; the native bixverse runs are in their own table.",
@@ -427,12 +431,13 @@ ggsave(file.path(fig_dir, "warm_start.pdf"), fig4, width = 11, height = 3.6, bg 
 #### figure 5: native GPU against native CPU ------------------------------------
 
 # native_long.csv: uv run scripts/tables.py --native-long results > docs/figures/native_long.csv
-nl <- fread(file.path(fig_dir, "native_long.csv"))
+nl_all <- fread(file.path(fig_dir, "native_long.csv"))
 native_sizes <- c(
   splat_100k = "Splat 100k", parse_100k = "PBMC 100k",
   splat_500k = "Splat 500k", parse_500k = "PBMC 500k",
   splat_1m = "Splat 1M", parse_full = "PBMC full"
 )
+nl <- nl_all[size %in% names(native_sizes)]
 # the same CPU code in every row: load, QC, HVG, Leiden, DGE and the Barnes-Hut optimiser
 cpu_steps <- c("load", "qc", "hvg", "cluster", "dge", "tsne_default")
 native_cols <- c(step_order[step_order != "normalise"], "total (no tSNE)", "peak footprint")
@@ -532,3 +537,198 @@ fig6 <- (native_bars("no_tsne", function(v) sprintf("%.0f s", v), "Without tSNE 
 
 ggsave(file.path(fig_dir, "native_scaling.png"), fig6, width = 16, height = 8, dpi = 300, bg = surface)
 ggsave(file.path(fig_dir, "native_scaling.pdf"), fig6, width = 16, height = 8, bg = surface)
+
+#### figure 7: Parse 10M in Docker ----------------------------------------------
+
+labels_10m <- c(parse_10m = "Parse 10M PBMC (9,284,886 cells)")
+cap_10m <- 46
+# column in results_long.csv -> result folder
+dirs_10m <- c(
+  `bixverse-py h5ad` = "bixverse_py_h5ad", `CyteArc h5ad` = "cytearc_h5ad_4h",
+  `Scanpy dask zarr` = "scanpy_dask_zarr", `Seurat BPCells` = "seurat_bpcells_h5ad_4h",
+  `brisc h5ad` = "brisc_h5ad"
+)
+names_10m <- c(
+  `bixverse-py h5ad` = "bixverse-py", `CyteArc h5ad` = "CyteArc",
+  `Scanpy dask zarr` = "Scanpy dask", `Seurat BPCells` = "Seurat + BPCells", `brisc h5ad` = "brisc"
+)
+step_names <- c(
+  load = "load", qc = "QC", normalise = "normalise", hvg = "HVG", pca = "PCA", harmony = "Harmony",
+  knn_snn = "kNN", cluster = "Leiden", cluster_fast = "fast clust.", umap = "UMAP", dge = "DGE"
+)
+
+for (m in names(metric_title)) {
+  step_heatmap(
+    labels_10m, paste0(metric_title[[m]], ": ", labels_10m), paste0(metric_file[[m]], "_parse_10m"),
+    height = 8.5, width = 11, base_size = 14, text_size = 4, metric = m,
+    caption = paste(
+      "Docker, 8 cores, 46 GiB cap without swap. One run each. CyteArc and Seurat had 4 h per step, the rest 60 min.",
+      "Grey: n/a (step not in that framework), OOM or error where the run died, - not reached.",
+      if (m == "time") {
+        "Dask defers normalisation to later steps. cluster_fast is not in the total. No tSNE at this size."
+      } else {
+        "GB is GiB here. Steps under ~1 s read the sample nearest their midpoint. No tSNE at this size."
+      },
+      sep = "\n"
+    )
+  )
+}
+
+fmt_dur <- function(s) fifelse(s < 5400, sprintf("%.0f min", s / 60), sprintf("%.1f h", s / 3600))
+
+# seconds since the first step started, up to the last memory sample
+trace_10m <- rbindlist(lapply(names(dirs_10m), function(col) {
+  d <- file.path("results/parse_10m", dirs_10m[[col]])
+  mem <- fread(file.path(d, "mem.csv"))
+  steps <- fread(file.path(d, "steps.csv"))
+  t0 <- if (nrow(steps)) steps$start[1] else mem$t[1]
+  mem[t >= t0, .(column = col, s = t - t0, gb = (as.numeric(anon_bytes) + shmem_bytes) / 1024^3)]
+}))
+steps_10m <- rbindlist(lapply(names(dirs_10m), function(col) {
+  steps <- fread(file.path("results/parse_10m", dirs_10m[[col]], "steps.csv"))
+  if (!nrow(steps)) return(NULL)
+  steps[, .(column = col, step, from = start - start[1], to = end - start[1])]
+}))
+sum_10m <- dt_all[size == "parse_10m", .(
+  family = sub(" .*", "", column[1]),
+  died = if (any(status != "ok")) step[status != "ok"][1] else NA_character_,
+  how = if (any(status != "ok")) status[status != "ok"][1] else NA_character_,
+  total = sum(seconds[step != "cluster_fast"], na.rm = TRUE),
+  peak_gb = peak_gb[1]
+), by = column]
+sum_10m <- merge(sum_10m, trace_10m[, .(elapsed = max(s)), by = column], by = "column")
+# a run that died shows the time to its death, a finished one its total
+sum_10m[, shown := fifelse(is.na(died), total, elapsed)]
+sum_10m[, reason := fifelse(how == "OOM", "out of memory", "crashed")]
+sum_10m[, time_lab := fifelse(
+  is.na(died), fmt_dur(shown), paste0(reason, " in ", step_names[died], " after ", fmt_dur(shown))
+)]
+sum_10m[, mem_lab := paste0(sprintf("%.1f", peak_gb), fifelse(is.na(died), "", ", died"))]
+sum_10m[, name := factor(names_10m[column], levels = rev(names_10m))]
+
+bars_10m <- function(x, lab, title) {
+  ggplot(sum_10m, aes(y = name)) +
+    geom_col(aes(x = .data[[x]], fill = family, alpha = is.na(died)), width = 0.62) +
+    scale_fill_manual(values = family_cols, guide = "none") +
+    scale_alpha_manual(values = c(`TRUE` = 1, `FALSE` = 0.4), guide = "none") +
+    labs(title = title, x = NULL, y = NULL) +
+    theme_bench(14) +
+    theme(panel.grid.major.y = element_blank(), plot.title.position = "panel")
+}
+p_time <- bars_10m("shown", "time_lab", "Wall time (hours)") +
+  geom_text(aes(x = shown, label = time_lab), hjust = 0, nudge_x = 250, size = 4.2, colour = ink) +
+  scale_x_continuous(
+    breaks = 3600 * 0:6, labels = 0:6, limits = c(0, 3600 * 8.4), expand = expansion(mult = 0)
+  )
+p_mem <- bars_10m("peak_gb", "mem_lab", "Peak memory (GiB); dotted: the 46 GiB cap") +
+  geom_vline(xintercept = cap_10m, linetype = "dotted", colour = ink_2) +
+  geom_text(
+    aes(x = peak_gb, label = mem_lab, hjust = fifelse(peak_gb > 35, 1.08, -0.12)),
+    size = 4.2, colour = ink
+  ) +
+  scale_x_continuous(breaks = c(0, 10, 20, 30, 40), limits = c(0, 48), expand = expansion(mult = 0)) +
+  theme(axis.text.y = element_blank())
+fig7 <- p_time + p_mem + plot_layout(widths = c(1.5, 1)) +
+  plot_annotation(
+    title = "Parse 10M PBMC: who gets through 9.3 million cells",
+    subtitle = "Load to UMAP in Docker with 8 cores and 46 GiB. Solid bars finished, pale bars died.",
+    caption = paste(
+      "One run each. CyteArc and Seurat had 4 h per step, the rest 60 min. bixverse-py's total leaves out cluster_fast (2 min).",
+      "Scanpy reads a Zarr store converted beforehand, which is not timed; the others read the gzipped h5ad. Peak of a run that died: up to its death.",
+      sep = "\n"
+    ),
+    theme = theme_bench(14)
+  )
+ggsave(file.path(fig_dir, "parse_10m_overview.png"), fig7, width = 14, height = 5.6, dpi = 300, bg = surface)
+ggsave(file.path(fig_dir, "parse_10m_overview.pdf"), fig7, width = 14, height = 5.6, bg = surface)
+
+#### figure 8: Parse 10M memory over the run ------------------------------------
+
+mem_panel <- function(col) {
+  tr <- trace_10m[column == col]
+  span <- max(tr$s)
+  # peak per bin, so thinning the 1 s samples keeps the spikes
+  tr <- tr[, .(gb = max(gb)), by = .(s = floor(s / span * 1500) / 1500 * span)]
+  st <- steps_10m[column == col]
+  info <- sum_10m[column == col]
+  if (!is.na(info$died)) st <- rbind(st, data.table(column = col, step = info$died, from = max(st$to), to = span))
+  st[, band := seq_len(.N) %% 2 == 0]
+  unit_s <- if (span > 5400) 3600 else 60
+  fill <- family_cols[[info$family]]
+  p <- ggplot(tr) +
+    geom_rect(data = st[band == TRUE], aes(xmin = from, xmax = to), ymin = -Inf, ymax = Inf, fill = grid_col, alpha = 0.55) +
+    geom_area(aes(s, gb), fill = fill, alpha = 0.25) +
+    geom_line(aes(s, gb), colour = fill, linewidth = 0.6) +
+    geom_hline(yintercept = cap_10m, linetype = "dotted", colour = ink_2) +
+    geom_text(
+      data = st[(to - from) / span > 0.01 + 0.0105 * nchar(step_names[step])], aes((from + to) / 2, 51, label = step_names[step]),
+      size = 3.2, colour = ink_2
+    ) +
+    scale_x_continuous(labels = function(v) v / unit_s, breaks = seq(0, span, if (unit_s == 60) 300 else 3600), limits = c(0, span),
+                       expand = expansion(mult = c(0, 0.02))) +
+    scale_y_continuous(breaks = c(0, 20, 40), limits = c(0, 54), expand = expansion(mult = 0)) +
+    labs(
+      title = names_10m[[col]],
+      subtitle = if (!is.na(info$died)) info$time_lab else {
+        paste0("finished in ", fmt_dur(span), if (info$family == "bixverse-py") ", fast clustering included")
+      },
+      x = if (unit_s == 60) "minutes" else "hours", y = "GiB"
+    ) +
+    theme_bench(13) +
+    theme(panel.grid.major.x = element_blank())
+  if (!is.na(info$died)) {
+    # the last samples can fall after the kill
+    p <- p + geom_point(data = tr[which.max(gb)], aes(s, gb), shape = 4, size = 3.5, stroke = 1.3, colour = ink)
+  }
+  p
+}
+fig8 <- wrap_plots(lapply(c("bixverse-py h5ad", "CyteArc h5ad", "Scanpy dask zarr", "Seurat BPCells"), mem_panel), ncol = 2) +
+  plot_annotation(
+    title = "Parse 10M PBMC: memory over the run",
+    subtitle = "Each panel has its own time axis. Dotted: the 46 GiB cap. Cross: the run was killed.",
+    caption = "cgroup anon plus shared memory, sampled once a second, without the page cache. Bands are steps; the short ones are not labelled. brisc died at load, not shown.",
+    theme = theme_bench(14)
+  )
+ggsave(file.path(fig_dir, "parse_10m_memory.png"), fig8, width = 14, height = 8.5, dpi = 300, bg = surface)
+ggsave(file.path(fig_dir, "parse_10m_memory.pdf"), fig8, width = 14, height = 8.5, bg = surface)
+
+#### figure 9: Parse 10M natively, CPU against GPU ------------------------------
+
+n10 <- nl_all[size == "parse_10m"]
+n10[, column := factor(column, levels = names(native_cols_fill))]
+n10[, name := factor(step_names[step], levels = rev(step_names))]
+n10_sum <- n10[, .(total = sum(seconds[step != "cluster_fast"]) / 60, peak_gb = peak_gb[1]), by = column]
+
+p_steps <- ggplot(n10, aes(seconds, name, fill = column)) +
+  geom_col(position = position_dodge2(width = 0.8, reverse = TRUE, padding = 0.12), width = 0.8) +
+  geom_text(
+    aes(label = sprintf("%.0f", seconds)),
+    position = position_dodge2(width = 0.8, reverse = TRUE), hjust = -0.25, size = 3.4, colour = ink
+  ) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.08))) +
+  labs(title = "Seconds per step", x = NULL, y = NULL)
+n10_bars <- function(x, fmt, title) {
+  ggplot(n10_sum, aes(.data[[x]], factor(column, levels = rev(levels(column))), fill = column)) +
+    geom_col(width = 0.7) +
+    geom_text(aes(label = sprintf(fmt, .data[[x]])), hjust = -0.15, size = 4.2, colour = ink) +
+    scale_x_continuous(expand = expansion(mult = c(0, 0.22))) +
+    scale_y_discrete(labels = function(v) sub("native ", "", v)) +
+    labs(title = title, x = NULL, y = NULL)
+}
+fig9 <- (p_steps | (n10_bars("total", "%.1f min", "Total (minutes)") / n10_bars("peak_gb", "%.1f", "Peak footprint (GiB)"))) +
+  plot_layout(widths = c(1.5, 1), guides = "collect") +
+  plot_annotation(
+    title = "Parse 10M PBMC natively: bixverse-py on the CPU against the GPU",
+    subtitle = "9,284,886 cells after QC, from the gzipped h5ad. M1 Max, 64 GB, 8 threads, no memory cap. One run each.",
+    caption = paste(
+      "Load, QC, HVG, Leiden and DGE run the same CPU code in all three. UMAP runs on wgpu in the MLX row too. fast clust. is not in the total.",
+      "Peak footprint from /usr/bin/time -l: another metric than the Docker figures, so they don't compare.",
+      sep = "\n"
+    ),
+    theme = theme_bench(14)
+  ) &
+  scale_fill_manual(values = native_cols_fill, labels = function(v) sub("native ", "", v), name = NULL) &
+  theme_bench(14) &
+  theme(panel.grid.major.y = element_blank(), legend.position = "bottom")
+ggsave(file.path(fig_dir, "parse_10m_native.png"), fig9, width = 14, height = 8.5, dpi = 300, bg = surface)
+ggsave(file.path(fig_dir, "parse_10m_native.pdf"), fig9, width = 14, height = 8.5, bg = surface)

@@ -1,0 +1,11 @@
+INFO: execution countsImportBand: read=1/2 compute=2/2 write=2/2 fetch=0.00s compute=0.00s readerWait=0.00s computeWait=0.00s held=0 reason=full request used
+INFO: execution countsImportBand: read=1/2 compute=2/2 write=2/2 fetch=0.00s compute=0.00s readerWait=0.00s computeWait=0.00s held=0 reason=full request used
+INFO: execution countsImportBand: read=1/2 compute=2/2 write=2/2 fetch=0.00s compute=0.00s readerWait=0.00s computeWait=0.00s held=0 reason=full request used
+INFO: execution countsImportBand: read=1/2 compute=2/2 write=2/2 fetch=0.00s compute=0.00s readerWait=0.00s computeWait=0.00s held=0 reason=full request used
+>>> load: 1311.9 s <<<
+>>> qc: 0.9 s <<<
+>>> hvg: 215.7 s <<<
+>>> normalise: 382.4 s <<<
+>>> pca: 492.7 s <<<
+
+exit=124

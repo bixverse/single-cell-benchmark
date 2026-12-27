@@ -3,9 +3,7 @@
 ## R bixverse refresh
 
 The R bixverse rows are out of the results until the R packages are
-refreshed. Their last runs (Docker 2026-11-12 on bixverse 0.9.0; native CPU,
-wgpu and MLX 2026-10-28 on bixverse 0.8.4 and bixverse.gpu 0.6.2) are in the
-git history.
+refreshed.
 
 - Rerun `bixverse` (mtx, h5ad) and its warm start in Docker on all six data
   sets, and `scripts/run_native.sh` with the R backend on the simulation.
@@ -16,7 +14,8 @@ git history.
 
 ## 10M
 
-[Results at 10M](results_10m.md) has one test run (bixverse-py natively on
-MLX). Still to run, per the plan there: bixverse (R and Python, Docker),
-Scanpy dask, CyteArc, Seurat + BPCells and brisc on `parse_10m`, then bixverse
-natively on the CPU against wgpu and MLX. `bench_10m` is not run.
+The Docker and native runs are in [Results at 10M](results_10m.md).
+
+- Save the Harmony embedding and score the donor mixing.
+- Find out why bixverse-py mixes more naive and memory T cells than CyteArc.
+- bixverse (R) once it is refreshed.
