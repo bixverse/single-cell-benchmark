@@ -199,8 +199,7 @@ history.
 ## Quality
 
 The clusters against Parse's own `cell_type` (18 types), from
-`scripts/score_10m.py`. That is an annotation, not a truth, and Parse derived it
-from this data. Purity is the share of cells whose type is the most common one in
+`scripts/score_10m.py`. That is an annotation, not a truth. Purity is the share of cells whose type is the most common one in
 their cluster. F1 is per cell type, for its best-matching cluster. Scanpy, Seurat
 and brisc have no clusters to score.
 
