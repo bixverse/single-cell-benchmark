@@ -374,6 +374,10 @@ Probe ARI from a single Leiden run swings by up to 0.1 on near-identical
 embeddings, as does native ARI between Seurat standard and BPCells, which run
 the same code. Purity and batch mixing are the stable scores.
 
+Parse 10M has no truth. `scripts/score_10m.py` scores its clusters against
+Parse's `cell_type` annotation, with the same ARI, NMI and F1 plus purity (share
+of cells whose type is the most common one in their cluster).
+
 ## Caveats
 
 - **Written by bixverse's author.** The harness, the parameter choices and
@@ -560,6 +564,7 @@ WARM=1 scripts/run.sh bixverse_py splat_100k       # or seurat_bpcells, cytearc
 
 uv run scripts/tables.py results   # add parse_10m for the 10M tables
 uv run scripts/score.py results/splat_100k data/splat_100k   # writes quality.csv
+uv run scripts/score_10m.py results/parse_10m data/parse_10m   # the same for Parse 10M
 
 # figures in docs/figures (ggplot2, patchwork)
 uv run scripts/tables.py --long results > docs/figures/results_long.csv

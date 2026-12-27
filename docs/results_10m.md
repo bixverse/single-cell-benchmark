@@ -1,7 +1,8 @@
 # Results: 10M cells
 
 The [Docker runs](#docker-runs) and the [native CPU and GPU
-runs](#native-runs-cpu-against-gpu) are in, the quality scores are not. The step up from [1M](results_1m.md): the
+runs](#native-runs-cpu-against-gpu) are in, with the clusterings
+[scored](#quality) against Parse's cell types. The step up from [1M](results_1m.md): the
 Parse Biosciences 10M PBMC data set, 12 donors treated with 90 cytokines plus
 a PBS control, in one experiment and one h5ad. It replaces the Tahoe-100M
 two-plate run planned earlier: a real donor batch effect for Harmony to
@@ -44,8 +45,8 @@ machine (Harmony 5 h 18 min, UMAP 2 h 25 min).
 - Frameworks: bixverse-py, Scanpy dask, CyteArc, Seurat + BPCells, and brisc to
   show where in-memory ends. Then bixverse-py natively on the CPU against wgpu
   and MLX. bixverse (R) waits for its refresh.
-- Scores: cluster ARI against `cell_type`, donor mixing after Harmony. Not
-  implemented yet.
+- Scores: clusters against `cell_type`. Donor mixing after Harmony is not scored,
+  as the 10M runs don't save their embeddings.
 
 omicverse from disk is out: its COSG on a two-group subset of the h5ad ran out
 of memory at 12 GB on 1,379 cells.
@@ -144,7 +145,7 @@ of a failed run are up to the point it died. No run swapped.
 - **brisc** dies at the load after writing about 150 GB: a reader process fails
   with exit code -7. The peak doesn't show what it needs.
 
-Not scored yet: ARI against `cell_type` and donor mixing are still missing.
+The clusterings are scored [below](#quality).
 
 ## Native runs: CPU against GPU
 
@@ -189,9 +190,51 @@ the 9,284,886 cells of the Docker runs.
   against those two 0.76 and 0.79, MLX lower at 0.69 and 0.66. CyteArc
   against any of them 0.51 to 0.52.
 
+What that means against the cell types is in [Quality](#quality).
+
 An older MLX run on 0.5.1 (24 December 2026) took 1,171 s with the markers on
 `cell_type`, and wgpu failed at PCA on its buffer limit. Both are in the git
 history.
+
+## Quality
+
+The clusters against Parse's own `cell_type` (18 types), from
+`scripts/score_10m.py`. That is an annotation, not a truth, and Parse derived it
+from this data. Purity is the share of cells whose type is the most common one in
+their cluster. F1 is per cell type, for its best-matching cluster. Scanpy, Seurat
+and brisc have no clusters to score.
+
+| run | step | clusters | ARI | NMI | purity | mean F1 | ARI donor |
+|---|---|--:|--:|--:|--:|--:|--:|
+| bixverse-py Docker | Leiden | 34 | 0.363 | 0.643 | 0.770 | 0.739 | 0.020 |
+| bixverse-py native CPU | Leiden | 35 | 0.365 | 0.644 | 0.772 | 0.740 | 0.020 |
+| bixverse-py native wgpu | Leiden | 38 | **0.385** | 0.656 | 0.789 | **0.781** | 0.021 |
+| bixverse-py native MLX | Leiden | 37 | 0.350 | 0.645 | 0.751 | 0.718 | 0.019 |
+| CyteArc Docker | Leiden | 30 | 0.377 | **0.694** | **0.856** | 0.753 | 0.021 |
+| bixverse-py Docker | cluster_fast (qd) | 22 | 0.525 | 0.699 | 0.792 | 0.683 | 0.023 |
+| bixverse-py native CPU | cluster_fast (qd) | 22 | 0.496 | 0.686 | 0.789 | 0.640 | 0.023 |
+| bixverse-py native wgpu | cluster_fast (qd) | 20 | 0.487 | 0.675 | 0.736 | 0.601 | 0.023 |
+| bixverse-py native MLX | cluster_fast (qd) | 22 | 0.512 | 0.688 | 0.784 | 0.637 | 0.023 |
+
+Bold is the best of the Leiden rows.
+
+- **CyteArc has the cleaner clusters.** Purity 0.86 with 30 clusters, against 0.75
+  to 0.79 with 34 to 38 for bixverse-py, and the higher NMI. ARI is level. The gap
+  is naive against memory T cells: 7% of all cells are CD4 memory cells in a
+  mostly CD4 naive cluster in bixverse-py (Docker, CPU and wgpu), 2% in CyteArc.
+  The why is not checked: the pipelines differ in normalisation, PCA, Harmony
+  passes and graph.
+- **ARI is low for everyone (0.35 to 0.39)** because Leiden at resolution 1 splits
+  the big T cell and monocyte types into several clusters. The fast clustering
+  scores higher (0.49 to 0.53) with 20 to 22 clusters, but it loses rare types:
+  the worst F1 is 0.01 to 0.03, against 0.28 to 0.31 for Leiden.
+- **MLX is the weakest of the bixverse-py runs, by a little.** Purity 0.751 against
+  0.770 to 0.789. It puts 65% of the MAIT cells in a CD4 memory cluster, where the
+  other three keep 83 to 85% in a cluster of their own (F1 0.44 against 0.78 to
+  0.80). One run, so whether that's MLX or Leiden landing elsewhere is open.
+- **B cells, NK, CD16 monocytes and dendritic cells are easy**, F1 0.85 and up
+  everywhere. NKT is hard for everyone (0.28 to 0.34).
+- **No donor clusters.** ARI against the donor is 0.02 in every run.
 
 ## Earlier attempts in Docker
 
