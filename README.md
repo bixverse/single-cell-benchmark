@@ -1,5 +1,13 @@
 # single-cell-benchmark
 
+**Want to analyse 10 million cells in 24 GB of memory? Think that's not possible?
+Well...**
+
+bixverse-py takes 9.7M PBMCs from a gzipped h5ad through QC, HVG, PCA, Harmony,
+kNN, Leiden, DGE and UMAP in 13 minutes. On a MacBook, in Docker with 8 cores
+and a hard 24 GiB cap, no swap, no GPU. Peak: 21.5 GiB.
+[Here's how everyone else does](#parse-10m-pbmc).
+
 ## Description
 
 How far do single cell frameworks get on a MacBook Air class machine, and do
@@ -149,11 +157,12 @@ data set, 9.7M cells from 12 donors treated with 90 cytokines, in one gzipped
 h5ad (44 GB on disk, about 226 GB of counts in memory). Out-of-core designs
 only, plus one brisc attempt, in Docker with 8 cores and a 46 GiB cap (49 GB):
 Harmony on the donors, Leiden, DGE for five cytokines against PBS, UMAP. One run
-each.
+each, plus one of bixverse-py under a 24 GiB cap; nobody else was run at that.
 
 | framework | outcome | time | peak, GiB |
 |---|---|--:|--:|
-| bixverse-py | finished | **14 min** | 21.3 |
+| bixverse-py | finished | 14 min | 21.3 |
+| bixverse-py, 24 GiB cap | finished | **13 min** | 21.5 |
 | CyteArc† | finished | 6.5 h | **20.3** |
 | Scanpy dask (Zarr) | OOM in Leiden | after 28 min | 45.9 |
 | Seurat BPCells† | OOM in Leiden | after 3.5 h | 45.9 |
@@ -164,7 +173,7 @@ Scanpy's Zarr conversion is not timed.
 
 bixverse-py is 28x faster than CyteArc at about the same memory. Against Parse's
 cell types the two are level on ARI (0.36 and 0.38), but CyteArc's clusters are
-purer (0.86 against 0.77): bixverse-py mixes more naive and memory T cells. We haven't tested why
+purer (0.86 against 0.77 to 0.79): bixverse-py mixes more naive and memory T cells. We haven't tested why
 ([candidates](docs/results_10m.md#why-is-cytearc-cleaner)). Natively on macOS
 bixverse-py takes 8.7 min on the CPU, 7.9 on wgpu and 7.5 on MLX, so the GPU barely
 pays here either. Per-step tables, memory over the runs, the native runs and the

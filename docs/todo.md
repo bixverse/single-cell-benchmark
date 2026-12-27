@@ -18,5 +18,4 @@ The Docker and native runs are in [Results at 10M](results_10m.md).
 
 - Save the Harmony embedding and score the donor mixing.
 - Find out why bixverse-py mixes more naive and memory T cells than CyteArc.
-- Rerun MLX: one run put most MAIT cells in a CD4 memory cluster.
 - bixverse (R) once it is refreshed.

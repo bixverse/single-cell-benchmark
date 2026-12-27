@@ -21,6 +21,7 @@ import polars as pl
 results, data = Path(sys.argv[1]), Path(sys.argv[2])
 RUNS = {
     "bixverse-py (Docker)": "bixverse_py_h5ad",
+    "bixverse-py (Docker, 24 GiB)": "bixverse_py_h5ad_24g",
     "bixverse-py (native CPU)": "bixverse_py_native",
     "bixverse-py (native wgpu)": "bixverse_py_gpu",
     "bixverse-py (native MLX)": "bixverse_py_mlx",

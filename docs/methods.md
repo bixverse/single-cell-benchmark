@@ -560,6 +560,7 @@ WARM=1 scripts/run.sh bixverse_py splat_100k       # or seurat_bpcells, cytearc
 
 uv run scripts/tables.py results   # add parse_10m for the 10M tables
 uv run scripts/score.py results/splat_100k data/splat_100k   # writes quality.csv
+INPUT=h5ad TAG=h5ad_24g MEM=24g MEMSWAP=24g STEP_TIMEOUT=3600 scripts/run.sh bixverse_py parse_10m   # the 24 GiB run
 uv run scripts/score_10m.py results/parse_10m data/parse_10m   # the same for Parse 10M
 
 # figures in docs/figures (ggplot2, patchwork)
