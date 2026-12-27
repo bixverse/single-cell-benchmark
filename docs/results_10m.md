@@ -1,7 +1,7 @@
 # Results: 10M cells
 
-Work in progress: the first Docker runs are [in](#docker-runs), Seurat + BPCells
-is still to be rerun with a longer limit. The step up from [1M](results_1m.md): the
+Work in progress: the [Docker runs](#docker-runs) are in, the quality scores and
+the native CPU, wgpu and MLX rows are not. The step up from [1M](results_1m.md): the
 Parse Biosciences 10M PBMC data set, 12 donors treated with 90 cytokines plus
 a PBS control, in one experiment and one h5ad. It replaces the Tahoe-100M
 two-plate run planned earlier: a real donor batch effect for Harmony to
@@ -90,26 +90,26 @@ Docker rows.
 
 ## Docker runs
 
-25 and 26 December 2026, one run each, versions as at [1M](results_1m.md).
+25 to 27 December 2026, one run each, versions as at [1M](results_1m.md).
 9,284,886 cells after QC in both runs that finished. bixverse-py is through in
-14 min, CyteArc in 6.5 h: 28x slower at about the same memory. Nobody else has
-finished yet.
+14 min, CyteArc in 6.5 h: 28x slower at about the same memory. Nobody else
+finishes at the 46 GB cap.
 
-| step (s) | bixverse-py h5ad | Scanpy dask zarr | CyteArc h5ad (4 h limit) | Seurat BPCells h5ad | brisc h5ad |
+| step (s) | bixverse-py h5ad | Scanpy dask zarr | CyteArc h5ad (4 h limit) | Seurat BPCells h5ad (4 h limit) | brisc h5ad |
 |---|---|---|---|---|---|
-| load | 477.2 | 560.9 | 1319.3 | 1462.2 | **error 1** |
-| qc | 10.6 | 97.3 | 0.9 | 122.0 | - |
-| normalise | n/a | 0.0 | 374.8 | 73.2 | - |
-| hvg | 17.9 | 423.8 | 204.7 | 426.6 | - |
-| pca | 35.5 | 235.2 | 491.8 | **TIMEOUT** (60 min) | - |
-| harmony | 26.1 | 65.0 | 4533.4 | - | - |
-| knn_snn | 89.9 | 194.7 | 3444.5 | - | - |
-| cluster | 47.4 | **OOM** | 73.4 | - | - |
+| load | 477.2 | 560.9 | 1319.3 | 1458.0 | **error 1** |
+| qc | 10.6 | 97.3 | 0.9 | 122.1 | - |
+| normalise | n/a | 0.0 | 374.8 | 75.9 | - |
+| hvg | 17.9 | 423.8 | 204.7 | 425.5 | - |
+| pca | 35.5 | 235.2 | 491.8 | 8153.3 | - |
+| harmony | 26.1 | 65.0 | 4533.4 | 1072.9 | - |
+| knn_snn | 89.9 | 194.7 | 3444.5 | 1233.0 | - |
+| cluster | 47.4 | **OOM** | 73.4 | **OOM** | - |
 | cluster_fast (qd) | 118.8 | n/a | n/a | n/a | n/a |
 | dge | 39.3 | - | 875.3 | - | - |
 | umap | 98.7 | - | 12088.9 | - | - |
 | **total** | **843** | failed | **23407** | failed | failed |
-| **peak GB** | **21.3** | **45.9** | **20.3** | **7.3** | **2.1** |
+| **peak GB** | **21.3** | **45.9** | **20.3** | **45.9** | **2.1** |
 | on-disk store GB | 42.9 | 0.0 | 110.5 | 59.0 | 0.0 |
 | Leiden clusters | 34 | - | 30 | - | - |
 
@@ -123,8 +123,12 @@ of a failed run are up to the point it died. No run swapped.
 - **CyteArc** timed out at Harmony in its 60 min run, after 2,404 s of finished
   steps. With 4 h per step Harmony takes 76 min, the kNN 57 min and UMAP 3 h
   21 min.
-- **Seurat + BPCells** has the lowest memory of the runs that got past the load,
-  but PCA doesn't finish in 60 min. The 4 h run is still to come.
+- **Seurat + BPCells** timed out at PCA in its 60 min run. With 4 h per step PCA
+  takes 2 h 16 min and it gets to the sNN graph in 12,541 s, 3.5 h. Then it dies
+  at the 46 GB cap in the Leiden step (`FindClusters`, `algorithm = 4`), under
+  2 min in. BPCells does its job: the peak is 13.2 GB up to PCA. Harmony and the
+  graph take it to 32.5 GB, and Leiden goes from 21 GB to the cap in about 20 s.
+  Whether that's the igraph conversion or Leiden itself we haven't checked.
 - **brisc** dies at the load after writing about 150 GB: a reader process fails
   with exit code -7. The peak doesn't show what it needs.
 
