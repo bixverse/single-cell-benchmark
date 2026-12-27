@@ -216,7 +216,7 @@ Bold is the best of the Leiden rows.
 
 - **CyteArc has the cleaner clusters.** Purity 0.86 with 30 clusters, against 0.75
   to 0.79 with 34 to 38 for bixverse-py, and the higher NMI. ARI is level. The gap
-  is naive against memory T cells: 9 to 10% of all cells are CD4 naive in a mostly
+  is naive against memory T cells: 8 to 10% of all cells are CD4 naive in a mostly
   CD4 memory cluster or the other way round in bixverse-py, 5% in CyteArc. It
   holds in all five bixverse-py runs, so it isn't run-to-run noise.
   We haven't tested why, see [below](#why-is-cytearc-cleaner).
