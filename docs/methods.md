@@ -5,7 +5,7 @@
 - **Machine**: M1 Max, Docker Desktop, containers capped at
   `--cpus=8 --memory=24g`. The VM itself has ~23.4 GB plus ~4 GB swap, and that
   is the limit that actually bites. Slightly stricter than an Air. The 10M runs
-  use a bigger VM (48.9 GB) and `MEM=46g MEMSWAP=46g`, so they do not compare
+  use a bigger VM (48.9 GiB) and `MEM=46g MEMSWAP=46g`, so they do not compare
   with the 1M tables; see [results_10m](results_10m.md).
 - **GPU**: Docker has no Metal access, so the GPU rows run natively on macOS
   (`scripts/run_native.sh`, `TOOL=py`), on macOS 27.0.1 with Python 3.12.
@@ -13,7 +13,7 @@
   Native runs skip the VM, so their I/O and compute are faster than in
   Docker; the GPU rows are therefore compared against the bixverse-py CPU
   pipeline run natively too (`BACKEND=cpu`, same parameters as the Docker
-  run), in their own tables. Simulation only. No memory cap there. Peak
+  run), in their own tables. Simulation and Parse 10M only. No memory cap there. Peak
   memory is the process's peak footprint from `/usr/bin/time -l`: dirty
   anonymous and compressed memory plus the process's Metal allocations, but
   not clean file-backed pages, so like cgroup anon it does not charge the
@@ -23,7 +23,8 @@
   library (`brew install mlx-c`, here mlx-c 0.7.0 against MLX 0.32.3) and
   bixverse-gpu built from source with `--features mlx` (tag `py-v0.6.1`); the
   PyPI wheel has no MLX. Apple Silicon only. PCA,
-  Harmony, the kNN, the fast clustering's k-means, UMAP and tSNE run on MLX;
+  Harmony, the kNN and the fast clustering's k-means run on MLX. UMAP and tSNE
+  stay on wgpu, as the Python GPU embeddings have no MLX path in these runs;
   Leiden, DGE and the loaders are the same CPU code as the GPU row.
 - **Memory**: cgroup `anon` sampled once a second (`docker/monitor.sh`). Page
   cache is excluded, so streaming tools are not charged for their files. This
@@ -50,7 +51,8 @@
   (`LOAD_ONLY=1`), is 3.7 GB on 1M simulated cells, against 12.5 GB after a
   full run.
 - **Watchdog**: a run is killed when no step finishes for `STEP_TIMEOUT`
-  seconds (45 min by default, 60 min for the 10M runs). The tables mark it as
+  seconds (45 min by default; 60 min for the 10M runs, 4 h for the second runs of
+  CyteArc and Seurat + BPCells there). The tables mark it as
   **TIMEOUT**.
 - **Repeats**: one per run. Treat differences of a few seconds as noise.
 - **bixverse**: loaders run at their default `csc_mem_gb = 8`; the sNN kNN is
@@ -386,7 +388,8 @@ the same code. Purity and batch mixing are the stable scores.
   measured yet.
 - **Peak memory includes tSNE.** It is the whole-run peak.
 - **Docker on macOS runs in a VM.** bixverse-py from mtx runs 1.09x to 1.17x
-  faster natively without tSNE (43 against 37 s at 1M). The other frameworks likely pay a similar VM
+  faster natively without tSNE (43 against 37 s at 1M), and 1.6x at 10M from
+  h5ad (843 against 522 s), most of it in the load. The other frameworks likely pay a similar VM
   tax; only bixverse was run both ways. On a Linux host it should be smaller;
   not measured.
 - **Splat is the easy case.** No gene-gene structure beyond the DE, no
@@ -516,6 +519,7 @@ uv run scripts/to_h5ad.py data/parse_100k
 # batch, the DGE contrasts and no tSNE for parse_10m* itself
 uv run scripts/prep_10m.py data/parse_10m   # DGE.zarr and the csv side files
 MEM=46g MEMSWAP=46g STEP_TIMEOUT=3600 INPUT=dask_zarr TAG=dask_zarr scripts/run.sh scanpy parse_10m
+TOOL=py BACKEND=cpu scripts/run_native.sh parse_10m   # or wgpu, mlx
 
 # simulation (splatter-sc 0.1.1: cargo install splatter-sc --version 0.1.1).
 # The configs in sim/ are committed; they came from these two lines
@@ -554,7 +558,7 @@ INPUT=disk TAG=disk scripts/run.sh omicverse <dataset>   # streams the h5ad; INP
 # warm start: reconnect to what the last cold run left in the scratch volume
 WARM=1 scripts/run.sh bixverse_py splat_100k       # or seurat_bpcells, cytearc
 
-uv run scripts/tables.py results
+uv run scripts/tables.py results   # add parse_10m for the 10M tables
 uv run scripts/score.py results/splat_100k data/splat_100k   # writes quality.csv
 
 # figures in docs/figures (ggplot2, patchwork)

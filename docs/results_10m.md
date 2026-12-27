@@ -1,7 +1,7 @@
 # Results: 10M cells
 
-Work in progress: the [Docker runs](#docker-runs) are in, the quality scores and
-the native CPU, wgpu and MLX rows are not. The step up from [1M](results_1m.md): the
+The [Docker runs](#docker-runs) and the [native CPU and GPU
+runs](#native-runs-cpu-against-gpu) are in, the quality scores are not. The step up from [1M](results_1m.md): the
 Parse Biosciences 10M PBMC data set, 12 donors treated with 90 cytokines plus
 a PBS control, in one experiment and one h5ad. It replaces the Tahoe-100M
 two-plate run planned earlier: a real donor batch effect for Harmony to
@@ -23,15 +23,16 @@ CC BY-NC 4.0.
 - obs: `donor` (12), `cytokine` (91 values, PBS included), `treatment` (PBS or
   cytokine), `cell_type` (18), `sample`, plus Parse's own QC columns.
 
-At that size nothing that holds the counts in memory fits a 48 GB cap; only
+At that size nothing that holds the counts in memory fits the 46 GiB cap; only
 the out-of-core designs run, plus one brisc attempt to show where in-memory
 ends. Parse's own Scanpy tutorial on this file took about 13 h on a large
 machine (Harmony 5 h 18 min, UMAP 2 h 25 min).
 
 ## Plan
 
-- Docker, 8 cores, 46 GB cap without swap, one framework at a time, cold file
-  cache. The VM has 48.9 GB, so a 48 GB cap would leave the system nothing.
+- Docker, 8 cores, 46 GiB cap (49 GB) without swap, one framework at a time,
+  cold file cache. The VM has 48.9 GiB, so a 48 GiB cap would leave the system
+  nothing. Memory and store sizes below are GiB.
 - 60 min per step instead of the 45 min at 1M. A run is killed when no step
   finishes in that time. CyteArc and Seurat + BPCells hit it and get a second
   run at 4 h per step.
@@ -41,8 +42,8 @@ machine (Harmony 5 h 18 min, UMAP 2 h 25 min).
 - DGE: IFN-gamma, IFN-beta, TNF-alpha, IL-4 and IL-2, each against PBS. 95k to
   111k cells per cytokine, 630k for PBS (before QC).
 - Frameworks: bixverse-py, Scanpy dask, CyteArc, Seurat + BPCells, and brisc to
-  show where in-memory ends. Then bixverse natively on the CPU against wgpu and
-  MLX. bixverse (R) waits for its refresh.
+  show where in-memory ends. Then bixverse-py natively on the CPU against wgpu
+  and MLX. bixverse (R) waits for its refresh.
 - Scores: cluster ARI against `cell_type`, donor mixing after Harmony. Not
   implemented yet.
 
@@ -77,6 +78,9 @@ What could bias it:
   rounds and 243 passes. So 6x the passes, on top of about 29x the time per
   pass.
 - One run each, no repeats.
+- Docker on macOS costs more here than at 1M: bixverse-py takes 843 s in Docker
+  and 522 s natively, 252 of the 321 s difference in the load. The other
+  frameworks likely pay for it too, but only bixverse-py ran both ways.
 - brisc needs at least 150 GB for the counts. Its reader falls back to a file on
   disk when `/dev/shm` is too small, so it dies with a bus error (exit code -7
   of a reader process), not a clean out-of-memory kill. We think the VM disk
@@ -93,7 +97,15 @@ Docker rows.
 25 to 27 December 2026, one run each, versions as at [1M](results_1m.md).
 9,284,886 cells after QC in both runs that finished. bixverse-py is through in
 14 min, CyteArc in 6.5 h: 28x slower at about the same memory. Nobody else
-finishes at the 46 GB cap.
+finishes at the 46 GiB cap.
+
+![Wall time and peak memory at 10M cells in Docker](figures/parse_10m_overview.png)
+
+![Memory over the run for bixverse-py, CyteArc, Scanpy dask and Seurat with BPCells](figures/parse_10m_memory.png)
+
+![Wall time per step at 10M cells, against the fastest per step](figures/steps_heatmap_parse_10m.png)
+
+![Peak memory per step at 10M cells, against the leanest per step](figures/steps_memory_heatmap_parse_10m.png)
 
 | step (s) | bixverse-py h5ad | Scanpy dask zarr | CyteArc h5ad (4 h limit) | Seurat BPCells h5ad (4 h limit) | brisc h5ad |
 |---|---|---|---|---|---|
@@ -109,15 +121,15 @@ finishes at the 46 GB cap.
 | dge | 39.3 | - | 875.3 | - | - |
 | umap | 98.7 | - | 12088.9 | - | - |
 | **total** | **843** | failed | **23407** | failed | failed |
-| **peak GB** | **21.3** | **45.9** | **20.3** | **45.9** | **2.1** |
-| on-disk store GB | 42.9 | 0.0 | 110.5 | 59.0 | 0.0 |
+| **peak GiB** | **21.3** | **45.9** | **20.3** | **45.9** | **2.1** |
+| on-disk store GiB | 42.9 | 0.0 | 110.5 | 59.0 | 0.0 |
 | Leiden clusters | 34 | - | 30 | - | - |
 
 As at 1M, `cluster_fast` stays out of the total (962 s with it). Peak and store
 of a failed run are up to the point it died. No run swapped.
 
 - **Scanpy dask** gets to the kNN graph in 1,577 s, against 657 s for
-  bixverse-py. Then it dies at the 46 GB cap in the Leiden step, 2 min in. From
+  bixverse-py. Then it dies at the 46 GiB cap in the Leiden step, 2 min in. From
   the source and the memory trace, it's the graph conversion for igraph and not
   Leiden itself: every edge goes into a Python list of tuples. Not profiled.
 - **CyteArc** timed out at Harmony in its 60 min run, after 2,404 s of finished
@@ -125,25 +137,71 @@ of a failed run are up to the point it died. No run swapped.
   21 min.
 - **Seurat + BPCells** timed out at PCA in its 60 min run. With 4 h per step PCA
   takes 2 h 16 min and it gets to the sNN graph in 12,541 s, 3.5 h. Then it dies
-  at the 46 GB cap in the Leiden step (`FindClusters`, `algorithm = 4`), under
-  2 min in. BPCells does its job: the peak is 13.2 GB up to PCA. Harmony and the
-  graph take it to 32.5 GB, and Leiden goes from 21 GB to the cap in about 20 s.
+  at the 46 GiB cap in the Leiden step (`FindClusters`, `algorithm = 4`), under
+  2 min in. BPCells does its job: the peak is 13.2 GiB up to PCA. Harmony and the
+  graph take it to 32.5 GiB, and Leiden goes from 21 GiB to the cap in about 20 s.
   Whether that's the igraph conversion or Leiden itself we haven't checked.
 - **brisc** dies at the load after writing about 150 GB: a reader process fails
   with exit code -7. The peak doesn't show what it needs.
 
-Not scored yet: cluster ARI and donor mixing are still missing, so the cluster
-counts are all there is on quality.
+Not scored yet: ARI against `cell_type` and donor mixing are still missing.
+
+## Native runs: CPU against GPU
+
+![bixverse-py natively at 10M cells: seconds per step, total and peak footprint for CPU, wgpu and MLX](figures/parse_10m_native.png)
+
+27 December 2026, one run each: bixverse-py 0.6.1 and bixverse-gpu 0.6.1 on
+macOS (M1 Max, 64 GB, 8 threads, no memory cap), same h5ad, cold file cache,
+`TOOL=py BACKEND=cpu|wgpu|mlx scripts/run_native.sh parse_10m`. All three keep
+the 9,284,886 cells of the Docker runs.
+
+| step (s) | native CPU | native wgpu | native MLX |
+|---|---|---|---|
+| load | 224.8 | 210.3 | 220.0 |
+| qc | 5.9 | 5.9 | 6.0 |
+| hvg | 15.3 | 14.6 | 15.3 |
+| pca | 31.7 | 65.9 | 28.3 |
+| harmony | 26.4 | 14.7 | 17.0 |
+| knn_snn | 82.1 | 60.3 | 53.7 |
+| cluster | 39.4 | 39.6 | 40.2 |
+| cluster_fast (qd) | 87.5 | 26.7 | 24.1 |
+| dge | 26.5 | 27.1 | 27.8 |
+| umap | 69.9 | 33.4 | 41.6 |
+| **total** | **522** | **472** | **450** |
+| **peak footprint GiB** | **30.1** | **52.9** | **43.8** |
+| on-disk store GiB | 42.9 | 42.9 | 42.9 |
+| Leiden clusters | 35 | 38 | 37 |
+
+- **The GPU still barely pays.** 1.1x for wgpu and 1.2x for MLX over the same
+  pipeline on the CPU. Load, QC, HVG, Leiden and DGE run the same CPU code in
+  every row and make up 60% of the CPU total, load alone 43%.
+- **PCA is where the backends part.** The SVD takes 23 s on the CPU, 57 s on
+  wgpu and 19 s on MLX. The HVG matrix doesn't fit one wgpu buffer at this size,
+  so wgpu works on it in blocks. How much of the gap that explains is not
+  measured.
+- **Harmony, kNN and UMAP are 1.4x to 2.1x faster on the GPU.** UMAP runs on wgpu
+  in the MLX row too, so 33 against 42 s is run-to-run noise or what MLX still
+  holds in memory; not checked.
+- **It costs memory.** 14 to 23 GiB more than the CPU. The footprint is another
+  metric than the Docker peak, so the two don't compare.
+- **The Leiden labels differ between backends, but so does the CPU against
+  itself.** ARI 0.81 for the same CPU code in Docker against natively. wgpu
+  against those two 0.76 and 0.79, MLX lower at 0.69 and 0.66. CyteArc
+  against any of them 0.51 to 0.52.
+
+An older MLX run on 0.5.1 (24 December 2026) took 1,171 s with the markers on
+`cell_type`, and wgpu failed at PCA on its buffer limit. Both are in the git
+history.
 
 ## Earlier attempts in Docker
 
-One run each on 19 and 20 December 2026, 45 min per step, 46 GB cap unless
+One run each on 19 and 20 December 2026, 45 min per step, 46 GiB cap unless
 stated. Not benchmark rows: the settings above came out of them.
 
 | run | outcome | peak memory |
 |---|---|---|
 | bixverse-py 0.6.0 | finished, 1,035 s | 22.2 GiB |
-| bixverse-py 0.6.0, 24 GB cap | finished, 973 s | 22.5 GiB |
+| bixverse-py 0.6.0, 24 GiB cap | finished, 973 s | 22.5 GiB |
 | CyteArc | TIMEOUT at Harmony, after 2,430 s of finished steps | 20.2 GiB |
 | Scanpy dask, h5ad | TIMEOUT at load | 10.1 GiB |
 | Seurat + BPCells, h5ad without its own copy | TIMEOUT at load | 2.6 GiB |
@@ -151,45 +209,3 @@ stated. Not benchmark rows: the settings above came out of them.
 
 The bixverse totals leave out the markers on `cell_type` that those runs also
 did (85 and 90 s). Peak memory is cgroup anon plus shmem, as at 1M.
-
-## First test run: bixverse-py natively on MLX
-
-One run, not a benchmark row: native macOS (Apple Silicon, 10 cores, 64 GB,
-no memory cap), cold file cache, `BACKEND=mlx TOOL=py scripts/run_native.sh
-parse_10m` (`pipelines/bixverse_10m.py`). bixverse 0.5.1 with bixverse-gpu
-built from `py-v0.5.1` with the `mlx` feature. QC as at 1M (MT < 5%, library
-size >= 750, >= 250 genes), Harmony on `donor`, DGE of IFN-gamma, IFN-beta,
-TNF-alpha, IL-4 and IL-2 each against PBS (Wilcoxon), UMAP, then markers on
-`cell_type` under a 45 min budget. No tSNE. PCA, Harmony, kNN and the k-means
-of `cluster_fast` run on MLX; UMAP on wgpu (the Python GPU embeddings have no
-MLX path); Leiden and DGE on the CPU.
-
-9,697,974 cells loaded (18.83 billion non-zeros), 9,284,886 after QC; 37
-Leiden clusters, 20 fast clusters.
-
-| step | s | sampled RSS GB |
-|---|---|---|
-| load (h5ad to store, CSR to CSC in 19 phases) | 385.4 | 36.5 |
-| qc | 21.1 | 33.6 |
-| hvg | 17.2 | 21.7 |
-| pca (MLX, block Lanczos, 30 PCs) | 27.6 | 18.7 |
-| harmony (MLX) | 19.3 | 9.4 |
-| knn_snn (MLX NNDescent) | 58.0 | 16.4 |
-| cluster (Leiden) | 72.8 | 26.5 |
-| cluster_fast (qd) | 25.7 | 27.9 |
-| dge (5 cytokines against PBS) | 113.1 | 49.8 |
-| umap (wgpu) | 378.4 | 44.9 |
-| markers on `cell_type` (18 groups) | 78.0 | 37.3 |
-| **total** | **1202 (20.0 min)** | |
-
-Peak memory footprint (`/usr/bin/time -l`) 66.8 GB, above the machine's
-64 GB, so the run used compressed memory or swap, around the DGE and UMAP
-steps. Sampled RSS includes resident pages of the memory-mapped store files,
-so it overstates the heap; the split was not measured. On-disk store 45 GB.
-
-The HVG matrix holds 1.23 billion non-zeros after QC. wgpu fails at PCA on
-it, cleanly: `A GPU buffer of 4905779144 bytes exceeds this device's
-per-binding limit of 4294967292 bytes` (one 4 B array of the HVG matrix; run
-without a cold cache, `results/parse_10m/bixverse_py_gpu/`). MLX has its own
-ceiling at 2^31 non-zeros per array. Splitting the GPU PCA matrix into row
-blocks would lift both; not done yet.

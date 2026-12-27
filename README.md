@@ -20,8 +20,8 @@ shuffle, the layout `sc.write` and `anndata.write_h5ad(compression="gzip")`
 give). Decompression counts as part of the load, and every run starts from a
 cold file cache. All six data sets take 19 GB on disk.
 
-The benchmarks ran within Docker on a MacBook M1 Max. Next up: the Parse 10M
-PBMC data set, see [below](#work-in-progress-parse-10m-pbmc).
+The benchmarks ran within Docker on a MacBook M1 Max. The out-of-core designs
+also get the Parse 10M PBMC data set, see [below](#parse-10m-pbmc).
 
 ## Headline
 
@@ -140,15 +140,32 @@ with BPCells. Against in-memory Scanpy at 500k bixverse-py is 11x faster at 40%
 of the memory. Per-step tables, the per-step memory heatmaps, the warm start
 and the scaling figures are in [results](docs/results_1m.md).
 
-## Work in progress: Parse 10M PBMC
+## Parse 10M PBMC
+
+[![Wall time and peak memory at 10M cells in Docker](docs/figures/parse_10m_overview.png)](docs/figures/parse_10m_overview.png)
 
 The next step up: the [Parse 10M PBMC](https://www.parsebiosciences.com/datasets/10-million-human-pbmcs-in-a-single-experiment/)
 data set, 9.7M cells from 12 donors treated with 90 cytokines, in one gzipped
 h5ad (44 GB on disk, about 226 GB of counts in memory). Out-of-core designs
-only, plus one brisc attempt, at a 48 GB cap and 5 h per run: Harmony on the
-donors, Leiden scored against Parse's cell types, DGE for a handful of
-cytokines against PBS, UMAP last. Then bixverse on the CPU against wgpu and
-MLX. Plan and status in [results_10m](docs/results_10m.md).
+only, plus one brisc attempt, in Docker with 8 cores and a 46 GiB cap (49 GB):
+Harmony on the donors, Leiden, DGE for five cytokines against PBS, UMAP. One run
+each, no quality scores yet.
+
+| framework | outcome | time | peak, GiB |
+|---|---|--:|--:|
+| bixverse-py | finished | **14 min** | 21.3 |
+| CyteArc† | finished | 6.5 h | **20.3** |
+| Scanpy dask (Zarr) | OOM in Leiden | after 28 min | 45.9 |
+| Seurat BPCells† | OOM in Leiden | after 3.5 h | 45.9 |
+| brisc | crashed at load | after 4 min | - |
+
+† Timed out at 60 min per step, so these are second runs with 4 h per step.
+Scanpy's Zarr conversion is not timed.
+
+bixverse-py is 28x faster than CyteArc at about the same memory. Natively on
+macOS it takes 8.7 min on the CPU, 7.9 on wgpu and 7.5 on MLX, so the GPU barely
+pays here either. Per-step tables, memory over the runs, the native runs and the
+caveats are in [results_10m](docs/results_10m.md).
 
 ## Warning: omicverse tracks you on import
 
@@ -171,8 +188,8 @@ in [omicverse#1139](https://github.com/omicverse/omicverse/issues/1139).
   which favours the out-of-core rows. The native GPU rows report the macOS
   peak footprint without a cap, so they get their own tables.
 - Docker on macOS runs in a VM: bixverse-py runs 1.09x to 1.17x faster
-  natively without tSNE. The other frameworks likely pay a similar tax; only
-  bixverse was run both ways.
+  natively without tSNE up to 1M cells, and 1.6x at 10M, most of it in the load.
+  The other frameworks likely pay a similar tax; only bixverse was run both ways.
 - scbix is written by bixverse's author too.
 - Defaults that favour bixverse: its UMAP optimiser (also under scbix) is
   multi-threaded where Scanpy's, Seurat's, scrapper's and CyteArc's run on
@@ -208,8 +225,9 @@ with the call you'd use instead. The pipelines are in `pipelines/`.
 - [Results up to 1M](docs/results_1m.md): per-step tables, memory heatmaps
   and quality scores for every size, the
   native GPU runs, and what they show.
-- [Results at 10M](docs/results_10m.md): the Parse 10M PBMC run, in progress.
-- [To do](docs/todo.md): the R refresh and the 10M runs.
+- [Results at 10M](docs/results_10m.md): the Parse 10M PBMC runs in
+  Docker, and natively on the CPU and GPU.
+- [To do](docs/todo.md): the R refresh and the 10M scores.
 - [Methods](docs/methods.md): setup, versions, the simulation, workflow
   parameters, how the scores work, full caveats, how to run it.
 

@@ -415,7 +415,8 @@ against the same bixverse-py pipeline run natively on the CPU
 (`BACKEND=cpu`), with the Docker run's parameters: 8 threads, NNDescent for
 the sNN graph, kmknn for the CPU tSNE kNN. Input is `DGE.mtx.gz`. bixverse-py
 0.6.1 and bixverse-gpu 0.6.1 on Python 3.12; the MLX row is bixverse-gpu
-built with `--features mlx`. Simulation only.
+built with `--features mlx`, with UMAP and tSNE still on wgpu. Simulation only;
+the native 10M runs are in [results_10m](results_10m.md#native-runs-cpu-against-gpu).
 
 Peak memory here is the macOS peak footprint from `/usr/bin/time -l`, without
 a memory cap, so it doesn't compare with the Docker tables. macOS 27.0.1,
