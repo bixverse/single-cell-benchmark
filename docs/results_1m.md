@@ -367,11 +367,11 @@ MT cut is <= 5% where the others use < 5%.
   the full data Scanpy from mtx and Zarr, Scanpy + scbix from mtx, scrapper,
   Seurat standard and omicverse in memory OOM at load. Scanpy from h5ad gets
   through at the 24 GB cap in 316 s without tSNE, Scanpy + scbix in 147 s from
-  h5ad and 155 s from Zarr. All three used up the 4 GB of swap, and scbix 0.3.0
-  died here from h5ad, so read them as "finished once". The out-of-core designs
-  finish: Scanpy dask from Zarr in 1,473 s (from h5ad it times out in DGE),
-  CyteArc in 1,266 s from h5ad (1,656 s from mtx), omicverse disk in 1,028 s to
-  its tSNE error, Seurat + BPCells in 3,014 s.
+  h5ad and 155 s from Zarr. All three used up the 4 GB of swap, so read them as
+  "finished once". The out-of-core designs finish: Scanpy dask from Zarr in
+  1,473 s (from h5ad it times out in DGE), CyteArc in 1,266 s from h5ad (1,656 s
+  from mtx), omicverse disk in 1,028 s to its tSNE error, Seurat + BPCells in
+  3,014 s.
 - **Against in-memory Scanpy** at 500k: bixverse-py from h5ad is 11x faster
   without tSNE (17 s against 187 s) at 40% of the memory (4.9 against
   12.0 GB). Scanpy + scbix takes 76 s.

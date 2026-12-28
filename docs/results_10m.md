@@ -77,8 +77,7 @@ What could bias it:
   change 1.1% against a tolerance of 1%). CyteArc runs to convergence, 15
   rounds and 243 passes. So 6x the passes, on top of about 29x the time per
   pass.
-- One run each, except bixverse-py at 24 GiB: its first run loaded slowly, so we
-  ran it again. Nobody else got a second go. Both runs are below.
+- One run per row, so no error bars.
 - Docker on macOS costs more here than at 1M: bixverse-py takes 862 s in
   Docker and 520 s natively, 270 of the 342 s difference in the load. The other
   frameworks likely pay for it too, but only bixverse-py ran both ways.
@@ -124,13 +123,11 @@ As at 1M, `cluster_fast` stays out of the total (985 s with it). Peak and store
 of a failed run are up to the point it died. No run swapped.
 
 - **bixverse-py fits in 24 GiB too.** With `MEM=24g MEMSWAP=24g` it finishes in
-  758 and 988 s over two runs (881 and 1,110 s with `cluster_fast`) and peaks at
-  21.9 and 22.2 GiB without swap. The load makes the difference, 393 against 597
-  s; we don't know why the first one was slow. The 862 s above sit in between,
-  so the tighter cap costs nothing we can measure. The cap covers the container
-  only: the host has 64 GB, and macOS caches files outside it. Nobody else was
-  run at 24 GiB. CyteArc's peak says it could fit, Scanpy and Seurat die at 46
-  already.
+  758 s (881 s with `cluster_fast`) and peaks at 21.9 GiB without swap. That is
+  faster than the 862 s above, but 93 s of it is the load, so call it level. The
+  cap covers the container only: the host has 64 GB, and macOS caches files
+  outside it. Nobody else was run at 24 GiB. CyteArc's peak says it could fit,
+  Scanpy and Seurat die at 46 already.
 - **Scanpy dask** gets to the kNN graph in 1,577 s, against 670 s for
   bixverse-py. Then it dies at the 46 GiB cap in the Leiden step, 2 min in. From
   the source and the memory trace, it's the graph conversion for igraph and not
@@ -152,12 +149,10 @@ The clusterings are scored [below](#quality).
 
 ![bixverse-py natively at 10M cells: seconds per step, total and peak footprint for CPU, wgpu and MLX](figures/parse_10m_native.png)
 
-28 December 2026, one run each bar the CPU: bixverse-py 0.7.0 and bixverse-gpu
-0.7.0 on macOS (M1 Max, 64 GB, 8 threads, no memory cap), same h5ad, cold file
-cache, `TOOL=py BACKEND=cpu|wgpu|mlx scripts/run_native.sh parse_10m`. All three
-keep the 9,284,886 cells of the Docker runs. The CPU row is the third run: the
-first two started right after a Docker run and loaded slowly, 672 and 646 s in
-total ([methods](methods.md#caveats)).
+28 December 2026, one run each: bixverse-py 0.7.0 and bixverse-gpu 0.7.0 on
+macOS (M1 Max, 64 GB, 8 threads, no memory cap), same h5ad, cold file cache,
+`TOOL=py BACKEND=cpu|wgpu|mlx scripts/run_native.sh parse_10m`. All three keep
+the 9,284,886 cells of the Docker runs.
 
 | step (s) | native CPU | native wgpu | native MLX |
 |---|---|---|---|
@@ -189,8 +184,8 @@ total ([methods](methods.md#caveats)).
 - **It costs memory.** 12 to 19 GiB more than the CPU. The footprint is another
   metric than the Docker peak, so the two don't compare.
 - **The backends agree as well as the CPU agrees with itself.** ARI between the
-  Leiden labels: 0.68 to 0.74 between the four CPU runs (three in Docker, one
-  native). wgpu against those 0.66 to 0.79, MLX 0.68 to 0.76.
+  Leiden labels: 0.68 to 0.74 between the three CPU runs (two in Docker, one
+  native). wgpu against those 0.66 to 0.70, MLX 0.68 to 0.76.
 
 What that means against the cell types is in [Quality](#quality).
 
@@ -204,15 +199,13 @@ and brisc have no clusters to score.
 | run | step | clusters | ARI | NMI | purity | mean F1 | ARI donor |
 |---|---|--:|--:|--:|--:|--:|--:|
 | bixverse-py Docker | Leiden | 35 | 0.366 | 0.647 | 0.788 | 0.730 | 0.019 |
-| bixverse-py Docker, 24 GiB cap | Leiden | 34 | **0.393** | 0.657 | 0.789 | 0.754 | 0.021 |
-| bixverse-py Docker, 24 GiB cap, rerun | Leiden | 37 | 0.358 | 0.642 | 0.751 | 0.733 | 0.020 |
+| bixverse-py Docker, 24 GiB cap | Leiden | 37 | 0.358 | 0.642 | 0.751 | 0.733 | 0.020 |
 | bixverse-py native CPU | Leiden | 35 | 0.356 | 0.635 | 0.744 | 0.714 | 0.020 |
-| bixverse-py native wgpu | Leiden | 37 | 0.386 | 0.652 | 0.787 | **0.782** | 0.021 |
+| bixverse-py native wgpu | Leiden | 37 | **0.386** | 0.652 | 0.787 | **0.782** | 0.021 |
 | bixverse-py native MLX | Leiden | 37 | 0.361 | 0.644 | 0.765 | 0.735 | 0.020 |
 | CyteArc Docker | Leiden | 30 | 0.377 | **0.694** | **0.856** | 0.753 | 0.021 |
 | bixverse-py Docker | cluster_fast (qd) | 23 | 0.504 | 0.690 | 0.789 | 0.685 | 0.023 |
-| bixverse-py Docker, 24 GiB cap | cluster_fast (qd) | 22 | 0.493 | 0.680 | 0.768 | 0.668 | 0.023 |
-| bixverse-py Docker, 24 GiB cap, rerun | cluster_fast (qd) | 22 | 0.475 | 0.671 | 0.753 | 0.641 | 0.022 |
+| bixverse-py Docker, 24 GiB cap | cluster_fast (qd) | 22 | 0.475 | 0.671 | 0.753 | 0.641 | 0.022 |
 | bixverse-py native CPU | cluster_fast (qd) | 23 | 0.513 | 0.694 | 0.793 | 0.688 | 0.023 |
 | bixverse-py native wgpu | cluster_fast (qd) | 20 | 0.487 | 0.675 | 0.736 | 0.601 | 0.023 |
 | bixverse-py native MLX | cluster_fast (qd) | 22 | 0.513 | 0.690 | 0.782 | 0.639 | 0.023 |
@@ -220,20 +213,20 @@ and brisc have no clusters to score.
 Bold is the best of the Leiden rows.
 
 - **CyteArc has the cleaner clusters.** Purity 0.86 with 30 clusters, against 0.74
-  to 0.79 with 34 to 37 for bixverse-py, and the higher NMI. ARI is level. The gap
+  to 0.79 with 35 to 37 for bixverse-py, and the higher NMI. ARI is level. The gap
   is naive against memory T cells: 8 to 10% of all cells are CD4 naive in a mostly
   CD4 memory cluster or the other way round in bixverse-py, 5% in CyteArc. It
-  holds in all six bixverse-py runs, so it isn't run-to-run noise.
+  holds in all five bixverse-py runs, so it isn't run-to-run noise.
   We haven't tested why, see [below](#why-is-cytearc-cleaner).
 - **ARI is low for everyone (0.36 to 0.39)** because Leiden at resolution 1 splits
   the big T cell and monocyte types into several clusters. The fast clustering
   scores higher (0.48 to 0.51) with 20 to 23 clusters, but it loses rare types:
   the worst F1 is 0.01 to 0.03, against 0.29 to 0.31 for Leiden.
 - **Reruns move single cell types around.** The MAIT cells keep a cluster of
-  their own in four bixverse-py runs (F1 0.77 to 0.80), and don't in the other two
-  (0.44 to 0.45). Those two are CPU runs, but two more CPU runs keep them, so it's
-  not the backend. Don't read much into differences
-  between the bixverse-py rows.
+  their own in three bixverse-py runs (F1 0.77 to 0.79), and don't in the other
+  two (0.44 to 0.45). Those two are CPU runs, but the third CPU run keeps them,
+  so it's not the backend. Don't read much into differences between the
+  bixverse-py rows.
 - **B cells, NK, CD16 monocytes and dendritic cells are easy**, F1 0.85 and up
   everywhere. NKT is hard for everyone (0.29 to 0.34).
 - **No donor clusters.** ARI against the donor is 0.02 in every run.

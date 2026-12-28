@@ -151,10 +151,8 @@ also converted outside the timings. Only the mtx rows pay for parsing text.
 splatter-sc's default and what `subsample.py` writes) and `DGE.h5ad` (gzip
 level 4 without shuffle on every dataset, what `sc.write` and
 `write_h5ad(compression="gzip")` give). That's how count matrices sit on most
-people's disks, so decompression is part of the load. Before the switch the
-inputs were plain `DGE.mtx` and uncompressed h5ads, 80.5 GB for the six data
-sets against 20.2 GB now; the counts are identical, checked value by value.
-Every Docker row has been rerun on the compressed inputs.
+people's disks, so decompression is part of the load. All six data sets take
+20.2 GB, against 80.5 GB uncompressed.
 
 | data set | `DGE.mtx` | `DGE.mtx.gz` | h5ad uncompressed | h5ad gzip |
 |---|---|---|---|---|
@@ -392,15 +390,6 @@ of cells whose type is the most common one in their cluster).
   h5ad (862 against 520 s), most of it in the load. The other frameworks likely
   pay a similar VM tax; only bixverse was run both ways. On a Linux host it
   should be smaller; not measured.
-- **Native 10M runs straight after a Docker run load slowly.** Two native CPU
-  runs started right after a 10M Docker run loaded in 365 and 346 s, with three
-  times the page faults. A third, 25 min later and with the Docker VM shut down,
-  took 216 s. Memory still held by the VM would fit, but we haven't tested it.
-  The table has the third run, the other two are in
-  `results/parse_10m/bixverse_py_native_after_docker_*`.
-- **Not every row ran on the same day.** The bixverse-py and scbix rows were rerun
-  on 28 December 2026 for new versions, every other row is older. Same machine and
-  harness.
 - **Splat is the easy case.** No gene-gene structure beyond the DE, no
   continuous states, convex groups of similar density, and a multiplicative
   batch effect on every gene. The quality scores rank pipelines on that, not

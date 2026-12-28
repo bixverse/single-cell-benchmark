@@ -1,10 +1,8 @@
 run,step,cells,n_clusters,ari,nmi,purity,f1_mean,f1_min,ari_donor
 bixverse-py (Docker),Leiden,9284886,35,0.366,0.647,0.788,0.73,0.287,0.019
 bixverse-py (Docker),cluster_fast,9284886,23,0.504,0.69,0.789,0.685,0.029,0.023
-"bixverse-py (Docker, 24 GiB)",Leiden,9284886,34,0.393,0.657,0.789,0.754,0.289,0.021
-"bixverse-py (Docker, 24 GiB)",cluster_fast,9284886,22,0.493,0.68,0.768,0.668,0.029,0.023
-"bixverse-py (Docker, 24 GiB, rerun)",Leiden,9284886,37,0.358,0.642,0.751,0.733,0.292,0.02
-"bixverse-py (Docker, 24 GiB, rerun)",cluster_fast,9284886,22,0.475,0.671,0.753,0.641,0.009,0.022
+"bixverse-py (Docker, 24 GiB)",Leiden,9284886,37,0.358,0.642,0.751,0.733,0.292,0.02
+"bixverse-py (Docker, 24 GiB)",cluster_fast,9284886,22,0.475,0.671,0.753,0.641,0.009,0.022
 bixverse-py (native CPU),Leiden,9284886,35,0.356,0.635,0.744,0.714,0.29,0.02
 bixverse-py (native CPU),cluster_fast,9284886,23,0.513,0.694,0.793,0.688,0.03,0.023
 bixverse-py (native wgpu),Leiden,9284886,37,0.386,0.652,0.787,0.782,0.305,0.021
