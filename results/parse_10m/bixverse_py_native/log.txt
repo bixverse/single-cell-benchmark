@@ -1,6 +1,6 @@
-bixverse 0.6.1, manifolds-rs 0.10.0, backend cpu
+bixverse 0.7.0, manifolds-rs 0.11.0, backend cpu
 Reading CSR h5ad: gene pass, then QC while writing the cells...
-  Gene pass: 40_352 / 40_352 genes in at least 5 cells, 24.01s
+  Gene pass: 40_352 / 40_352 genes in at least 5 cells, 23.91s
   Processing 9_697_974 cells in batches of 8_192...
   Processed 8_192 / 9_697_974 cells
   Processed 974_848 / 9_697_974 cells
@@ -14,51 +14,51 @@ Reading CSR h5ad: gene pass, then QC while writing the cells...
   Processed 8_708_096 / 9_697_974 cells
   Processed 9_674_752 / 9_697_974 cells
   Processed 9_697_974 / 9_697_974 cells
-  Writing complete in 69.03s
+  Writing complete in 61.01s
   Genes passing QC: 40_352 / 40_352
   Cells passing QC: 9_697_974 / 9_697_974
 Converting the cell-based data into the gene-based format.
-  Counted 18_830_591_942 non-zeros over 40_352 genes in 6.59s; converting in 19 phase(s).
-  Phase 1/19: genes 0-737, scatter 4.76s, compress + write 1.06s
-  Phase 2/19: genes 737-1412, scatter 4.60s, compress + write 1.07s
-  Phase 3/19: genes 1412-2212, scatter 4.59s, compress + write 1.10s
-  Phase 4/19: genes 2212-3186, scatter 4.66s, compress + write 1.13s
-  Phase 5/19: genes 3186-4001, scatter 4.65s, compress + write 994.96ms
-  Phase 6/19: genes 4001-4754, scatter 4.63s, compress + write 1.06s
-  Phase 7/19: genes 4754-5703, scatter 4.65s, compress + write 1.07s
-  Phase 8/19: genes 5703-6721, scatter 4.72s, compress + write 1.05s
-  Phase 9/19: genes 6721-7539, scatter 4.64s, compress + write 971.24ms
-  Phase 10/19: genes 7539-8471, scatter 4.63s, compress + write 1.04s
-  Phase 11/19: genes 8471-9405, scatter 4.65s, compress + write 989.34ms
-  Phase 12/19: genes 9405-10489, scatter 4.62s, compress + write 1.03s
-  Phase 13/19: genes 10489-11639, scatter 4.63s, compress + write 1.18s
-  Phase 14/19: genes 11639-12916, scatter 4.66s, compress + write 997.76ms
-  Phase 15/19: genes 12916-14499, scatter 4.66s, compress + write 1.06s
-  Phase 16/19: genes 14499-16212, scatter 4.69s, compress + write 1.02s
-  Phase 17/19: genes 16212-18040, scatter 4.62s, compress + write 1.10s
-  Phase 18/19: genes 18040-28366, scatter 4.73s, compress + write 1.07s
-  Phase 19/19: genes 28366-40352, scatter 4.71s, compress + write 899.75ms
-  Conversion into gene-friendly format done: 115.12s
->>> load: 224.8 s <<<
-Finished the gene set proportion calculations: 141.57ms
->>> qc: 5.9 s <<<
+  Counted 18_830_591_942 non-zeros over 40_352 genes in 6.69s; converting in 19 phase(s).
+  Phase 1/19: genes 0-737, scatter 4.90s, compress + write 739.54ms
+  Phase 2/19: genes 737-1412, scatter 4.70s, compress + write 734.74ms
+  Phase 3/19: genes 1412-2212, scatter 4.85s, compress + write 880.73ms
+  Phase 4/19: genes 2212-3186, scatter 4.80s, compress + write 737.28ms
+  Phase 5/19: genes 3186-4001, scatter 4.80s, compress + write 724.93ms
+  Phase 6/19: genes 4001-4754, scatter 4.68s, compress + write 723.78ms
+  Phase 7/19: genes 4754-5703, scatter 4.74s, compress + write 718.07ms
+  Phase 8/19: genes 5703-6721, scatter 4.79s, compress + write 892.36ms
+  Phase 9/19: genes 6721-7539, scatter 4.78s, compress + write 704.79ms
+  Phase 10/19: genes 7539-8471, scatter 4.77s, compress + write 724.14ms
+  Phase 11/19: genes 8471-9405, scatter 4.67s, compress + write 858.23ms
+  Phase 12/19: genes 9405-10489, scatter 4.72s, compress + write 853.44ms
+  Phase 13/19: genes 10489-11639, scatter 4.75s, compress + write 766.47ms
+  Phase 14/19: genes 11639-12916, scatter 4.85s, compress + write 905.80ms
+  Phase 15/19: genes 12916-14499, scatter 4.79s, compress + write 724.31ms
+  Phase 16/19: genes 14499-16212, scatter 4.85s, compress + write 796.35ms
+  Phase 17/19: genes 16212-18040, scatter 4.80s, compress + write 789.79ms
+  Phase 18/19: genes 18040-28366, scatter 4.96s, compress + write 904.19ms
+  Phase 19/19: genes 28366-40352, scatter 4.97s, compress + write 740.79ms
+  Conversion into gene-friendly format done: 112.89s
+>>> load: 215.7 s <<<
+Finished the gene set proportion calculations: 143.27ms
+>>> qc: 6.0 s <<<
 HVG (VST): 40_352 genes, 1 batches, 41 disk block(s)
-HVG (VST): Calculated gene statistics in 15.13s
-HVG (VST): Fitted Loess in 4.00ms
-HVG (VST): Standardised variance in 4.19ms (145 gene(s) re-read for the clip)
-HVG (VST): Total run time -> 15.13s
->>> hvg: 15.3 s <<<
+HVG (VST): Calculated gene statistics in 14.06s
+HVG (VST): Fitted Loess in 4.54ms
+HVG (VST): Standardised variance in 5.13ms (145 gene(s) re-read for the clip)
+HVG (VST): Total run time -> 14.07s
+>>> hvg: 14.2 s <<<
 HVG nnz (upper bound): 1_257_924_094
 Using sparse SVD solving on scaled data on 2000 HVG.
-Sparse PCA: Loaded in data in 6.44s
-Sparse PCA: finished the data preparations in 403.24ms
-Sparse PCA: finished calculations in 23.09s
-Sparse PCA: total run time -> 30.67s
->>> pca: 31.7 s <<<
+Sparse PCA: Loaded in data in 6.51s
+Sparse PCA: finished the data preparations in 416.45ms
+Sparse PCA: finished calculations in 24.27s
+Sparse PCA: total run time -> 31.89s
+>>> pca: 32.9 s <<<
 Auto-determined number of Harmony clusters: 100
 Harmony v2: 9_284_886 cells, 30 dims, 1 variable(s), 100 clusters
   Variable 0: 12 levels
- Initial data preparation done in 358.95ms
+ Initial data preparation done in 394.59ms
 Running initial k-means...
 Initial objective: 128.4508
 
@@ -66,92 +66,92 @@ Initial objective: 128.4508
   Running k-means clustering...
   Applying ridge regression correction...
   Harmony objective: 104.0363
-   Finished iteration in 2.68s / Total runtime 11.04s
+   Finished iteration in 2.74s / Total runtime 11.49s
 
 === Harmony v2 iteration 2 ===
   Running k-means clustering...
   Applying ridge regression correction...
   Harmony objective: 6.7398
-   Finished iteration in 1.54s / Total runtime 12.58s
+   Finished iteration in 1.52s / Total runtime 13.02s
 
 === Harmony v2 iteration 3 ===
   Running k-means clustering...
   Applying ridge regression correction...
-  Harmony objective: -17.7994
-   Finished iteration in 1.53s / Total runtime 14.11s
+  Harmony objective: -17.7993
+   Finished iteration in 1.52s / Total runtime 14.54s
 
 === Harmony v2 iteration 4 ===
   Running k-means clustering...
   Applying ridge regression correction...
   Harmony objective: -26.8305
-   Finished iteration in 1.54s / Total runtime 15.65s
+   Finished iteration in 1.44s / Total runtime 15.99s
 
 === Harmony v2 iteration 5 ===
   Running k-means clustering...
   Applying ridge regression correction...
   Harmony objective: -30.7372
-   Finished iteration in 1.53s / Total runtime 17.18s
+   Finished iteration in 1.48s / Total runtime 17.47s
 
 === Harmony v2 iteration 6 ===
   Running k-means clustering...
   Applying ridge regression correction...
   Harmony objective: -32.7874
-   Finished iteration in 1.53s / Total runtime 18.71s
+   Finished iteration in 1.49s / Total runtime 18.96s
 
 === Harmony v2 iteration 7 ===
   Running k-means clustering...
   Applying ridge regression correction...
   Harmony objective: -33.8589
-   Finished iteration in 1.53s / Total runtime 20.24s
+   Finished iteration in 1.51s / Total runtime 20.47s
 
 === Harmony v2 iteration 8 ===
   Running k-means clustering...
   Applying ridge regression correction...
   Harmony objective: -34.6343
-   Finished iteration in 1.53s / Total runtime 21.78s
+   Finished iteration in 1.53s / Total runtime 22.00s
 
 === Harmony v2 iteration 9 ===
   Running k-means clustering...
   Applying ridge regression correction...
   Harmony objective: -35.0574
-   Finished iteration in 1.55s / Total runtime 23.33s
+   Finished iteration in 1.53s / Total runtime 23.53s
 
 === Harmony v2 iteration 10 ===
   Running k-means clustering...
   Applying ridge regression correction...
   Harmony objective: -35.4566
-   Finished iteration in 1.53s / Total runtime 24.86s
- Finished Harmony 24.86s
->>> harmony: 26.4 s <<<
+   Finished iteration in 1.53s / Total runtime 25.07s
+ Finished Harmony 25.07s
+>>> harmony: 26.6 s <<<
 Generating kNN data with nndescent method.
 Building NNDescent kNN graph ...
-... built NNDescent kNN graph in 62.21s
-Generated NNDescent graph: 63.32s
+... built NNDescent kNN graph in 63.10s
+Generated NNDescent graph: 64.26s
 Generating the snn graph.
-Added 7 edges to reconnect components that pruning cut off.
-Built the Snn { similarity: Jaccard, prune: 0.0625, rescue: true } graph: 17.06s
->>> knn_snn: 82.1 s <<<
->>> cluster: 39.4 s <<<
->>> cluster_fast: 87.5 s <<<
->>> dge: 26.5 s <<<
->>> umap: 69.9 s <<<
-cells after QC: 9284886, clusters: 35, fast clusters: 22
-      613.55 real      3795.26 user       136.44 sys
-         38737248256  maximum resident set size
+Added 3 edges to reconnect components that pruning cut off.
+Built the Snn { similarity: Jaccard, prune: 0.0625, rescue: true } graph: 17.11s
+>>> knn_snn: 82.9 s <<<
+>>> cluster: 43.0 s <<<
+>>> cluster_fast: 89.2 s <<<
+>>> dge: 27.7 s <<<
+>>> umap: 71.4 s <<<
+cells after QC: 9284886, clusters: 35, fast clusters: 23
+      613.76 real      3830.77 user       138.88 sys
+         37613322240  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-            37931072  page reclaims
-               50608  page faults
+            38157120  page reclaims
+               57235  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
                    0  messages sent
                    0  messages received
                    0  signals received
-              517523  voluntary context switches
-             1847691  involuntary context switches
-      39076174831369  instructions retired
-      11742601965832  cycles elapsed
-         32278592808  peak memory footprint
+              509357  voluntary context switches
+             2506618  involuntary context switches
+      39567119604590  instructions retired
+      11775010020324  cycles elapsed
+         32653967304  peak memory footprint
 exit=0

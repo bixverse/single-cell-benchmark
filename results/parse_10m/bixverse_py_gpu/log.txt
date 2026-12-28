@@ -1,6 +1,6 @@
-bixverse 0.6.1, manifolds-rs 0.10.0, backend wgpu
+bixverse 0.7.0, manifolds-rs 0.11.0, backend wgpu
 Reading CSR h5ad: gene pass, then QC while writing the cells...
-  Gene pass: 40_352 / 40_352 genes in at least 5 cells, 24.59s
+  Gene pass: 40_352 / 40_352 genes in at least 5 cells, 23.98s
   Processing 9_697_974 cells in batches of 8_192...
   Processed 8_192 / 9_697_974 cells
   Processed 974_848 / 9_697_974 cells
@@ -14,140 +14,140 @@ Reading CSR h5ad: gene pass, then QC while writing the cells...
   Processed 8_708_096 / 9_697_974 cells
   Processed 9_674_752 / 9_697_974 cells
   Processed 9_697_974 / 9_697_974 cells
-  Writing complete in 59.60s
+  Writing complete in 62.37s
   Genes passing QC: 40_352 / 40_352
   Cells passing QC: 9_697_974 / 9_697_974
 Converting the cell-based data into the gene-based format.
-  Counted 18_830_591_942 non-zeros over 40_352 genes in 6.75s; converting in 19 phase(s).
-  Phase 1/19: genes 0-737, scatter 4.75s, compress + write 721.23ms
-  Phase 2/19: genes 737-1412, scatter 5.00s, compress + write 996.90ms
-  Phase 3/19: genes 1412-2212, scatter 4.66s, compress + write 694.41ms
-  Phase 4/19: genes 2212-3186, scatter 4.63s, compress + write 710.19ms
-  Phase 5/19: genes 3186-4001, scatter 4.56s, compress + write 696.00ms
-  Phase 6/19: genes 4001-4754, scatter 4.58s, compress + write 804.76ms
-  Phase 7/19: genes 4754-5703, scatter 4.62s, compress + write 698.11ms
-  Phase 8/19: genes 5703-6721, scatter 4.64s, compress + write 781.43ms
-  Phase 9/19: genes 6721-7539, scatter 4.58s, compress + write 694.12ms
-  Phase 10/19: genes 7539-8471, scatter 4.62s, compress + write 724.95ms
-  Phase 11/19: genes 8471-9405, scatter 4.61s, compress + write 729.85ms
-  Phase 12/19: genes 9405-10489, scatter 4.59s, compress + write 721.91ms
-  Phase 13/19: genes 10489-11639, scatter 4.60s, compress + write 721.66ms
-  Phase 14/19: genes 11639-12916, scatter 4.64s, compress + write 725.87ms
-  Phase 15/19: genes 12916-14499, scatter 4.63s, compress + write 841.35ms
-  Phase 16/19: genes 14499-16212, scatter 4.63s, compress + write 853.58ms
-  Phase 17/19: genes 16212-18040, scatter 4.59s, compress + write 734.01ms
-  Phase 18/19: genes 18040-28366, scatter 4.67s, compress + write 838.12ms
-  Phase 19/19: genes 28366-40352, scatter 4.65s, compress + write 727.42ms
-  Conversion into gene-friendly format done: 109.55s
->>> load: 210.3 s <<<
-Finished the gene set proportion calculations: 142.32ms
->>> qc: 5.9 s <<<
+  Counted 18_830_591_942 non-zeros over 40_352 genes in 6.77s; converting in 19 phase(s).
+  Phase 1/19: genes 0-737, scatter 4.86s, compress + write 828.70ms
+  Phase 2/19: genes 737-1412, scatter 4.85s, compress + write 872.19ms
+  Phase 3/19: genes 1412-2212, scatter 4.87s, compress + write 709.88ms
+  Phase 4/19: genes 2212-3186, scatter 4.81s, compress + write 868.06ms
+  Phase 5/19: genes 3186-4001, scatter 4.81s, compress + write 786.71ms
+  Phase 6/19: genes 4001-4754, scatter 4.87s, compress + write 901.94ms
+  Phase 7/19: genes 4754-5703, scatter 4.83s, compress + write 731.24ms
+  Phase 8/19: genes 5703-6721, scatter 5.18s, compress + write 842.70ms
+  Phase 9/19: genes 6721-7539, scatter 5.25s, compress + write 816.55ms
+  Phase 10/19: genes 7539-8471, scatter 5.28s, compress + write 777.55ms
+  Phase 11/19: genes 8471-9405, scatter 4.79s, compress + write 981.11ms
+  Phase 12/19: genes 9405-10489, scatter 4.76s, compress + write 732.79ms
+  Phase 13/19: genes 10489-11639, scatter 4.78s, compress + write 748.40ms
+  Phase 14/19: genes 11639-12916, scatter 5.12s, compress + write 972.50ms
+  Phase 15/19: genes 12916-14499, scatter 4.86s, compress + write 1.00s
+  Phase 16/19: genes 14499-16212, scatter 5.03s, compress + write 942.12ms
+  Phase 17/19: genes 16212-18040, scatter 4.85s, compress + write 773.20ms
+  Phase 18/19: genes 18040-28366, scatter 4.96s, compress + write 872.46ms
+  Phase 19/19: genes 28366-40352, scatter 4.82s, compress + write 757.44ms
+  Conversion into gene-friendly format done: 116.38s
+>>> load: 220.7 s <<<
+Finished the gene set proportion calculations: 141.27ms
+>>> qc: 6.3 s <<<
 HVG (VST): 40_352 genes, 1 batches, 41 disk block(s)
-HVG (VST): Calculated gene statistics in 14.44s
-HVG (VST): Fitted Loess in 4.41ms
-HVG (VST): Standardised variance in 4.17ms (145 gene(s) re-read for the clip)
-HVG (VST): Total run time -> 14.45s
->>> hvg: 14.6 s <<<
+HVG (VST): Calculated gene statistics in 16.11s
+HVG (VST): Fitted Loess in 3.61ms
+HVG (VST): Standardised variance in 4.18ms (145 gene(s) re-read for the clip)
+HVG (VST): Total run time -> 16.12s
+>>> hvg: 16.3 s <<<
 HVG nnz (upper bound): 1_257_924_094
 Using GPU-accelerated sparse SVD (block Lanczos, wgpu) with 2000 HVG.
-Sparse PCA (GPU-accelerated): Loaded in data in 6.78s
-Sparse PCA (GPU-accelerated): finished the data preparations in 845.96ms
-  Finished Lanczos sparse SVD (GPU) in 56.76s
-Sparse PCA (GPU-accelerated): finished calculations in 56.95s
-Sparse PCA (GPU-accelerated): total run time -> 64.88s
->>> pca: 65.9 s <<<
+Sparse PCA (GPU-accelerated): Loaded in data in 7.32s
+Sparse PCA (GPU-accelerated): finished the data preparations in 938.12ms
+  Finished Lanczos sparse SVD (GPU) in 60.63s
+Sparse PCA (GPU-accelerated): finished calculations in 60.83s
+Sparse PCA (GPU-accelerated): total run time -> 69.44s
+>>> pca: 70.5 s <<<
 Auto-determined number of Harmony clusters: 100
 GPU Harmony v2: running initial k-means
- ... done in 3.24s
+ ... done in 3.58s
 GPU Harmony v2: initial objective 121.2877
 
 === Harmony GPU v2 iteration 1 ===
   Running k-means clustering...
   Applying ridge regression correction...
   GPU Harmony v2: iteration 1 objective 97.5259
-   Finished iteration in 646.66ms / Total runtime 5.08s
+   Finished iteration in 750.24ms / Total runtime 5.64s
 
 === Harmony GPU v2 iteration 2 ===
   Running k-means clustering...
   Applying ridge regression correction...
   GPU Harmony v2: iteration 2 objective 4.2418
-   Finished iteration in 893.88ms / Total runtime 5.97s
+   Finished iteration in 948.16ms / Total runtime 6.59s
 
 === Harmony GPU v2 iteration 3 ===
   Running k-means clustering...
   Applying ridge regression correction...
   GPU Harmony v2: iteration 3 objective -19.7163
-   Finished iteration in 887.25ms / Total runtime 6.86s
+   Finished iteration in 933.64ms / Total runtime 7.52s
 
 === Harmony GPU v2 iteration 4 ===
   Running k-means clustering...
   Applying ridge regression correction...
   GPU Harmony v2: iteration 4 objective -29.3463
-   Finished iteration in 883.08ms / Total runtime 7.74s
+   Finished iteration in 933.56ms / Total runtime 8.46s
 
 === Harmony GPU v2 iteration 5 ===
   Running k-means clustering...
   Applying ridge regression correction...
   GPU Harmony v2: iteration 5 objective -33.7169
-   Finished iteration in 885.12ms / Total runtime 8.63s
+   Finished iteration in 933.54ms / Total runtime 9.39s
 
 === Harmony GPU v2 iteration 6 ===
   Running k-means clustering...
   Applying ridge regression correction...
   GPU Harmony v2: iteration 6 objective -35.8481
-   Finished iteration in 883.80ms / Total runtime 9.51s
+   Finished iteration in 929.43ms / Total runtime 10.32s
 
 === Harmony GPU v2 iteration 7 ===
   Running k-means clustering...
   Applying ridge regression correction...
   GPU Harmony v2: iteration 7 objective -36.9464
-   Finished iteration in 878.23ms / Total runtime 10.39s
+   Finished iteration in 929.68ms / Total runtime 11.25s
 
 === Harmony GPU v2 iteration 8 ===
   Running k-means clustering...
   Applying ridge regression correction...
   GPU Harmony v2: iteration 8 objective -37.8387
-   Finished iteration in 881.11ms / Total runtime 11.27s
+   Finished iteration in 933.62ms / Total runtime 12.18s
 
 === Harmony GPU v2 iteration 9 ===
   Running k-means clustering...
   Applying ridge regression correction...
   GPU Harmony v2: iteration 9 objective -38.3788
-   Finished iteration in 884.65ms / Total runtime 12.15s
+   Finished iteration in 938.19ms / Total runtime 13.12s
 
 === Harmony GPU v2 iteration 10 ===
   Running k-means clustering...
   Applying ridge regression correction...
   GPU Harmony v2: iteration 10 objective -38.9563
-   Finished iteration in 883.92ms / Total runtime 13.04s
-Finished the GPU-accelerated Harmony (version 2) in 13.04s
->>> harmony: 14.7 s <<<
+   Finished iteration in 938.50ms / Total runtime 14.06s
+Finished the GPU-accelerated Harmony (version 2) in 14.06s
+>>> harmony: 15.9 s <<<
 Generating GPU kNN data with nndescent method (wgpu).
 Generating the snn graph.
-Added 6 edges to reconnect components that pruning cut off.
-Built the Snn { similarity: Jaccard, prune: 0.0625, rescue: true } graph: 17.37s
->>> knn_snn: 60.3 s <<<
->>> cluster: 39.6 s <<<
->>> cluster_fast: 26.7 s <<<
->>> dge: 27.1 s <<<
->>> umap: 33.4 s <<<
-cells after QC: 9284886, clusters: 38, fast clusters: 20
-      502.55 real      2001.71 user       159.73 sys
-         50107039744  maximum resident set size
+Added 7 edges to reconnect components that pruning cut off.
+Built the Snn { similarity: Jaccard, prune: 0.0625, rescue: true } graph: 17.53s
+>>> knn_snn: 61.2 s <<<
+>>> cluster: 41.3 s <<<
+>>> cluster_fast: 27.1 s <<<
+>>> dge: 27.3 s <<<
+>>> umap: 33.9 s <<<
+cells after QC: 9284886, clusters: 37, fast clusters: 20
+      524.59 real      2036.27 user       167.39 sys
+         50743328768  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-            44463533  page reclaims
-               64072  page faults
+            44542977  page reclaims
+               67501  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
                    0  messages sent
                    0  messages received
                    0  signals received
-              495176  voluntary context switches
-             3264367  involuntary context switches
-      20695507557502  instructions retired
-       6552834053381  cycles elapsed
-         56815188216  peak memory footprint
+              522869  voluntary context switches
+             3920125  involuntary context switches
+      21123605272248  instructions retired
+       6664529718251  cycles elapsed
+         52562826656  peak memory footprint
 exit=0

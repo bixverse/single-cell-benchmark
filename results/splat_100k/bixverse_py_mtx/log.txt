@@ -1,6 +1,6 @@
 bixverse 0.7.0, manifolds-rs 0.11.0, backend cpu
 Text pass (gzip, integer): 20 buckets, ~5000 cells/bucket
-Text pass done: 684.12ms (cell-major order)
+Text pass done: 800.39ms (cell-major order)
 Genes passing QC: 18_567 / 19_273
 Cells passing QC: 99_992 / 100_000
 Writing pass: 20 buckets, no sort
@@ -14,99 +14,99 @@ Writing pass: 20 buckets, no sort
   Wrote bucket 16/20 (80%)
   Wrote bucket 18/20 (90%)
   Wrote bucket 20/20 (100%)
-Writing pass done: 476.17ms
+Writing pass done: 530.01ms
 Converting the cell-based data into the gene-based format.
-  Counted 107_277_971 non-zeros over 18_567 genes in 41.25ms; converting in 1 phase(s).
-  Phase 1/1: genes 0-18567, scatter 121.26ms, compress + write 86.77ms
-  Conversion into gene-friendly format done: 250.78ms
->>> load: 1.8 s <<<
+  Counted 107_277_971 non-zeros over 18_567 genes in 38.83ms; converting in 1 phase(s).
+  Phase 1/1: genes 0-18567, scatter 139.60ms, compress + write 96.36ms
+  Conversion into gene-friendly format done: 276.54ms
+>>> load: 2.0 s <<<
 >>> qc: 0.1 s <<<
 HVG (VST): 18_567 genes, 1 batches, 1 disk block(s)
-HVG (VST): Calculated gene statistics in 137.45ms
-HVG (VST): Fitted Loess in 1.04ms
-HVG (VST): Standardised variance in 451.00µs (57 gene(s) re-read for the clip)
-HVG (VST): Total run time -> 139.26ms
+HVG (VST): Calculated gene statistics in 148.46ms
+HVG (VST): Fitted Loess in 1.47ms
+HVG (VST): Standardised variance in 1.24ms (57 gene(s) re-read for the clip)
+HVG (VST): Total run time -> 151.59ms
 >>> hvg: 0.2 s <<<
 Using sparse SVD solving on scaled data on 2000 HVG.
-Sparse PCA: Loaded in data in 52.12ms
-Sparse PCA: finished the data preparations in 4.17ms
-Sparse PCA: finished calculations in 396.56ms
-Sparse PCA: total run time -> 455.31ms
->>> pca: 0.5 s <<<
+Sparse PCA: Loaded in data in 52.71ms
+Sparse PCA: finished the data preparations in 4.31ms
+Sparse PCA: finished calculations in 376.62ms
+Sparse PCA: total run time -> 436.08ms
+>>> pca: 0.4 s <<<
 Auto-determined number of Harmony clusters: 100
 Harmony v2: 96_342 cells, 30 dims, 1 variable(s), 100 clusters
   Variable 0: 24 levels
- Initial data preparation done in 2.86ms
+ Initial data preparation done in 3.16ms
 Running initial k-means...
-Initial objective: 1422.4231
+Initial objective: 1422.4230
 
 === Harmony v2 iteration 1 ===
   Running k-means clustering...
   Applying ridge regression correction...
   Harmony objective: 1235.0067
-   Finished iteration in 62.43ms / Total runtime 287.96ms
+   Finished iteration in 58.89ms / Total runtime 225.86ms
 
 === Harmony v2 iteration 2 ===
   Running k-means clustering...
   Applying ridge regression correction...
   Harmony objective: 756.9886
-   Finished iteration in 59.69ms / Total runtime 347.86ms
+   Finished iteration in 60.61ms / Total runtime 286.72ms
 
 === Harmony v2 iteration 3 ===
   Running k-means clustering...
   Applying ridge regression correction...
   Harmony objective: 729.8138
-   Finished iteration in 57.29ms / Total runtime 405.30ms
+   Finished iteration in 60.84ms / Total runtime 347.75ms
 
 === Harmony v2 iteration 4 ===
   Running k-means clustering...
   Applying ridge regression correction...
-  Harmony objective: 718.7936
-   Finished iteration in 65.29ms / Total runtime 470.74ms
+  Harmony objective: 718.7937
+   Finished iteration in 63.22ms / Total runtime 411.12ms
 
 === Harmony v2 iteration 5 ===
   Running k-means clustering...
   Applying ridge regression correction...
-  Harmony objective: 713.8781
-   Finished iteration in 63.23ms / Total runtime 534.18ms
+  Harmony objective: 713.8782
+   Finished iteration in 62.77ms / Total runtime 474.10ms
 
 Harmony v2 converged at iteration 5
- Finished Harmony 534.36ms
->>> harmony: 0.6 s <<<
+ Finished Harmony 474.24ms
+>>> harmony: 0.5 s <<<
 Generating kNN data with nndescent method.
 Building NNDescent kNN graph ...
-... built NNDescent kNN graph in 401.15ms
-Generated NNDescent graph: 412.79ms
+... built NNDescent kNN graph in 394.63ms
+Generated NNDescent graph: 406.36ms
 Generating the snn graph.
 Added 0 edges to reconnect components that pruning cut off.
-Built the Snn { similarity: Jaccard, prune: 0.0625, rescue: true } graph: 117.94ms
->>> knn_snn: 0.6 s <<<
+Built the Snn { similarity: Jaccard, prune: 0.0625, rescue: true } graph: 104.20ms
+>>> knn_snn: 0.5 s <<<
 >>> cluster: 0.4 s <<<
->>> cluster_fast: 0.3 s <<<
->>> umap: 0.5 s <<<
+>>> cluster_fast: 0.2 s <<<
+>>> umap: 0.6 s <<<
 >>> dge: 0.3 s <<<
->>> tsne_default: 13.5 s <<<
->>> tsne_fft: 8.2 s <<<
+>>> tsne_default: 13.7 s <<<
+>>> tsne_fft: 8.3 s <<<
 >>> tsne_quick: 5.0 s <<<
-cells after QC: 96342, clusters: 11, fast clusters: 13 (res 1), 15 (res 2)
+cells after QC: 96342, clusters: 11, fast clusters: 11 (res 1), 15 (res 2)
 	Command being timed: "python /bench/pipelines/bixverse_pipeline.py /data /out /scratch"
-	User time (seconds): 193.07
-	System time (seconds): 10.47
-	Percent of CPU this job got: 492%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:41.29
+	User time (seconds): 194.09
+	System time (seconds): 11.31
+	Percent of CPU this job got: 491%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:41.82
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 1406288
+	Maximum resident set size (kbytes): 1417464
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 44
-	Minor (reclaiming a frame) page faults: 543091
-	Voluntary context switches: 612976
-	Involuntary context switches: 12195
+	Major (requiring I/O) page faults: 155
+	Minor (reclaiming a frame) page faults: 547549
+	Voluntary context switches: 619254
+	Involuntary context switches: 11484
 	Swaps: 0
-	File system inputs: 128
-	File system outputs: 3214311
+	File system inputs: 604144
+	File system outputs: 3214288
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0

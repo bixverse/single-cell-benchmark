@@ -1,0 +1,37 @@
+>>> load: 7.9 s <<<
+>>> qc: 2.6 s <<<
+>>> hvg: 5.2 s <<<
+>>> normalise: 3.0 s <<<
+>>> pca: 10.2 s <<<
+>>> harmony: 7.4 s <<<
+>>> knn_snn: 25.6 s <<<
+>>> cluster: 21.7 s <<<
+>>> umap: 3.2 s <<<
+>>> dge: 2.4 s <<<
+>>> tsne_default: 103.6 s <<<
+>>> tsne_fft: 63.8 s <<<
+cells after QC: 482409, clusters: 10
+	Command being timed: "python /bench/pipelines/scanpy_pipeline.py /data /out"
+	User time (seconds): 1455.88
+	System time (seconds): 11.46
+	Percent of CPU this job got: 448%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:27.11
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 13502040
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1021031
+	Voluntary context switches: 506321
+	Involuntary context switches: 16866
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 538819
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit=0
