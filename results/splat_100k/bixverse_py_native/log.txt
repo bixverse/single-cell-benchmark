@@ -1,6 +1,6 @@
-bixverse 0.6.1, manifolds-rs 0.10.0, backend cpu
+bixverse 0.7.0, manifolds-rs 0.11.0, backend cpu
 Text pass (gzip, integer): 20 buckets, ~5000 cells/bucket
-Text pass done: 958.83ms (cell-major order)
+Text pass done: 677.26ms (cell-major order)
 Genes passing QC: 18_567 / 19_273
 Cells passing QC: 99_992 / 100_000
 Writing pass: 20 buckets, no sort
@@ -14,29 +14,29 @@ Writing pass: 20 buckets, no sort
   Wrote bucket 16/20 (80%)
   Wrote bucket 18/20 (90%)
   Wrote bucket 20/20 (100%)
-Writing pass done: 519.46ms
+Writing pass done: 461.20ms
 Converting the cell-based data into the gene-based format.
-  Counted 107_277_971 non-zeros over 18_567 genes in 35.65ms; converting in 1 phase(s).
-  Phase 1/1: genes 0-18567, scatter 109.96ms, compress + write 85.64ms
-  Conversion into gene-friendly format done: 237.20ms
->>> load: 2.1 s <<<
+  Counted 107_277_971 non-zeros over 18_567 genes in 37.93ms; converting in 1 phase(s).
+  Phase 1/1: genes 0-18567, scatter 131.22ms, compress + write 84.28ms
+  Conversion into gene-friendly format done: 255.40ms
+>>> load: 1.8 s <<<
 >>> qc: 0.0 s <<<
 HVG (VST): 18_567 genes, 1 batches, 1 disk block(s)
-HVG (VST): Calculated gene statistics in 75.05ms
-HVG (VST): Fitted Loess in 2.58ms
-HVG (VST): Standardised variance in 1.08ms (57 gene(s) re-read for the clip)
-HVG (VST): Total run time -> 79.10ms
+HVG (VST): Calculated gene statistics in 76.04ms
+HVG (VST): Fitted Loess in 2.86ms
+HVG (VST): Standardised variance in 862.46µs (57 gene(s) re-read for the clip)
+HVG (VST): Total run time -> 80.16ms
 >>> hvg: 0.1 s <<<
 Using sparse SVD solving on scaled data on 2000 HVG.
-Sparse PCA: Loaded in data in 39.48ms
-Sparse PCA: finished the data preparations in 4.93ms
-Sparse PCA: finished calculations in 273.85ms
-Sparse PCA: total run time -> 319.69ms
+Sparse PCA: Loaded in data in 38.70ms
+Sparse PCA: finished the data preparations in 4.32ms
+Sparse PCA: finished calculations in 288.37ms
+Sparse PCA: total run time -> 332.62ms
 >>> pca: 0.3 s <<<
 Auto-determined number of Harmony clusters: 100
 Harmony v2: 96_342 cells, 30 dims, 1 variable(s), 100 clusters
   Variable 0: 24 levels
- Initial data preparation done in 3.16ms
+ Initial data preparation done in 3.05ms
 Running initial k-means...
 Initial objective: 1422.4231
 
@@ -44,67 +44,67 @@ Initial objective: 1422.4231
   Running k-means clustering...
   Applying ridge regression correction...
   Harmony objective: 1235.0067
-   Finished iteration in 34.28ms / Total runtime 131.85ms
+   Finished iteration in 43.38ms / Total runtime 142.58ms
 
 === Harmony v2 iteration 2 ===
   Running k-means clustering...
   Applying ridge regression correction...
   Harmony objective: 756.9886
-   Finished iteration in 31.35ms / Total runtime 163.22ms
+   Finished iteration in 32.60ms / Total runtime 175.20ms
 
 === Harmony v2 iteration 3 ===
   Running k-means clustering...
   Applying ridge regression correction...
   Harmony objective: 729.8138
-   Finished iteration in 31.93ms / Total runtime 195.17ms
+   Finished iteration in 32.86ms / Total runtime 208.08ms
 
 === Harmony v2 iteration 4 ===
   Running k-means clustering...
   Applying ridge regression correction...
   Harmony objective: 718.7937
-   Finished iteration in 31.87ms / Total runtime 227.06ms
+   Finished iteration in 31.07ms / Total runtime 239.17ms
 
 === Harmony v2 iteration 5 ===
   Running k-means clustering...
   Applying ridge regression correction...
   Harmony objective: 713.8782
-   Finished iteration in 37.50ms / Total runtime 264.58ms
+   Finished iteration in 33.74ms / Total runtime 272.94ms
 
 Harmony v2 converged at iteration 5
- Finished Harmony 264.62ms
+ Finished Harmony 272.96ms
 >>> harmony: 0.3 s <<<
 Generating kNN data with nndescent method.
 Building NNDescent kNN graph ...
-... built NNDescent kNN graph in 347.01ms
-Generated NNDescent graph: 358.54ms
+... built NNDescent kNN graph in 359.82ms
+Generated NNDescent graph: 371.31ms
 Generating the snn graph.
 Added 0 edges to reconnect components that pruning cut off.
-Built the Snn { similarity: Jaccard, prune: 0.0625, rescue: true } graph: 114.27ms
+Built the Snn { similarity: Jaccard, prune: 0.0625, rescue: true } graph: 114.79ms
 >>> knn_snn: 0.5 s <<<
 >>> cluster: 0.3 s <<<
 >>> cluster_fast: 0.2 s <<<
 >>> umap: 0.5 s <<<
 >>> dge: 0.3 s <<<
->>> tsne_default: 34.4 s <<<
->>> tsne_fft: 7.5 s <<<
->>> tsne_quick: 4.0 s <<<
-cells after QC: 96342, clusters: 11, fast clusters: 12 (res 1), 14 (res 2)
-       59.99 real       340.53 user        11.91 sys
-          2264170496  maximum resident set size
+>>> tsne_default: 12.0 s <<<
+>>> tsne_fft: 7.2 s <<<
+>>> tsne_quick: 4.1 s <<<
+cells after QC: 96342, clusters: 11, fast clusters: 12 (res 1), 15 (res 2)
+       37.23 real       182.11 user        10.75 sys
+          2293432320  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-              551821  page reclaims
-                6476  page faults
+              546571  page reclaims
+                5811  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
                    0  messages sent
                    0  messages received
                    0  signals received
-                2273  voluntary context switches
-              518018  involuntary context switches
-       3116683872765  instructions retired
-       1049048640431  cycles elapsed
-          1862371944  peak memory footprint
+                1617  voluntary context switches
+              477223  involuntary context switches
+       2046160186698  instructions retired
+        568599270271  cycles elapsed
+          1852623416  peak memory footprint
 exit=0

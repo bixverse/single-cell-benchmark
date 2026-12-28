@@ -5,12 +5,13 @@
 # the Docker CPU pipeline bixverse.R natively, the control for the GPU rows.
 # TOOL=py runs bixverse_pipeline.py with the same backends instead, from two
 # venvs (PyPI wheels; the MLX twins are never in a wheel, so pyenv-mlx carries
-# bixverse-gpu built from the py-v0.6.1 tag with --features mlx):
+# bixverse-gpu built from the py-v0.7.0 tag with --features mlx):
 #   uv venv pyenv --python 3.12
-#   uv pip install --python pyenv "bixverse[embed]==0.6.1" bixverse-gpu==0.6.1 manifolds-rs==0.10.0
+#   uv pip install --python pyenv "bixverse[embed]==0.7.0" bixverse-gpu==0.7.0 manifolds-rs==0.11.0
 #   uv venv pyenv-mlx --python 3.12 && <same install into pyenv-mlx>, then from
-#   bixverse-rs python/gpu at py-v0.6.1:
-#   VIRTUAL_ENV=<root>/pyenv-mlx uvx maturin develop --release --features mlx
+#   bixverse-rs python/gpu at py-v0.7.0:
+#   uvx maturin build --release --features mlx --out <dir>
+#   uv pip install --python pyenv-mlx --reinstall --no-deps <dir>/*.whl
 # PYENV overrides the venv. KEEP_SCRATCH=1 leaves the store in scratch_native/
 # after the run; WARM=1 (bixverse_10m.py only) reopens it instead of loading,
 # and keeps it.

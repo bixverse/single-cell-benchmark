@@ -1,16 +1,11 @@
 run_a,run_b,ari
-bixverse-py (Docker),"bixverse-py (Docker, 24 GiB)",0.692
-bixverse-py (Docker),bixverse-py (native CPU),0.805
-bixverse-py (Docker),bixverse-py (native wgpu),0.759
-bixverse-py (Docker),bixverse-py (native MLX),0.693
-bixverse-py (Docker),CyteArc (Docker),0.51
-"bixverse-py (Docker, 24 GiB)",bixverse-py (native CPU),0.69
-"bixverse-py (Docker, 24 GiB)",bixverse-py (native wgpu),0.701
-"bixverse-py (Docker, 24 GiB)",bixverse-py (native MLX),0.637
-"bixverse-py (Docker, 24 GiB)",CyteArc (Docker),0.495
-bixverse-py (native CPU),bixverse-py (native wgpu),0.787
-bixverse-py (native CPU),bixverse-py (native MLX),0.656
-bixverse-py (native CPU),CyteArc (Docker),0.523
-bixverse-py (native wgpu),bixverse-py (native MLX),0.636
-bixverse-py (native wgpu),CyteArc (Docker),0.512
-bixverse-py (native MLX),CyteArc (Docker),0.518
+bixverse-py (Docker),"bixverse-py (Docker, 24 GiB)",0.678
+bixverse-py (Docker),bixverse-py (native CPU),0.724
+bixverse-py (Docker),bixverse-py (native wgpu),0.692
+bixverse-py (Docker),bixverse-py (native MLX),0.678
+"bixverse-py (Docker, 24 GiB)",bixverse-py (native CPU),0.74
+"bixverse-py (Docker, 24 GiB)",bixverse-py (native wgpu),0.702
+"bixverse-py (Docker, 24 GiB)",bixverse-py (native MLX),0.759
+bixverse-py (native CPU),bixverse-py (native wgpu),0.662
+bixverse-py (native CPU),bixverse-py (native MLX),0.685
+bixverse-py (native wgpu),bixverse-py (native MLX),0.732

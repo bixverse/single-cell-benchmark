@@ -21,7 +21,7 @@
 - **MLX**: experimental, and not what a user gets from a plain install. The
   MLX backend is opt-in at build time: it needs mlx-c installed as a system
   library (`brew install mlx-c`, here mlx-c 0.7.0 against MLX 0.32.3) and
-  bixverse-gpu built from source with `--features mlx` (tag `py-v0.6.1`); the
+  bixverse-gpu built from source with `--features mlx` (tag `py-v0.7.0`); the
   PyPI wheel has no MLX. Apple Silicon only. PCA,
   Harmony, the kNN and the fast clustering's k-means run on MLX. UMAP and tSNE
   stay on wgpu, as the Python GPU embeddings have no MLX path in these runs;
@@ -61,23 +61,23 @@
 - **bixverse-py**: the same Rust through the Python bindings
   (`pipelines/bixverse_pipeline.py`), same steps and parameters as the R
   pipeline, UMAP with `randomised = False` as manifoldsR's default. Its own
-  image (`docker/bixverse-py.Dockerfile`, Python 3.12): bixverse from the
-  PyPI wheel; manifolds-rs built from source, because its manylinux2014
-  aarch64 wheel fails to import (undefined symbol `vaddvq_f32`).
+  image (`docker/bixverse-py.Dockerfile`, Python 3.12): bixverse and manifolds-rs
+  from the PyPI wheels.
 - **bixverse in R** (`pipelines/bixverse.R`, `bixverse_gpu.R`) stays in the
   harness but has no rows until the R packages are refreshed and rerun
   ([todo](todo.md)).
-- **Scanpy + scbix**: Scanpy with four steps swapped for
-  [scbix](https://github.com/bixverse/scbix) 0.3.0, which wraps the bixverse
-  Rust around AnnData: the kNN (`sc.pp.neighbors` with
-  `scbix.knn.NNDescentIndex`, ann-search NNDescent), UMAP (`scbix.tl.umap`,
-  manifolds-rs on Scanpy's graph), DGE (`scbix.tl.rank_genes_groups`,
-  Wilcoxon with tie correction) and both tSNEs (`scbix.tl.tsne`, the
-  manifolds-rs engine of bixverse-py, Barnes-Hut and `fft_3k`, kmknn as for
-  bixverse-py). Every other step is the Scanpy row's code. Its own image
-  (`docker/scbix.Dockerfile`, the Scanpy image plus scbix); manifolds-rs and
-  ann-search built from source, as their aarch64 wheels fail to import like
-  manifolds-rs's above. h5ad only. Written by bixverse's author too.
+- **Scanpy + scbix**: Scanpy with five steps swapped for
+  [scbix](https://github.com/bixverse/scbix) 0.3.1, which wraps the bixverse
+  Rust around AnnData: the h5ad, Zarr and mtx readers (`scbix.io`), the kNN
+  (`sc.pp.neighbors` with `scbix.knn.NNDescentIndex`, ann-search NNDescent),
+  UMAP (`scbix.tl.umap`, manifolds-rs on Scanpy's graph), DGE
+  (`scbix.tl.rank_genes_groups`, Wilcoxon with tie correction) and both tSNEs
+  (`scbix.tl.tsne`, the manifolds-rs engine of bixverse-py, Barnes-Hut and
+  `fft_3k`, kmknn as for bixverse-py). Every other step is the Scanpy row's
+  code. Its own image (`docker/scbix.Dockerfile`, the Scanpy image plus scbix);
+  everything from PyPI wheels. The filters after the read are Scanpy's and count
+  as load. Its image has zarr 3.5.0, the Scanpy image 3.4.2; the effect is not
+  measured. Written by bixverse's author too.
 - **Scanpy Dask**: X read lazily from the h5ad in 50k cell CSR chunks, threaded
   scheduler. `sc.pp.calculate_qc_metrics` peaks at 16.6 GB transiently on 500k
   cells under Dask, whatever the chunk size, and kills the full data set. The
@@ -151,10 +151,8 @@ also converted outside the timings. Only the mtx rows pay for parsing text.
 splatter-sc's default and what `subsample.py` writes) and `DGE.h5ad` (gzip
 level 4 without shuffle on every dataset, what `sc.write` and
 `write_h5ad(compression="gzip")` give). That's how count matrices sit on most
-people's disks, so decompression is part of the load. Before the switch the
-inputs were plain `DGE.mtx` and uncompressed h5ads, 80.5 GB for the six data
-sets against 20.2 GB now; the counts are identical, checked value by value.
-Every Docker row has been rerun on the compressed inputs.
+people's disks, so decompression is part of the load. All six data sets take
+20.2 GB, against 80.5 GB uncompressed.
 
 | data set | `DGE.mtx` | `DGE.mtx.gz` | h5ad uncompressed | h5ad gzip |
 |---|---|---|---|---|
@@ -177,18 +175,15 @@ Every row, PBMC and simulation, runs on the same stack.
 
 | framework | versions |
 |---|---|
-| bixverse-py | bixverse 0.6.1 (PyPI), manifolds-rs 0.10.0 (tag `py-v0.10.0` 57b6ec6, built from source), Python 3.12 |
-| bixverse-py GPU / MLX (native) | bixverse 0.6.1 and bixverse-gpu 0.6.1 (PyPI; the MLX row built from tag `py-v0.6.1` with `--features mlx`), manifolds-rs 0.10.0, Python 3.12 |
+| bixverse-py | bixverse 0.7.0 and manifolds-rs 0.11.0 (PyPI), Python 3.12 |
+| bixverse-py GPU / MLX (native) | bixverse 0.7.0 and bixverse-gpu 0.7.0 (PyPI; the MLX row built from tag `py-v0.7.0` with `--features mlx`), manifolds-rs 0.11.0, Python 3.12 |
 | Scanpy | 1.13.0 with the `ScanpyV2Preview` preset (anndata 0.13.4, dask 2026.8.0, illico 0.7.1, umap-learn 0.6.0, pynndescent 0.7.0, numba 0.68.1, openTSNE 1.0.4, scikit-learn 1.9.1), Python 3.13 |
-| Scanpy + scbix | the Scanpy row plus scbix 0.3.0, ann-search 0.8.1 (tag `py-v0.8.1`) and manifolds-rs 0.10.0, both built from source; anndata 0.14.0 |
+| Scanpy + scbix | the Scanpy row plus scbix 0.3.1, ann-search 0.8.2 and manifolds-rs 0.11.0 (PyPI); anndata 0.14.0, zarr 3.5.0 |
 | scrapper | 1.8.0 |
 | Seurat | 6.0.1 (SeuratObject 5.4.0, BPCells 0.3.1, harmony 2.0.5, presto 1.1.0, uwot 0.2.5) |
 | CyteArc | 1.5.0 (PyPI), Python 3.13 |
 | brisc | 0.3.0 (PyPI), Python 3.12, OpenBLAS |
 | omicverse | 2.5.0 (anndataoom 0.1.9, anndataoom-fast 0.1.6), Python 3.12 |
-
-manifolds-rs for bixverse-py is built from the tag in the table
-(`docker/bixverse-py.Dockerfile`).
 
 ## Workflow
 
@@ -390,11 +385,11 @@ of cells whose type is the most common one in their cluster).
   The h5ad readers inflate chunk by chunk. How much either costs is not
   measured yet.
 - **Peak memory includes tSNE.** It is the whole-run peak.
-- **Docker on macOS runs in a VM.** bixverse-py from mtx runs 1.09x to 1.17x
-  faster natively without tSNE (43 against 37 s at 1M), and 1.6x at 10M from
-  h5ad (843 against 522 s), most of it in the load. The other frameworks likely pay a similar VM
-  tax; only bixverse was run both ways. On a Linux host it should be smaller;
-  not measured.
+- **Docker on macOS runs in a VM.** bixverse-py from mtx runs 1.06x to 1.22x
+  faster natively without tSNE (46 against 38 s at 1M), and 1.7x at 10M from
+  h5ad (862 against 520 s), most of it in the load. The other frameworks likely
+  pay a similar VM tax; only bixverse was run both ways. On a Linux host it
+  should be smaller; not measured.
 - **Splat is the easy case.** No gene-gene structure beyond the DE, no
   continuous states, convex groups of similar density, and a multiplicative
   batch effect on every gene. The quality scores rank pipelines on that, not
@@ -548,10 +543,10 @@ docker build -f docker/r-local.Dockerfile -t scbench-r:local .
 #   and add:                 <user> ALL=(root) NOPASSWD: /usr/sbin/purge
 
 # tool: bixverse | bixverse_py | scanpy | scanpy_scbix | cytearc | brisc | omicverse | scrapper | seurat_standard | seurat_bpcells
-# INPUT: mtx | h5ad | zarr (bixverse_py, scanpy) | dask | dask_zarr (scanpy); scanpy_scbix and brisc h5ad only; omicverse h5ad | disk.
+# INPUT: mtx | h5ad | zarr (bixverse_py, scanpy) | dask | dask_zarr (scanpy); scanpy_scbix mtx | h5ad | zarr; brisc h5ad only; omicverse h5ad | disk.
 # DGE_METHOD overrides Scanpy's and omicverse's marker method
 [COLD=0] [INPUT=h5ad] [BIX_KNN=nndescent] [BIX_TSNE_KNN=kmknn] [TAG=suffix] [STEP_TIMEOUT=2700] [R_IMAGE=scbench-r:local] scripts/run.sh <tool> <dataset>
-INPUT=h5ad TAG=h5ad scripts/run.sh scanpy_scbix <dataset>
+INPUT=mtx|h5ad|zarr TAG=<input> scripts/run.sh scanpy_scbix <dataset>
 TOOL=py BACKEND=wgpu|mlx|cpu scripts/run_native.sh <dataset>   # bixverse-py on Metal (wgpu, MLX) and its native CPU control
 LOAD_ONLY=1 TAG=disk scripts/run.sh bixverse_py <dataset>   # on-disk store only
 INPUT=h5ad TAG=h5ad scripts/run.sh brisc <dataset>

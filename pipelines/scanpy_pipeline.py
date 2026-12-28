@@ -38,8 +38,9 @@ def step(name):
 INPUT = os.environ.get("INPUT", "mtx")
 # dask_zarr: the dask path over DGE.zarr instead of DGE.h5ad
 DASK = INPUT in ("dask", "dask_zarr")
-# scbix (scbench-scbix image) swaps in ann-search NNDescent for the kNN,
-# manifolds-rs UMAP and tSNE, and its Wilcoxon DGE; every other step is Scanpy's
+# scbix (scbench-scbix image) swaps in its own h5ad, zarr and mtx readers,
+# ann-search NNDescent for the kNN, manifolds-rs UMAP and tSNE, and its Wilcoxon
+# DGE; every other step is Scanpy's
 SCBIX = os.environ.get("SCBIX") == "1"
 if SCBIX:
     import scbix as sb
@@ -55,9 +56,9 @@ DGE_REF = os.environ.get("DGE_REF", "")
 
 with step("load"):
     if INPUT == "h5ad":
-        adata = sc.io.read_h5ad(data / "DGE.h5ad")
+        adata = (sb.io if SCBIX else sc.io).read_h5ad(data / "DGE.h5ad")
     elif INPUT == "zarr":
-        adata = ad.read_zarr(data / "DGE.zarr")
+        adata = (sb.io if SCBIX else ad).read_zarr(data / "DGE.zarr")
     elif INPUT == "dask_zarr":
         chunk = int(os.environ.get("CHUNK", "50000"))
         f = zarr.open_group(data / "DGE.zarr", mode="r")
@@ -70,7 +71,7 @@ with step("load"):
             adata = ad.AnnData(obs=ad.io.read_elem(f["obs"]), var=ad.io.read_elem(f["var"]))
             adata.X = ad.experimental.read_elem_lazy(f["X"], chunks=(chunk, adata.n_vars))
     else:
-        adata = sc.io.read_mtx(data / "DGE.mtx.gz")
+        adata = (sb.io if SCBIX else sc.io).read_mtx(data / "DGE.mtx.gz")
         adata.obs = pd.read_csv(data / "cell_metadata.csv", index_col=0)
         adata.var = pd.read_csv(data / "all_genes.csv", index_col=0)
     # same pre-filter as bixverse: genes first, then cells
