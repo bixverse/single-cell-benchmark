@@ -1,0 +1,283 @@
+Text pass (gzip, integer): 100 buckets, ~5000 cells/bucket
+Text pass done: 10.98s (cell-major order)
+Genes passing QC: 36_753 / 60_664
+Cells passing QC: 498_480 / 500_000
+Writing pass: 100 buckets, no sort
+  Wrote bucket 10/100 (10%)
+  Wrote bucket 20/100 (20%)
+  Wrote bucket 30/100 (30%)
+  Wrote bucket 40/100 (40%)
+  Wrote bucket 50/100 (50%)
+  Wrote bucket 60/100 (60%)
+  Wrote bucket 70/100 (70%)
+  Wrote bucket 80/100 (80%)
+  Wrote bucket 90/100 (90%)
+  Wrote bucket 100/100 (100%)
+Writing pass done: 2.67s
+ Converting the cell-based data into the gene-based format.
+  Counted 594_906_384 non-zeros over 36_753 genes in 191.08ms; converting in 1 phase(s).
+  Phase 1/1: genes 0-36753, scatter 970.07ms, compress + write 597.04ms
+  Conversion into gene-friendly format done: 1.77s
+Loading observations data from flat file into the DuckDB.
+Loading variable data from flat file into the DuckDB.
+>>> load: 17.2 s <<<
+Setting streaming for large data to TRUE.
+Using a streaming approach for gene set percentage calculation.
+Finished the gene set proportion calculations: 1.32s
+>>> qc: 2.2 s <<<
+Setting streaming for large data to TRUE.
+HVG (VST): 36_753 genes, 1 batches, 37 disk block(s)
+HVG (VST): Calculated gene statistics in 342.22ms
+HVG (VST): Fitted Loess in 1.88ms
+HVG (VST): Standardised variance in 874.00µs (98 gene(s) re-read for the clip)
+HVG (VST): Total run time -> 345.42ms
+>>> hvg: 0.5 s <<<
+Using sparse SVD solving on scaled data on 2000 HVG.
+Sparse PCA: Loaded in data in 154.97ms
+Sparse PCA: finished the data preparations in 11.52ms
+Sparse PCA: finished calculations in 915.72ms
+Sparse PCA: total run time -> 1.09s
+>>> pca: 1.1 s <<<
+ Auto-determined number of Harmony clusters: 100
+Harmony v2: 346_259 cells, 30 dims, 1 variable(s), 100 clusters
+  Variable 0: 24 levels
+ Initial data preparation done in 9.00ms
+Running initial k-means...
+Initial objective: 262.2198
+
+=== Harmony v2 iteration 1 ===
+  Running k-means clustering...
+  Applying ridge regression correction...
+  Harmony objective: 222.0804
+   Finished iteration in 117.86ms / Total runtime 491.82ms
+
+=== Harmony v2 iteration 2 ===
+  Running k-means clustering...
+  Applying ridge regression correction...
+  Harmony objective: 73.1740
+   Finished iteration in 108.84ms / Total runtime 600.84ms
+
+=== Harmony v2 iteration 3 ===
+  Running k-means clustering...
+  Applying ridge regression correction...
+  Harmony objective: 49.1896
+   Finished iteration in 109.57ms / Total runtime 710.62ms
+
+=== Harmony v2 iteration 4 ===
+  Running k-means clustering...
+  Applying ridge regression correction...
+  Harmony objective: 43.0392
+   Finished iteration in 116.69ms / Total runtime 827.44ms
+
+=== Harmony v2 iteration 5 ===
+  Running k-means clustering...
+  Applying ridge regression correction...
+  Harmony objective: 40.7109
+   Finished iteration in 107.48ms / Total runtime 935.14ms
+
+=== Harmony v2 iteration 6 ===
+  Running k-means clustering...
+  Applying ridge regression correction...
+  Harmony objective: 39.4509
+   Finished iteration in 108.01ms / Total runtime 1.04s
+
+=== Harmony v2 iteration 7 ===
+  Running k-means clustering...
+  Applying ridge regression correction...
+  Harmony objective: 38.6640
+   Finished iteration in 109.29ms / Total runtime 1.15s
+
+=== Harmony v2 iteration 8 ===
+  Running k-means clustering...
+  Applying ridge regression correction...
+  Harmony objective: 38.0882
+   Finished iteration in 111.36ms / Total runtime 1.26s
+
+=== Harmony v2 iteration 9 ===
+  Running k-means clustering...
+  Applying ridge regression correction...
+  Harmony objective: 37.6856
+   Finished iteration in 112.73ms / Total runtime 1.38s
+
+=== Harmony v2 iteration 10 ===
+  Running k-means clustering...
+  Applying ridge regression correction...
+  Harmony objective: 37.3519
+   Finished iteration in 115.96ms / Total runtime 1.49s
+
+Harmony v2 converged at iteration 10
+ Finished Harmony 1.49s
+>>> harmony: 1.9 s <<<
+
+Building NNDescent kNN graph ...
+... built NNDescent kNN graph in 1.37s
+Generated NNDescent graph: 1.39s
+Generating the snn graph.
+Added 0 edges to reconnect components that pruning cut off.
+Built the Snn { similarity: Jaccard, prune: 0.0625, rescue: true } graph: 510.24ms
+>>> knn_snn: 2.1 s <<<
+Running leiden clustering at resolution 1.
+>>> cluster: 1.4 s <<<
+>>> cluster_fast: 1.2 s <<<
+Running UMAP.
+Running UMAP on 346_259 samples ...
+ Using precomputed kNN graph
+ Building fuzzy simplicial set ...
+ ... graph in 128.50ms
+ Initialising via spectral ...
+ ... initialised in 237.87ms
+ Optimising via Adam (multi-threaded), 200 epochs on 8_532_952 edges ...
+  Epoch 50/200
+  Epoch 100/200
+  Epoch 150/200
+  Epoch 200/200
+ ... optimised in 1.34s
+... finished UMAP in 1.72s
+>>> umap: 1.9 s <<<
+>>> dge: 1.9 s <<<
+Running t-SNE.
+Running t-SNE on 346_259 samples ...
+ kNN search via kmknn (k = 90) ...
+ ... kNN search in 5.40s
+ Building Gaussian affinities ...
+ ... graph in 969.13ms
+ Initialising via pca ...
+ ... initialised in 88.56ms
+ Optimising via Barnes-Hut t-SNE (1000 epochs) ...
+  Epoch 50/1000 | Z = 24_596_587_664
+  Epoch 100/1000 | Z = 19_740_837_311
+  Epoch 150/1000 | Z = 18_030_024_199
+  Epoch 200/1000 | Z = 17_159_109_830
+  Epoch 250/1000 | Z = 16_647_089_332
+  Epoch 300/1000 | Z = 3_059_035_530
+  Epoch 350/1000 | Z = 1_381_259_411
+  Epoch 400/1000 | Z = 831_127_092
+  Epoch 450/1000 | Z = 573_680_325
+  Epoch 500/1000 | Z = 430_359_856
+  Epoch 550/1000 | Z = 341_000_987
+  Epoch 600/1000 | Z = 281_179_383
+  Epoch 650/1000 | Z = 238_966_476
+  Epoch 700/1000 | Z = 207_890_896
+  Epoch 750/1000 | Z = 184_234_197
+  Epoch 800/1000 | Z = 165_752_401
+  Epoch 850/1000 | Z = 150_997_407
+  Epoch 900/1000 | Z = 138_967_915
+  Epoch 950/1000 | Z = 128_961_324
+  Epoch 1000/1000 | Z = 120_551_214
+ ... optimised in 41.56s
+... finished t-SNE in 48.10s
+>>> tsne_default: 48.3 s <<<
+Running t-SNE.
+Running t-SNE on 346_259 samples ...
+ kNN search via kmknn (k = 90) ...
+ ... kNN search in 5.49s
+ Building Gaussian affinities ...
+ ... graph in 889.93ms
+ Initialising via pca ...
+ ... initialised in 82.13ms
+ Optimising via three-kernel FFT Interpolation-based t-SNE (1000 epochs) ...
+  Epoch 50/1000 | Z = 24_674_514_862 | n_boxes = 63
+  Epoch 100/1000 | Z = 19_795_239_666 | n_boxes = 63
+  Epoch 150/1000 | Z = 18_061_699_801 | n_boxes = 63
+  Epoch 200/1000 | Z = 17_187_182_395 | n_boxes = 63
+  Epoch 250/1000 | Z = 16_672_996_785 | n_boxes = 63
+  Epoch 300/1000 | Z = 3_058_555_855 | n_boxes = 63
+  Epoch 350/1000 | Z = 1_374_639_828 | n_boxes = 63
+  Epoch 400/1000 | Z = 823_799_497 | n_boxes = 85
+  Epoch 450/1000 | Z = 566_486_155 | n_boxes = 127
+  Epoch 500/1000 | Z = 423_385_580 | n_boxes = 127
+  Epoch 550/1000 | Z = 334_858_985 | n_boxes = 127
+  Epoch 600/1000 | Z = 276_038_270 | n_boxes = 169
+  Epoch 650/1000 | Z = 234_495_415 | n_boxes = 169
+  Epoch 700/1000 | Z = 204_576_881 | n_boxes = 169
+  Epoch 750/1000 | Z = 183_001_664 | n_boxes = 169
+  Epoch 800/1000 | Z = 167_572_697 | n_boxes = 169
+  Epoch 850/1000 | Z = 156_045_050 | n_boxes = 169
+  Epoch 900/1000 | Z = 147_732_671 | n_boxes = 169
+  Epoch 950/1000 | Z = 140_764_330 | n_boxes = 169
+  Epoch 1000/1000 | Z = 135_534_804 | n_boxes = 169
+ ... optimised in 20.39s
+... finished t-SNE in 26.95s
+>>> tsne_fft: 27.0 s <<<
+Running t-SNE.
+Running t-SNE on 346_259 samples ...
+ kNN search via kmknn (k = 90) ...
+ ... kNN search in 5.42s
+ Building Gaussian affinities ...
+ ... graph in 949.62ms
+ Initialising via pca ...
+ ... initialised in 82.41ms
+ Optimising via quick-and-dirty Barnes-Hut t-SNE (500 epochs, max depth 7) ...
+  Epoch 50/500 | Z = 24_387_039_990
+  Epoch 100/500 | Z = 19_690_220_993
+  Epoch 150/500 | Z = 17_914_867_864
+  Epoch 200/500 | Z = 17_027_183_536
+  Epoch 250/500 | Z = 16_494_318_075
+  Epoch 300/500 | Z = 3_099_855_025
+  Epoch 350/500 | Z = 1_439_355_361
+  Epoch 400/500 | Z = 901_169_782
+  Epoch 450/500 | Z = 654_094_785
+  Epoch 500/500 | Z = 532_913_119
+ ... optimised in 9.27s
+... finished t-SNE in 15.81s
+>>> tsne_quick: 15.8 s <<<
+cells after QC: 346259, clusters: 35, fast clusters: 13 (res 1), 22 (res 2)
+R version 4.6.1 (2026-06-24)
+Platform: aarch64-unknown-linux-gnu
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/aarch64-linux-gnu/openblas-pthread/libblas.so.3 
+LAPACK: /usr/lib/aarch64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: Etc/UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] bixverse_0.11.0     data.table_1.18.6.1
+
+loaded via a namespace (and not attached):
+ [1] vctrs_0.7.3        patchwork_1.3.2    cli_3.6.6          rlang_1.3.0       
+ [5] zeallot_0.2.0      otel_0.2.0         DBI_1.3.0          purrr_1.2.2       
+ [9] generics_0.1.4     S7_0.2.2           glue_1.8.1         backports_1.5.1   
+[13] scales_1.4.0       grid_4.6.1         manifoldsR_0.9.0   tibble_3.3.1      
+[17] lifecycle_1.0.5    duckdb_2.0.0       compiler_4.6.1     dplyr_1.2.1       
+[21] codetools_0.2-20   RColorBrewer_1.1-3 pkgconfig_2.0.3    farver_2.1.2      
+[25] lattice_0.23-1     R6_2.6.1           tidyselect_1.2.1   pillar_1.11.1     
+[29] magrittr_2.0.5     checkmate_2.3.4    Matrix_1.7-6       gtable_0.3.6      
+[33] ggplot2_4.0.3     
+	Command being timed: "Rscript /bench/pipelines/bixverse.R /data /out /scratch"
+	User time (seconds): 732.53
+	System time (seconds): 17.54
+	Percent of CPU this job got: 602%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:04.52
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6077232
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 158
+	Minor (reclaiming a frame) page faults: 1285688
+	Voluntary context switches: 728568
+	Involuntary context switches: 14578
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16886032
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit=0

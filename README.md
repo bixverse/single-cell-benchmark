@@ -38,9 +38,9 @@ also get the Parse 10M PBMC data set, see [below](#parse-10m-pbmc).
 Seconds per step at 1M cells, every input format. Other sizes, peak memory and
 the real data are in [results](docs/results_1m.md).
 
-Stack: bixverse-py 0.7.0, Scanpy 1.13.0, scbix 0.3.1, scrapper 1.8.0, Seurat
-6.0.1, CyteArc 1.5.0, brisc 0.3.0, omicverse 2.5.0. bixverse in R comes back
-after its packages are refreshed ([todo](docs/todo.md)). One repeat, one seed.
+Stack: bixverse 0.11.0 (the R package), bixverse-py 0.7.0, Scanpy 1.13.0, scbix
+0.3.1, scrapper 1.8.0, Seurat 6.0.1, CyteArc 1.5.0, brisc 0.3.0, omicverse
+2.5.0. One repeat, one seed.
 
 ### Speed and memory
 
@@ -49,6 +49,7 @@ except BPCells, which only has an mtx row. Best per column in bold.
 
 | framework | 100k, s | 500k, s | 1M, s | 100k, GB | 500k, GB | 1M, GB |
 |---|--:|--:|--:|--:|--:|--:|
+| bixverse (R) | 6 | 21 | 41 | 1.1 | 4.5 | 8.2 |
 | bixverse-py | 5 | 19 | **39** | **1.0** | **4.3** | **7.9** |
 | brisc | **4** | **18** | **39** | 1.2 | 5.9 | 16.2 |
 | Scanpy + scbix | 39 | 90 | 167 | 2.5 | 12.8 | 23.9 |
@@ -75,6 +76,7 @@ check, not a ranking.
 
 | framework | Harmony purity | ARI | rare F1 |
 |---|---|---|---|
+| bixverse (R) | 0.969 to 0.971 | 0.87 to 0.98 | 0.26 to 0.35 |
 | bixverse-py | 0.969 to 0.971 | 0.79 to 0.98 | 0.25 to 0.35 |
 | brisc | 0.974 to 0.975 | 0.87 to 0.98 | 0.28 to 0.34 |
 | Scanpy + scbix | 0.953 to 0.956 | 0.96 to 0.97 | 0.15 to 0.24 |
@@ -92,6 +94,8 @@ check, not a ranking.
   from 500k, 9x to 27x faster than in-memory Scanpy. brisc is in memory and
   loads faster; bixverse-py is out of core, wins the kNN (and PCA from 500k),
   and needs a third of Scanpy's memory from 500k and half of brisc's at 1M.
+- **R or Python, same thing.** Both bixverse packages wrap the same Rust:
+  6, 21 and 41 s in R against 5, 19 and 39 s in Python.
 - **scbix takes Scanpy's slow steps out.** Swapping Scanpy's readers, kNN,
   UMAP, DGE and tSNE for scbix's makes the whole run 4x to 6x faster (284 to 65 s
   at 100k, 1,579 to 270 s at 500k, tSNE included) and gets it through 1M, where
@@ -124,6 +128,7 @@ mtx and Zarr rows are in [results](docs/results_1m.md#pbmc).
 
 | framework | 100k, s | 500k, s | full, s | 100k, GB | 500k, GB | full, GB |
 |---|--:|--:|--:|--:|--:|--:|
+| bixverse (R) | 7 | 21 | 40 | **0.9** | 5.1 | 8.3 |
 | bixverse-py | 5 | 17 | 34 | **0.9** | 4.9 | 8.1 |
 | brisc | **3** | **15** | **31** | 1.3 | 7.5 | 17.8 |
 | Scanpy + scbix | 38 | 76 | 147 | 2.2 | 14.2 | 23.9 |
@@ -242,7 +247,7 @@ with the call you'd use instead. The pipelines are in `pipelines/`.
   native GPU runs, and what they show.
 - [Results at 10M](docs/results_10m.md): the Parse 10M PBMC runs in
   Docker, and natively on the CPU and GPU.
-- [To do](docs/todo.md): the R refresh and what's open at 10M.
+- [To do](docs/todo.md): the native R runs and what's open at 10M.
 - [Methods](docs/methods.md): setup, versions, the simulation, workflow
   parameters, how the scores work, full caveats, how to run it.
 
@@ -257,6 +262,7 @@ uv run scripts/subsample.py ~/Desktop/parse_pbmc_1m data/parse_100k 100000
 uv run scripts/to_h5ad.py data/parse_100k
 
 docker build -f docker/r.Dockerfile -t scbench-r .
+docker build -f docker/bixverse-r.Dockerfile -t scbench-bixverse-r .
 docker build -f docker/py.Dockerfile -t scbench-py .
 scripts/run.sh <tool> splat_100k       # bixverse | bixverse_py | scanpy | scanpy_scbix | scrapper | seurat_standard | seurat_bpcells | cytearc | brisc | omicverse
 uv run scripts/tables.py results
