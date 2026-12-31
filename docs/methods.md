@@ -63,8 +63,8 @@
   pipeline, UMAP with `randomised = False` as manifoldsR's default. Its own
   image (`docker/bixverse-py.Dockerfile`, Python 3.12): bixverse and manifolds-rs
   from the PyPI wheels.
-- **bixverse in R** (`pipelines/bixverse.R`): the R package, the plain
-  "bixverse" rows. Its own image (`docker/bixverse-r.Dockerfile`, the R image
+- **bixverse (R)** (`pipelines/bixverse.R`): the R package, the
+  "bixverse (R)" rows. Its own image (`docker/bixverse-r.Dockerfile`, the R image
   plus bixverse and manifoldsR built from their release tags). Docker only; the
   native rows are bixverse-py.
 - **Scanpy + scbix**: Scanpy with five steps swapped for
