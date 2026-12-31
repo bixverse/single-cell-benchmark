@@ -71,6 +71,11 @@ NATIVE = {
 }
 
 
+def show(col):
+    """Name in the markdown tables; the CSVs keep "bixverse" for the R package."""
+    return re.sub(r"^bixverse(?= |$)", "bixverse (R)", col)
+
+
 def family(name):
     return next(k for k in TOOL_STEPS if name.startswith(k))
 
@@ -163,10 +168,10 @@ def warm_table(ds_dir):
         cold_load = load_run(c)[0].get("load")
         warm_run = load_run(w)
         if warm_run[3] or "load" not in warm_run[0]:
-            rows.append(f"| {name} | - | failed | - |")
+            rows.append(f"| {show(name)} | - | failed | - |")
         else:
             cold_s = f"{cold_load:.1f}" if cold_load is not None else "-"
-            rows.append(f"| {name} | {cold_s} | {warm_run[0]['load']:.1f} | {warm_run[1]:.1f} |")
+            rows.append(f"| {show(name)} | {cold_s} | {warm_run[0]['load']:.1f} | {warm_run[1]:.1f} |")
     if not rows:
         return ""
     return "\n".join([f"### {ds_dir.name}: warm start", "", "| framework | cold load s | warm load s | warm peak GB |",
@@ -195,7 +200,7 @@ def table(ds_dir, native=False):
         return ""
     cols = list(runs)
     title = f"{ds_dir.name}: native" if native else ds_dir.name
-    out = [f"### {title}", "", "| step | " + " | ".join(cols) + " |",
+    out = [f"### {title}", "", "| step | " + " | ".join(map(show, cols)) + " |",
            "|---" * (len(cols) + 1) + "|"]
     for s in STEPS:
         cells = []
@@ -254,7 +259,7 @@ def summary(root, kind, columns=COLUMNS):
             else:
                 no_tsne = sum(v for k, v in steps.items() if not k.startswith(EXTRA))
                 cells.append(f"{no_tsne:.0f} s, {peak:.1f} GB")
-        out.append(f"| {c} | " + " | ".join(cells) + " |")
+        out.append(f"| {show(c)} | " + " | ".join(cells) + " |")
     return "\n".join(out)
 
 
