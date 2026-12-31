@@ -43,7 +43,7 @@ machine (Harmony 5 h 18 min, UMAP 2 h 25 min).
   111k cells per cytokine, 630k for PBS (before QC).
 - Frameworks: bixverse-py, Scanpy dask, CyteArc, Seurat + BPCells, and brisc to
   show where in-memory ends. Then bixverse-py natively on the CPU against wgpu
-  and MLX. bixverse (R) waits for its refresh.
+  and MLX. bixverse (R) has no 10M run yet.
 - Scores: clusters against `cell_type`. Donor mixing after Harmony is not scored,
   as the 10M runs don't save their embeddings.
 
