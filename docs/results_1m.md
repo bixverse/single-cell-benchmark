@@ -14,10 +14,10 @@ is still to run is in [todo](todo.md).
 Stack: bixverse 0.11.0 (R, manifoldsR 0.9.0), bixverse-py 0.7.0 (manifolds-rs
 0.11.0), Scanpy 1.13.0 (V2 preset), scbix 0.3.1, scrapper 1.8.0, Seurat 6.0.1,
 CyteArc 1.5.0, brisc 0.3.0, omicverse 2.5.0. Inputs are `DGE.mtx.gz`, the
-gzipped h5ad and, for bixverse, bixverse-py, Scanpy and Scanpy + scbix, a Zarr
+gzipped h5ad and, for bixverse (R), bixverse-py, Scanpy and Scanpy + scbix, a Zarr
 copy; every run starts from a cold file cache.
 
-"bixverse" is the R package, "bixverse-py" the Python one. Both wrap the same
+"bixverse (R)" is the R package, "bixverse-py" the Python one. Both wrap the same
 Rust.
 
 Regenerate the timing tables with `uv run scripts/tables.py results <dataset>`
@@ -53,7 +53,7 @@ fitted to the PBMC data ([methods](methods.md#data)).
 <details>
 <summary>Seconds per step, every framework and input</summary>
 
-| step | bixverse mtx | bixverse h5ad | bixverse zarr | bixverse-py mtx | bixverse-py h5ad | bixverse-py zarr | Scanpy mtx | Scanpy h5ad | Scanpy zarr | Scanpy dask | Scanpy dask zarr | Scanpy + scbix mtx | Scanpy + scbix h5ad | Scanpy + scbix zarr | scrapper mtx | scrapper h5ad | Seurat std mtx | Seurat std h5ad | Seurat BPCells | CyteArc mtx | CyteArc h5ad | brisc h5ad | omicverse h5ad | omicverse disk |
+| step | bixverse (R) mtx | bixverse (R) h5ad | bixverse (R) zarr | bixverse-py mtx | bixverse-py h5ad | bixverse-py zarr | Scanpy mtx | Scanpy h5ad | Scanpy zarr | Scanpy dask | Scanpy dask zarr | Scanpy + scbix mtx | Scanpy + scbix h5ad | Scanpy + scbix zarr | scrapper mtx | scrapper h5ad | Seurat std mtx | Seurat std h5ad | Seurat BPCells | CyteArc mtx | CyteArc h5ad | brisc h5ad | omicverse h5ad | omicverse disk |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | load | 2.4 | 2.2 | 2.4 | 2.0 | 1.6 | 1.9 | 20.1 | 4.0 | 2.3 | 17.2 | 4.1 | 2.2 | 2.1 | 1.9 | 33.3 | 5.4 | 36.2 | 7.9 | 15.2 | 48.1 | 11.8 | 1.1 | 2.4 | 10.3 |
 | qc | 0.1 | 0.2 | 0.2 | 0.1 | 0.1 | 0.1 | 0.6 | 0.6 | 0.5 | 2.9 | 0.7 | 0.5 | 0.6 | 0.5 | 0.2 | 0.2 | 1.7 | 1.7 | 1.2 | 0.0 | 0.0 | 0.0 | 0.5 | 0.7 |
@@ -82,7 +82,7 @@ fitted to the PBMC data ([methods](methods.md#data)).
 <details>
 <summary>Seconds per step, every framework and input</summary>
 
-| step | bixverse mtx | bixverse h5ad | bixverse zarr | bixverse-py mtx | bixverse-py h5ad | bixverse-py zarr | Scanpy mtx | Scanpy h5ad | Scanpy zarr | Scanpy dask | Scanpy dask zarr | Scanpy + scbix mtx | Scanpy + scbix h5ad | Scanpy + scbix zarr | scrapper mtx | scrapper h5ad | Seurat std mtx | Seurat std h5ad | Seurat BPCells | CyteArc mtx | CyteArc h5ad | brisc h5ad | omicverse h5ad | omicverse disk |
+| step | bixverse (R) mtx | bixverse (R) h5ad | bixverse (R) zarr | bixverse-py mtx | bixverse-py h5ad | bixverse-py zarr | Scanpy mtx | Scanpy h5ad | Scanpy zarr | Scanpy dask | Scanpy dask zarr | Scanpy + scbix mtx | Scanpy + scbix h5ad | Scanpy + scbix zarr | scrapper mtx | scrapper h5ad | Seurat std mtx | Seurat std h5ad | Seurat BPCells | CyteArc mtx | CyteArc h5ad | brisc h5ad | omicverse h5ad | omicverse disk |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | load | 9.1 | 7.8 | 8.6 | 8.1 | 6.7 | 7.7 | **OOM** | 19.7 | 9.5 | 78.0 | 17.9 | 10.6 | 10.1 | 7.9 | 172.6 | 21.0 | 182.7 | 34.2 | 76.6 | 204.2 | 34.6 | 4.5 | 9.6 | 48.1 |
 | qc | 0.4 | 0.4 | 0.4 | 0.1 | 0.1 | 0.1 | - | 2.7 | 2.7 | 13.3 | 3.0 | 2.7 | 2.7 | 2.6 | 1.0 | 1.0 | 8.7 | 8.6 | 4.2 | 0.1 | 0.1 | 0.1 | 2.3 | 3.0 |
@@ -111,7 +111,7 @@ fitted to the PBMC data ([methods](methods.md#data)).
 <details>
 <summary>Seconds per step, every framework and input</summary>
 
-| step | bixverse mtx | bixverse h5ad | bixverse zarr | bixverse-py mtx | bixverse-py h5ad | bixverse-py zarr | Scanpy mtx | Scanpy h5ad | Scanpy zarr | Scanpy dask | Scanpy dask zarr | Scanpy + scbix mtx | Scanpy + scbix h5ad | Scanpy + scbix zarr | scrapper mtx | scrapper h5ad | Seurat std mtx | Seurat std h5ad | Seurat BPCells | CyteArc mtx | CyteArc h5ad | brisc h5ad | omicverse h5ad | omicverse disk |
+| step | bixverse (R) mtx | bixverse (R) h5ad | bixverse (R) zarr | bixverse-py mtx | bixverse-py h5ad | bixverse-py zarr | Scanpy mtx | Scanpy h5ad | Scanpy zarr | Scanpy dask | Scanpy dask zarr | Scanpy + scbix mtx | Scanpy + scbix h5ad | Scanpy + scbix zarr | scrapper mtx | scrapper h5ad | Seurat std mtx | Seurat std h5ad | Seurat BPCells | CyteArc mtx | CyteArc h5ad | brisc h5ad | omicverse h5ad | omicverse disk |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | load | 17.8 | 14.7 | 14.6 | 20.9 | 13.5 | 14.1 | **OOM** | 46.0 | 24.9 | 151.3 | 25.3 | 27.7 | 25.6 | 25.3 | **OOM** | **OOM** | **OOM** | **OOM** | 159.3 | 436.4 | 63.0 | 9.0 | 30.4 | 95.4 |
 | qc | 0.5 | 0.7 | 0.7 | 0.3 | 0.3 | 0.3 | - | 5.9 | 5.8 | 25.4 | 4.5 | 5.8 | 5.8 | 5.7 | - | - | - | - | 8.5 | 0.1 | 0.1 | 0.1 | 4.8 | 6.1 |
@@ -151,7 +151,7 @@ row. Definitions in [methods](methods.md#quality-scores).
 
 | tool | clusters | ARI | NMI | rare F1 | ARI (qd) | rare F1 (qd) | HVG prec. | Harmony purity | rare purity | batch mix | UMAP purity | tSNE purity | tSNE (qd) purity | DGE R-prec. | DGE R-prec. shared |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| bixverse | 11 | 0.980 | 0.960 | 0.255 | 0.868 | 0.305 | 0.430 | 0.971 | 0.263 | 0.989 | 0.975 | 0.977 | 0.978 | 0.895 | 0.975 |
+| bixverse (R) | 11 | 0.980 | 0.960 | 0.255 | 0.868 | 0.305 | 0.430 | 0.971 | 0.263 | 0.989 | 0.975 | 0.977 | 0.978 | 0.895 | 0.975 |
 | bixverse-py | 11 | 0.980 | 0.960 | 0.254 | 0.868 | 0.277 | 0.430 | 0.971 | 0.263 | 0.989 | 0.975 | 0.977 | 0.978 | 0.895 | 0.975 |
 | bixverse-py wgpu (native) | 11 | 0.980 | 0.960 | 0.267 | 0.862 | 0.284 | 0.430 | 0.971 | 0.268 | 0.989 | 0.974 | 0.978 | 0.979 | 0.895 | 0.975 |
 | bixverse-py MLX (native) | 11 | 0.979 | 0.960 | 0.264 | 0.978 | 0.298 | 0.430 | 0.971 | 0.264 | 0.989 | 0.974 | 0.978 | 0.979 | 0.895 | 0.975 |
@@ -170,7 +170,7 @@ row. Definitions in [methods](methods.md#quality-scores).
 
 | tool | clusters | ARI | NMI | rare F1 | ARI (qd) | rare F1 (qd) | HVG prec. | Harmony purity | rare purity | batch mix | UMAP purity | tSNE purity | tSNE (qd) purity | DGE R-prec. | DGE R-prec. shared |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| bixverse | 12 | 0.869 | 0.930 | 0.304 | 0.789 | 0.311 | 0.426 | 0.969 | 0.297 | 0.982 | 0.974 | 0.977 | 0.978 | 0.894 | 0.976 |
+| bixverse (R) | 12 | 0.869 | 0.930 | 0.304 | 0.789 | 0.311 | 0.426 | 0.969 | 0.297 | 0.982 | 0.974 | 0.977 | 0.978 | 0.894 | 0.976 |
 | bixverse-py | 12 | 0.871 | 0.930 | 0.301 | 0.861 | 0.321 | 0.426 | 0.969 | 0.297 | 0.982 | 0.974 | 0.977 | 0.978 | 0.894 | 0.976 |
 | bixverse-py wgpu (native) | 12 | 0.868 | 0.931 | 0.327 | 0.819 | 0.340 | 0.426 | 0.970 | 0.305 | 0.981 | 0.973 | 0.979 | 0.979 | 0.894 | 0.976 |
 | bixverse-py MLX (native) | 12 | 0.885 | 0.935 | 0.340 | 0.887 | 0.336 | 0.426 | 0.970 | 0.307 | 0.981 | 0.973 | 0.978 | 0.979 | 0.894 | 0.976 |
@@ -187,7 +187,7 @@ row. Definitions in [methods](methods.md#quality-scores).
 
 | tool | clusters | ARI | NMI | rare F1 | ARI (qd) | rare F1 (qd) | HVG prec. | Harmony purity | rare purity | batch mix | UMAP purity | tSNE purity | tSNE (qd) purity | DGE R-prec. | DGE R-prec. shared |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| bixverse | 12 | 0.868 | 0.934 | 0.352 | 0.811 | 0.338 | 0.436 | 0.969 | 0.290 | 0.982 | 0.974 | 0.977 | 0.978 | 0.897 | 0.975 |
+| bixverse (R) | 12 | 0.868 | 0.934 | 0.352 | 0.811 | 0.338 | 0.436 | 0.969 | 0.290 | 0.982 | 0.974 | 0.977 | 0.978 | 0.897 | 0.975 |
 | bixverse-py | 13 | 0.793 | 0.912 | 0.346 | 0.981 | 0.348 | 0.436 | 0.969 | 0.290 | 0.982 | 0.974 | 0.977 | 0.978 | 0.897 | 0.975 |
 | bixverse-py wgpu (native) | 13 | 0.807 | 0.915 | 0.351 | 0.869 | 0.350 | 0.436 | 0.969 | 0.289 | 0.982 | 0.973 | 0.978 | 0.979 | 0.897 | 0.975 |
 | bixverse-py MLX (native) | 13 | 0.788 | 0.911 | 0.345 | 0.981 | 0.347 | 0.436 | 0.969 | 0.287 | 0.982 | 0.973 | 0.978 | 0.979 | 0.897 | 0.975 |
@@ -207,7 +207,7 @@ row. Definitions in [methods](methods.md#quality-scores).
   scrapper (80 and 428 s, OOM at 1M). bixverse-py is 9x to 22x faster than
   in-memory Scanpy, at a third of its memory at 500k and 1M (4.3 against
   12.8 GB, 7.9 against 23.9 GB).
-- **R or Python, same thing.** bixverse in R takes 6, 21 and 41 s from h5ad
+- **R or Python, same thing.** bixverse (R) takes 6, 21 and 41 s from h5ad
   against 5, 19 and 39 s for bixverse-py, and peaks 0.1 to 0.4 GB higher. PCA,
   Harmony, kNN and UMAP are level; the rest of the gap is load, QC and DGE.
 - **brisc gets there in memory, bixverse-py out of core.** Their totals are
@@ -232,7 +232,7 @@ row. Definitions in [methods](methods.md#quality-scores).
   the 24 GB cap with 2 to 4 GB of swap, so one finished run each is no promise;
   Scanpy times out in tSNE. bixverse-py peaks at 7.9 GB, omicverse disk at 8.9
   GB, CyteArc at 12.2 GB, BPCells at 10.9 GB and brisc at 16.2 GB.
-- **Quality: a parity check.** bixverse and bixverse-py score the same on every
+- **Quality: a parity check.** bixverse (R) and bixverse-py score the same on every
   embedding and on DGE, within the spread of the established frameworks: Harmony purity 0.969 to 0.971 (others 0.946 to
   0.975), DGE R-precision on the shared genes 0.975 to 0.976, level with
   Scanpy and Seurat. brisc keeps the most of the rare group (rare purity 0.36
@@ -242,7 +242,7 @@ row. Definitions in [methods](methods.md#quality-scores).
   against 0.24) and one more at 500k (0.24 against 0.16).
 - **Cluster counts move, and ARI with them.** bixverse-py finds 11 clusters
   at 100k (ARI 0.98), 12 at 500k (0.87) and 13 at 1M (0.79). At 1M that is a
-  coin toss: its mtx and Zarr runs and all three bixverse runs in R find 12 (0.87). brisc's sNN fragments into 31
+  coin toss: its mtx and Zarr runs and all three bixverse (R) runs find 12 (0.87). brisc's sNN fragments into 31
   clusters at 1M (ARI 0.87). The Scanpy rows find 10 or 11 (0.95 to
   0.97). omicverse's ARI sits at 0.69 to 0.76 at similar Harmony purity.
 - **DGE: bixverse-py in seconds with a proper test.** 0.3 to 3.6 s for its
@@ -275,7 +275,7 @@ the DGE groups are the 24 samples.
 <details>
 <summary>Seconds per step, every framework and input</summary>
 
-| step | bixverse mtx | bixverse h5ad | bixverse zarr | bixverse-py mtx | bixverse-py h5ad | bixverse-py zarr | Scanpy mtx | Scanpy h5ad | Scanpy zarr | Scanpy dask | Scanpy dask zarr | Scanpy + scbix mtx | Scanpy + scbix h5ad | Scanpy + scbix zarr | scrapper mtx | scrapper h5ad | Seurat std mtx | Seurat std h5ad | Seurat BPCells | CyteArc mtx | CyteArc h5ad | brisc h5ad | omicverse h5ad | omicverse disk |
+| step | bixverse (R) mtx | bixverse (R) h5ad | bixverse (R) zarr | bixverse-py mtx | bixverse-py h5ad | bixverse-py zarr | Scanpy mtx | Scanpy h5ad | Scanpy zarr | Scanpy dask | Scanpy dask zarr | Scanpy + scbix mtx | Scanpy + scbix h5ad | Scanpy + scbix zarr | scrapper mtx | scrapper h5ad | Seurat std mtx | Seurat std h5ad | Seurat BPCells | CyteArc mtx | CyteArc h5ad | brisc h5ad | omicverse h5ad | omicverse disk |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | load | 4.3 | 2.6 | 2.7 | 3.4 | 1.7 | 2.0 | 22.4 | 4.3 | 2.6 | 17.7 | 4.5 | 3.8 | 2.1 | 1.9 | 37.4 | 5.6 | 39.5 | 8.3 | 16.7 | 55.6 | 19.7 | 1.0 | 2.6 | 10.6 |
 | qc | 1.0 | 1.1 | 1.1 | 0.1 | 0.1 | 0.1 | 0.7 | 0.8 | 0.7 | 3.0 | 0.8 | 0.7 | 0.8 | 0.7 | 0.2 | 0.2 | 1.8 | 1.8 | 1.1 | 0.1 | 0.1 | 0.1 | 0.5 | 0.7 |
@@ -304,7 +304,7 @@ the DGE groups are the 24 samples.
 <details>
 <summary>Seconds per step, every framework and input</summary>
 
-| step | bixverse mtx | bixverse h5ad | bixverse zarr | bixverse-py mtx | bixverse-py h5ad | bixverse-py zarr | Scanpy mtx | Scanpy h5ad | Scanpy zarr | Scanpy dask | Scanpy dask zarr | Scanpy + scbix mtx | Scanpy + scbix h5ad | Scanpy + scbix zarr | scrapper mtx | scrapper h5ad | Seurat std mtx | Seurat std h5ad | Seurat BPCells | CyteArc mtx | CyteArc h5ad | brisc h5ad | omicverse h5ad | omicverse disk |
+| step | bixverse (R) mtx | bixverse (R) h5ad | bixverse (R) zarr | bixverse-py mtx | bixverse-py h5ad | bixverse-py zarr | Scanpy mtx | Scanpy h5ad | Scanpy zarr | Scanpy dask | Scanpy dask zarr | Scanpy + scbix mtx | Scanpy + scbix h5ad | Scanpy + scbix zarr | scrapper mtx | scrapper h5ad | Seurat std mtx | Seurat std h5ad | Seurat BPCells | CyteArc mtx | CyteArc h5ad | brisc h5ad | omicverse h5ad | omicverse disk |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | load | 17.2 | 8.2 | 9.2 | 15.6 | 7.2 | 9.2 | **OOM** | 20.5 | 10.2 | 80.5 | 18.0 | 18.4 | 9.9 | 9.2 | 206.9 | 22.2 | **OOM** | **OOM** | 82.8 | 264.1 | 72.9 | 4.7 | 10.9 | 50.8 |
 | qc | 2.2 | 2.2 | 2.1 | 0.3 | 0.3 | 0.3 | - | 3.6 | 3.7 | 13.5 | 3.2 | 3.6 | 3.6 | 3.6 | 1.0 | 1.0 | - | - | 4.3 | 0.1 | 0.1 | 0.2 | 2.2 | 3.2 |
@@ -333,7 +333,7 @@ the DGE groups are the 24 samples.
 <details>
 <summary>Seconds per step, every framework and input</summary>
 
-| step | bixverse mtx | bixverse h5ad | bixverse zarr | bixverse-py mtx | bixverse-py h5ad | bixverse-py zarr | Scanpy mtx | Scanpy h5ad | Scanpy zarr | Scanpy dask | Scanpy dask zarr | Scanpy + scbix mtx | Scanpy + scbix h5ad | Scanpy + scbix zarr | scrapper mtx | scrapper h5ad | Seurat std mtx | Seurat std h5ad | Seurat BPCells | CyteArc mtx | CyteArc h5ad | brisc h5ad | omicverse h5ad | omicverse disk |
+| step | bixverse (R) mtx | bixverse (R) h5ad | bixverse (R) zarr | bixverse-py mtx | bixverse-py h5ad | bixverse-py zarr | Scanpy mtx | Scanpy h5ad | Scanpy zarr | Scanpy dask | Scanpy dask zarr | Scanpy + scbix mtx | Scanpy + scbix h5ad | Scanpy + scbix zarr | scrapper mtx | scrapper h5ad | Seurat std mtx | Seurat std h5ad | Seurat BPCells | CyteArc mtx | CyteArc h5ad | brisc h5ad | omicverse h5ad | omicverse disk |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | load | 32.3 | 15.5 | 16.6 | 32.9 | 13.5 | 16.1 | **OOM** | 60.7 | **OOM** | 152.9 | 33.5 | **OOM** | 34.3 | 40.0 | **OOM** | **OOM** | **OOM** | **OOM** | 170.4 | 518.7 | 135.5 | 9.4 | **OOM** | 99.2 |
 | qc | 3.1 | 3.4 | 3.6 | 0.5 | 0.6 | 0.6 | - | 7.6 | - | 25.7 | 6.2 | - | 7.2 | 7.2 | - | - | - | - | 10.9 | 0.1 | 0.1 | 0.3 | - | 6.2 |
@@ -370,7 +370,7 @@ MT cut is <= 5% where the others use < 5%.
   without tSNE for brisc, 5, 17 and 34 s for bixverse-py from h5ad. brisc
   loads faster and skips the DGE test, bixverse-py wins UMAP (3.7 against
   4.2 s on the full data) and the kNN, and peaks at 8.1 GB against 17.8 GB.
-- **bixverse in R trails bixverse-py a little here.** 7, 21 and 40 s from h5ad
+- **bixverse (R) trails bixverse-py a little here.** 7, 21 and 40 s from h5ad
   without tSNE against 5, 17 and 34 s. Close to half of it is QC (3.4 against 0.6 s
   on the full data): the R package streams every cell for the MT proportions
   ([methods](methods.md#caveats)).
@@ -401,7 +401,7 @@ MT cut is <= 5% where the others use < 5%.
 
 Reconnecting to data a cold run already converted (`WARM=1 scripts/run.sh`),
 load step only, on the simulation. Not part of the comparison, which starts
-from scratch every time. bixverse and bixverse-py reopen their store
+from scratch every time. bixverse (R) and bixverse-py reopen their store
 (`load_existing`); BPCells reopens the pre-filtered, pre-QC matrix and builds
 the Seurat object; CyteArc reopens its store with every cell. Cold load s is
 the mtx load step of the cold run; BPCells at 1M timed out later in that run,
@@ -411,15 +411,15 @@ its load step stands.
 
 | data | framework | cold load s | warm load s | warm peak GB |
 |---|---|---|---|---|
-| Splat 100k | bixverse | 2.4 | 0.3 | 0.3 |
+| Splat 100k | bixverse (R) | 2.4 | 0.3 | 0.3 |
 | Splat 100k | bixverse-py | 2.0 | 0.1 | 0.0 |
 | Splat 100k | Seurat BPCells | 15.2 | 2.0 | 0.5 |
 | Splat 100k | CyteArc | 48.1 | 3.2 | 0.1 |
-| Splat 500k | bixverse | 9.1 | 0.6 | 0.3 |
+| Splat 500k | bixverse (R) | 9.1 | 0.6 | 0.3 |
 | Splat 500k | bixverse-py | 8.1 | 0.3 | 0.2 |
 | Splat 500k | Seurat BPCells | 76.6 | 9.8 | 0.6 |
 | Splat 500k | CyteArc | 204.2 | 3.1 | 0.1 |
-| Splat 1M | bixverse | 17.8 | 0.9 | 0.4 |
+| Splat 1M | bixverse (R) | 17.8 | 0.9 | 0.4 |
 | Splat 1M | bixverse-py | 20.9 | 0.8 | 0.1 |
 | Splat 1M | Seurat BPCells | 159.3 | 20.2 | 0.8 |
 | Splat 1M | CyteArc | 436.4 | 3.2 | 0.1 |

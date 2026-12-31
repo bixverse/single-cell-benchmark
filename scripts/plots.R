@@ -58,6 +58,8 @@ dt[, step := factor(step, levels = step_order)]
 
 # heatmaps are split by framework, so the tile labels drop the family name
 run_label <- function(x) sub("^(Scanpy \\+ scbix|\\S+) ", "", x)
+# the data keep "bixverse" for the R package, the figures spell it out
+show_r <- function(x) sub("^bixverse(?= |$)", "bixverse (R)", x, perl = TRUE)
 split_gap <- unit(0.3, "cm")
 
 theme_bench <- function(base_size = 10) {
@@ -117,6 +119,7 @@ scaling_bars <- function(labels, title, file) {
       limits = c(x_min, NA), oob = scales::oob_keep, breaks = c(1, 10, 100, 1000), labels = c("1 s", "10 s", "100 s", "1,000 s"),
       expand = expansion(mult = c(0, 0.3))
     ) +
+    scale_y_discrete(labels = show_r) +
     facet_wrap(~size_label, nrow = 1) +
     labs(title = "Without tSNE", x = NULL, y = NULL)
 
@@ -133,6 +136,7 @@ scaling_bars <- function(labels, title, file) {
     scale_colour_manual(values = c(`FALSE` = ink, `TRUE` = "#ffffff")) +
     scale_x_continuous(breaks = c(0, 8, 16, 24), labels = c("0", "8", "16", "24"),
                        expand = expansion(mult = c(0, 0.08))) +
+    scale_y_discrete(labels = show_r) +
     facet_wrap(~size_label, nrow = 1) +
     labs(title = "Peak memory (GB); dotted: the 24 GB cap", x = NULL, y = NULL)
 
@@ -147,7 +151,7 @@ scaling_bars <- function(labels, title, file) {
       ),
       theme = theme_bench(14)
     ) &
-    scale_fill_manual(values = family_cols, name = NULL) &
+    scale_fill_manual(values = family_cols, labels = show_r, name = NULL) &
     theme_bench(14) &
     theme(panel.grid.major.y = element_blank(), legend.position = "bottom")
 
@@ -248,7 +252,8 @@ step_heatmap <- function(labels, title, file, height, width = 16, base_size = 10
     scale_colour_manual(values = c(`FALSE` = "#ffffff", `TRUE` = ink)) +
     scale_x_discrete(labels = run_label, expand = c(0, 0)) +
     scale_y_discrete(expand = c(0, 0)) +
-    facet_grid(size_label ~ family, scales = "free", space = "free", axes = "all_x") +
+    facet_grid(size_label ~ family, scales = "free", space = "free", axes = "all_x",
+               labeller = labeller(family = show_r)) +
     labs(
       title = title,
       subtitle = if (metric == "time") {
@@ -268,7 +273,7 @@ step_heatmap <- function(labels, title, file, height, width = 16, base_size = 10
         "Grey: n/a (step not in that framework), OOM, TIMEOUT or error where the run died, - not reached.",
         "DGE*: brisc ranks by detection rate and omicverse by COSG score, with no test; the rest run Wilcoxon or AUC.",
         "Docker runs only; the native bixverse runs are in their own table.",
-        "bixverse is the R package. bixverse, bixverse-py and scbix build their tSNE kNN with kmknn.",
+        "bixverse (R), bixverse-py and scbix build their tSNE kNN with kmknn.",
         if (metric == "memory") {
           "Steps under ~1 s read the sample nearest their midpoint."
         } else {
@@ -361,7 +366,8 @@ speedup_plot <- function(size_key, ref_col, title, subtitle, caption, file, heig
     ) +
     scale_x_discrete(expand = c(0, 0)) +
     scale_y_discrete(labels = run_label, expand = c(0, 0)) +
-    facet_grid(family ~ ., scales = "free_y", space = "free_y", switch = "y") +
+    facet_grid(family ~ ., scales = "free_y", space = "free_y", switch = "y",
+               labeller = labeller(family = show_r)) +
     labs(title = title, subtitle = subtitle, caption = caption, x = NULL, y = NULL) +
     theme_bench(14) +
     theme(
@@ -383,7 +389,7 @@ speedup_plot(
   title = "Speed-up per step against in-memory Scanpy (h5ad), 500k",
   subtitle = "The largest size in-memory Scanpy finishes without hitting the 24 GB cap. Only runs that got through DGE.",
   caption = paste(
-    "bixverse and bixverse-py normalise during load, omicverse in its hvg step. lazy: normalisation is deferred and its cost lands in later steps.",
+    "bixverse (R) and bixverse-py normalise during load, omicverse in its hvg step. lazy: normalisation is deferred and its cost lands in later steps.",
     "DGE: brisc ranks by detection rate and omicverse by COSG score, with no test; the rest run Wilcoxon or AUC.",
     "tsne_quick (qdtsne) and cluster_fast (Leiden on k-means centroids) are not shown and not in the total.",
     sep = "\n"
@@ -397,7 +403,7 @@ speedup_plot(
   title = "Speed-up per step against Scanpy with Dask on Zarr, full data set",
   subtitle = "In-memory Scanpy from mtx and Zarr dies at load, Dask from h5ad times out in DGE. Only runs that got through DGE.",
   caption = paste(
-    "bixverse and bixverse-py normalise during load, omicverse in its hvg step; Dask defers normalisation, so the normalise column carries no fold change.",
+    "bixverse (R) and bixverse-py normalise during load, omicverse in its hvg step; Dask defers normalisation, so the normalise column carries no fold change.",
     "DGE: brisc ranks by detection rate and omicverse by COSG score, with no test; the rest run Wilcoxon or AUC.",
     sep = "\n"
   ),
@@ -420,7 +426,7 @@ fig4 <- ggplot(wl, aes(size_label, seconds, fill = start)) +
     aes(label = sprintf(ifelse(seconds < 10, "%.1f s", "%.0f s"), seconds)),
     position = position_dodge(width = 0.8), vjust = -0.4, size = 2.8, colour = ink
   ) +
-  facet_wrap(~framework, nrow = 1) +
+  facet_wrap(~framework, nrow = 1, labeller = as_labeller(show_r)) +
   scale_fill_manual(values = c(cold = step_ramp[3], warm = step_ramp[1]), name = NULL) +
   scale_y_continuous(
     labels = scales::label_number(suffix = " s"),
@@ -429,7 +435,7 @@ fig4 <- ggplot(wl, aes(size_label, seconds, fill = start)) +
   labs(
     title = "Load: cold conversion against a warm reconnect",
     subtitle = "Warm reopens what the cold run wrote to disk. One repeat each, run straight after the cold run.",
-    caption = "Splat simulation, cold load from mtx. bixverse is the R package. BPCells warm reopens the pre-filtered, pre-QC matrix; CyteArc warm reopens its store.",
+    caption = "Splat simulation, cold load from mtx. BPCells warm reopens the pre-filtered, pre-QC matrix; CyteArc warm reopens its store.",
     x = NULL, y = NULL
   ) +
   theme_bench() +
