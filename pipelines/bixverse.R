@@ -4,12 +4,9 @@ source(file.path(Sys.getenv("BENCH_DIR", "/bench"), "pipelines", "common.R"))
 suppressPackageStartupMessages(library(bixverse))
 
 # BIX_KNN sets the kNN for the sNN graph, BIX_TSNE_KNN the one tSNE builds
-# internally (k = 3 x perplexity). nndescent uses extract_knn as in the big
-# data vignette.
+# internally (k = 3 x perplexity).
 knn_method <- Sys.getenv("BIX_KNN", "nndescent")
 tsne_knn_method <- Sys.getenv("BIX_TSNE_KNN", "kmknn")
-knn_params <- list(knn_method = knn_method)
-if (knn_method == "nndescent") knn_params$extract_knn <- TRUE
 
 # load includes the pre-filter (genes in >= 5 cells, then cells with >= 100
 # genes and >= 250 UMIs) and the log-normalisation, fused in one streaming pass
@@ -23,12 +20,14 @@ qc_param <- params_sc_min_quality(
   target_size = 1e4
 )
 
+input <- match.arg(Sys.getenv("INPUT", "mtx"), c("mtx", "h5ad", "zarr"))
+
 step("load", {
   sce <- SingleCells(dir_data = scratch)
-  sce <- if (Sys.getenv("INPUT", "mtx") == "h5ad") {
+  sce <- if (input != "mtx") {
     load_h5ad(
       object = sce,
-      h5_path = file.path(data, "DGE.h5ad"),
+      h5_path = file.path(data, paste0("DGE.", input)),
       sc_qc_param = qc_param,
       csc_mem_gb = csc_mem_gb
     )
@@ -83,7 +82,7 @@ step("knn_snn", {
   sce <- find_neighbours_sc(
     object = sce,
     embd_to_use = "harmony",
-    neighbours_params = params_sc_neighbours(knn = knn_params)
+    neighbours_params = params_sc_neighbours(knn = list(knn_method = knn_method))
   )
 })
 

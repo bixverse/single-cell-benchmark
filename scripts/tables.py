@@ -36,6 +36,9 @@ EXTRA = ("tsne", "cluster_fast")
 LABELS = {"cluster_fast": "cluster_fast (qd)", "tsne_quick": "tsne_quick (qd)"}
 # column -> result dir name, in display order; Docker runs only
 COLUMNS = {
+    "bixverse mtx": ["bixverse_mtx"],
+    "bixverse h5ad": ["bixverse_h5ad"],
+    "bixverse zarr": ["bixverse_zarr"],
     "bixverse-py mtx": ["bixverse_py_mtx"],
     "bixverse-py h5ad": ["bixverse_py_h5ad"],
     "bixverse-py zarr": ["bixverse_py_zarr"],
@@ -143,6 +146,7 @@ def collect(ds_dir, columns=COLUMNS):
 
 # framework -> (cold result dirs, warm result dir); the warm run is load only
 WARM = {
+    "bixverse": (["bixverse_mtx"], "bixverse_warm"),
     "bixverse-py": (["bixverse_py_mtx"], "bixverse_py_warm"),
     "Seurat BPCells": (["seurat_bpcells"], "seurat_bpcells_warm"),
     "CyteArc": (["cytearc"], "cytearc_warm"),

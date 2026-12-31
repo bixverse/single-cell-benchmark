@@ -1,16 +1,11 @@
 # To do
 
-## R bixverse refresh
+## R bixverse
 
-The R bixverse rows are out of the results until the R packages are
-refreshed.
-
-- Rerun `bixverse` (mtx, h5ad) and its warm start in Docker on all six data
-  sets, and `scripts/run_native.sh` with the R backend on the simulation.
-- Add their columns back to `COLUMNS`, `NATIVE` and `WARM` in
-  `scripts/tables.py` and to the column order in `scripts/plots.R`.
-- Rescore the simulation (`score.py`), regenerate the figures, and add the
-  rows to the README, results and methods.
+- Native runs (CPU, wgpu, MLX) on the simulation: check
+  `pipelines/bixverse_gpu.R` against the current bixverse.gpu, run
+  `scripts/run_native.sh` with the R backend and add the rows to `NATIVE` in
+  `scripts/tables.py`.
 
 ## 10M
 
@@ -18,4 +13,5 @@ The Docker and native runs are in [Results at 10M](results_10m.md).
 
 - Save the Harmony embedding and score the donor mixing.
 - Find out why bixverse-py mixes more naive and memory T cells than CyteArc.
-- bixverse (R) once it is refreshed.
+- bixverse (R): `pipelines/bixverse.R` has no 10M path yet (donor batches,
+  cytokines against PBS).

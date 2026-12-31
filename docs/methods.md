@@ -63,9 +63,10 @@
   pipeline, UMAP with `randomised = False` as manifoldsR's default. Its own
   image (`docker/bixverse-py.Dockerfile`, Python 3.12): bixverse and manifolds-rs
   from the PyPI wheels.
-- **bixverse in R** (`pipelines/bixverse.R`, `bixverse_gpu.R`) stays in the
-  harness but has no rows until the R packages are refreshed and rerun
-  ([todo](todo.md)).
+- **bixverse in R** (`pipelines/bixverse.R`): the R package, the plain
+  "bixverse" rows. Its own image (`docker/bixverse-r.Dockerfile`, the R image
+  plus bixverse and manifoldsR built from their release tags). Docker only; the
+  native rows are bixverse-py.
 - **Scanpy + scbix**: Scanpy with five steps swapped for
   [scbix](https://github.com/bixverse/scbix) 0.3.1, which wraps the bixverse
   Rust around AnnData: the h5ad, Zarr and mtx readers (`scbix.io`), the kNN
@@ -175,7 +176,8 @@ Every row, PBMC and simulation, runs on the same stack.
 
 | framework | versions |
 |---|---|
-| bixverse-py | bixverse 0.7.0 and manifolds-rs 0.11.0 (PyPI), Python 3.12 |
+| bixverse (R) | bixverse 0.11.0 (bixverse-r crates 0.16.1) and manifoldsR 0.9.0 (manifolds-rs crate 0.14.0), built from the GitHub tags, R 4.6.1 |
+| bixverse-py | bixverse 0.7.0 (bixverse-r crates 0.16.0) and manifolds-rs 0.11.0 (PyPI; wraps the 0.14.0 crate), Python 3.12 |
 | bixverse-py GPU / MLX (native) | bixverse 0.7.0 and bixverse-gpu 0.7.0 (PyPI; the MLX row built from tag `py-v0.7.0` with `--features mlx`), manifolds-rs 0.11.0, Python 3.12 |
 | Scanpy | 1.13.0 with the `ScanpyV2Preview` preset (anndata 0.13.4, dask 2026.8.0, illico 0.7.1, umap-learn 0.6.0, pynndescent 0.7.0, numba 0.68.1, openTSNE 1.0.4, scikit-learn 1.9.1), Python 3.13 |
 | Scanpy + scbix | the Scanpy row plus scbix 0.3.1, ann-search 0.8.2 and manifolds-rs 0.11.0 (PyPI); anndata 0.14.0, zarr 3.5.0 |
@@ -327,8 +329,8 @@ bixverse, `open_matrix_dir` plus `CreateSeuratObject` for Seurat + BPCells,
 tool and data set first, and lives in `<tool>_warm`. CyteArc's cold run is
 load-only (`LOAD_ONLY=1`), since only the store is reopened.
 
-Inside tSNE, bixverse-py and Scanpy + scbix build their kNN with kmknn at
-every size, bixverse-py's default (`BIX_TSNE_KNN=kmknn`, the harness
+Inside tSNE, bixverse, bixverse-py and Scanpy + scbix build their kNN with kmknn
+at every size, bixverse's default (`BIX_TSNE_KNN=kmknn`, the harness
 default). Every other tool's tSNE runs its default kNN:
 
 | tSNE | implementation | kNN |
@@ -455,6 +457,11 @@ of cells whose type is the most common one in their cluster).
   against 3.3 s at 1M on the simulation, and 1.1 against 1.4 s at 500k on PBMC;
   scrapper 192 against 91 s at 500k on the simulation. It is
   in the tables as an option, not in the totals.
+- **bixverse's QC in R streams every cell.** Its MT proportions read the
+  whole cell file, where bixverse-py reads the MT genes from the gene file. On
+  PBMC that makes the QC step 2.2 against 0.3 s at 500k and 3.4 against 0.6 s on
+  the full data. The simulation has no MT genes and skips the call. This works
+  against the R rows.
 - **scrapper survives 500k on swap.** Both scrapper rows on the simulation and the
   mtx row on PBMC reach the 24 GB cap at 500k and finish by swapping, so those
   times include swap traffic. The PBMC h5ad row peaks at 21.6 GB without swap.
@@ -532,9 +539,7 @@ docker build -f docker/brisc.Dockerfile -t scbench-brisc .
 docker build -f docker/omicverse.Dockerfile -t scbench-omicverse .
 docker build -f docker/bixverse-py.Dockerfile -t scbench-bixverse-py .
 docker build -f docker/scbix.Dockerfile -t scbench-scbix .
-# bixverse and manifoldsR sources packed into vendor/ (see the
-# header of docker/r-local.Dockerfile)
-docker build -f docker/r-local.Dockerfile -t scbench-r:local .
+docker build -f docker/bixverse-r.Dockerfile -t scbench-bixverse-r .   # on top of scbench-r
 # native venvs for TOOL=py: pyenv from PyPI, pyenv-mlx the same plus
 # bixverse-gpu built with MLX (needs mlx-c); see the header of scripts/run_native.sh
 
@@ -543,9 +548,9 @@ docker build -f docker/r-local.Dockerfile -t scbench-r:local .
 #   and add:                 <user> ALL=(root) NOPASSWD: /usr/sbin/purge
 
 # tool: bixverse | bixverse_py | scanpy | scanpy_scbix | cytearc | brisc | omicverse | scrapper | seurat_standard | seurat_bpcells
-# INPUT: mtx | h5ad | zarr (bixverse_py, scanpy) | dask | dask_zarr (scanpy); scanpy_scbix mtx | h5ad | zarr; brisc h5ad only; omicverse h5ad | disk.
+# INPUT: mtx | h5ad | zarr (bixverse, bixverse_py, scanpy) | dask | dask_zarr (scanpy); scanpy_scbix mtx | h5ad | zarr; brisc h5ad only; omicverse h5ad | disk.
 # DGE_METHOD overrides Scanpy's and omicverse's marker method
-[COLD=0] [INPUT=h5ad] [BIX_KNN=nndescent] [BIX_TSNE_KNN=kmknn] [TAG=suffix] [STEP_TIMEOUT=2700] [R_IMAGE=scbench-r:local] scripts/run.sh <tool> <dataset>
+[COLD=0] [INPUT=h5ad] [BIX_KNN=nndescent] [BIX_TSNE_KNN=kmknn] [TAG=suffix] [STEP_TIMEOUT=2700] scripts/run.sh <tool> <dataset>
 INPUT=mtx|h5ad|zarr TAG=<input> scripts/run.sh scanpy_scbix <dataset>
 TOOL=py BACKEND=wgpu|mlx|cpu scripts/run_native.sh <dataset>   # bixverse-py on Metal (wgpu, MLX) and its native CPU control
 LOAD_ONLY=1 TAG=disk scripts/run.sh bixverse_py <dataset>   # on-disk store only
@@ -553,7 +558,7 @@ INPUT=h5ad TAG=h5ad scripts/run.sh brisc <dataset>
 INPUT=disk TAG=disk scripts/run.sh omicverse <dataset>   # streams the h5ad; INPUT=h5ad TAG=h5ad reads it into memory
 
 # warm start: reconnect to what the last cold run left in the scratch volume
-WARM=1 scripts/run.sh bixverse_py splat_100k       # or seurat_bpcells, cytearc
+WARM=1 scripts/run.sh bixverse_py splat_100k       # or bixverse, seurat_bpcells, cytearc
 
 uv run scripts/tables.py results   # add parse_10m for the 10M tables
 uv run scripts/score.py results/splat_100k data/splat_100k   # writes quality.csv

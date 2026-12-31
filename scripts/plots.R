@@ -12,8 +12,9 @@ fig_dir <- "docs/figures"
 dt_all <- fread(file.path(fig_dir, "results_long.csv"))
 dt <- dt_all[startsWith(size, "parse")]
 
-# one per framework family; bixverse-py takes the logo navy
+# one per framework family; bixverse is the R package, bixverse-py takes the logo navy
 family_cols <- c(
+  bixverse = "#7D8A2E",
   `bixverse-py` = "#1F5A8C",
   Scanpy = "#F0805C",
   `Scanpy + scbix` = "#3BA7CF",
@@ -29,6 +30,7 @@ ink_2 <- "#52514e"
 grid_col <- "#e4e3df"
 
 column_order <- c(
+  "bixverse mtx", "bixverse h5ad", "bixverse zarr",
   "bixverse-py mtx", "bixverse-py h5ad", "bixverse-py zarr",
   "Scanpy mtx", "Scanpy h5ad", "Scanpy zarr", "Scanpy dask", "Scanpy dask zarr",
   "Scanpy + scbix mtx", "Scanpy + scbix h5ad", "Scanpy + scbix zarr",
@@ -166,6 +168,7 @@ scaling_bars(size_labels, "Parse 1M PBMC: time and memory", "scaling_pbmc")
 step_ramp <- c("#25354A", "#507590", "#76A2B4", "#EEEFEE", "#F59878", "#D9785F", "#BF655B", "#8A3B33")
 missing_fill <- "#D9D9D6"
 no_step <- list(
+  bixverse = "normalise",
   `bixverse-py` = "normalise",
   Scanpy = c("cluster_fast", "tsne_quick"),
   `Scanpy + scbix` = c("cluster_fast", "tsne_quick"),
@@ -181,7 +184,7 @@ ratio_cap <- log2(32)
 # metric "time": seconds per step; "memory": peak anon GB inside each step's
 # window, from the 1 s samples. The memory a step holds includes what earlier
 # steps left resident, so it is the footprint during the step, not its increment.
-step_heatmap <- function(labels, title, file, height, width = 14.5, base_size = 10, text_size = 2.4,
+step_heatmap <- function(labels, title, file, height, width = 16, base_size = 10, text_size = 2.4,
                          metric = "time", caption = NULL) {
   tot_name <- total_step[[metric]]
   d <- dt_all[size %in% names(labels)]
@@ -265,7 +268,7 @@ step_heatmap <- function(labels, title, file, height, width = 14.5, base_size = 
         "Grey: n/a (step not in that framework), OOM, TIMEOUT or error where the run died, - not reached.",
         "DGE*: brisc ranks by detection rate and omicverse by COSG score, with no test; the rest run Wilcoxon or AUC.",
         "Docker runs only; the native bixverse runs are in their own table.",
-        "bixverse-py and scbix build their tSNE kNN with kmknn.",
+        "bixverse is the R package. bixverse, bixverse-py and scbix build their tSNE kNN with kmknn.",
         if (metric == "memory") {
           "Steps under ~1 s read the sample nearest their midpoint."
         } else {
@@ -307,7 +310,7 @@ for (m in names(metric_title)) {
       step_heatmap(
         lst[[1]][k], paste0(metric_title[[m]], ": ", lst[[2]], ", ", lst[[1]][k]),
         paste0(metric_file[[m]], "_", lst[[3]], "_", sub(".*_", "", k)),
-        height = 11, width = 16.5, base_size = 14, text_size = 3.6, metric = m
+        height = 11, width = 18.5, base_size = 14, text_size = 3.6, metric = m
       )
     }
   }
@@ -380,7 +383,7 @@ speedup_plot(
   title = "Speed-up per step against in-memory Scanpy (h5ad), 500k",
   subtitle = "The largest size in-memory Scanpy finishes without hitting the 24 GB cap. Only runs that got through DGE.",
   caption = paste(
-    "bixverse-py normalises during load, omicverse in its hvg step. lazy: normalisation is deferred and its cost lands in later steps.",
+    "bixverse and bixverse-py normalise during load, omicverse in its hvg step. lazy: normalisation is deferred and its cost lands in later steps.",
     "DGE: brisc ranks by detection rate and omicverse by COSG score, with no test; the rest run Wilcoxon or AUC.",
     "tsne_quick (qdtsne) and cluster_fast (Leiden on k-means centroids) are not shown and not in the total.",
     sep = "\n"
@@ -394,7 +397,7 @@ speedup_plot(
   title = "Speed-up per step against Scanpy with Dask on Zarr, full data set",
   subtitle = "In-memory Scanpy from mtx and Zarr dies at load, Dask from h5ad times out in DGE. Only runs that got through DGE.",
   caption = paste(
-    "bixverse-py normalises during load, omicverse in its hvg step; Dask defers normalisation, so the normalise column carries no fold change.",
+    "bixverse and bixverse-py normalise during load, omicverse in its hvg step; Dask defers normalisation, so the normalise column carries no fold change.",
     "DGE: brisc ranks by detection rate and omicverse by COSG score, with no test; the rest run Wilcoxon or AUC.",
     sep = "\n"
   ),
@@ -406,7 +409,8 @@ speedup_plot(
 
 # warm_long.csv: uv run scripts/tables.py --warm results > docs/figures/warm_long.csv
 wl <- fread(file.path(fig_dir, "warm_long.csv"))
-wl[, size_label := factor(splat_labels[size], levels = splat_labels)]
+short_labels <- sub(" .*", "", splat_labels)
+wl[, size_label := factor(short_labels[size], levels = short_labels)]
 wl[, start := factor(start, levels = c("cold", "warm"))]
 wl[, family := family_of(framework)]
 
@@ -416,7 +420,7 @@ fig4 <- ggplot(wl, aes(size_label, seconds, fill = start)) +
     aes(label = sprintf(ifelse(seconds < 10, "%.1f s", "%.0f s"), seconds)),
     position = position_dodge(width = 0.8), vjust = -0.4, size = 2.8, colour = ink
   ) +
-  facet_wrap(~framework) +
+  facet_wrap(~framework, nrow = 1) +
   scale_fill_manual(values = c(cold = step_ramp[3], warm = step_ramp[1]), name = NULL) +
   scale_y_continuous(
     labels = scales::label_number(suffix = " s"),
@@ -425,7 +429,7 @@ fig4 <- ggplot(wl, aes(size_label, seconds, fill = start)) +
   labs(
     title = "Load: cold conversion against a warm reconnect",
     subtitle = "Warm reopens what the cold run wrote to disk. One repeat each, run straight after the cold run.",
-    caption = "Splat simulation, cold load from mtx. BPCells warm reopens the pre-filtered, pre-QC matrix; CyteArc warm reopens its store.",
+    caption = "Splat simulation, cold load from mtx. bixverse is the R package. BPCells warm reopens the pre-filtered, pre-QC matrix; CyteArc warm reopens its store.",
     x = NULL, y = NULL
   ) +
   theme_bench() +

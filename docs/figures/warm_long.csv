@@ -1,16 +1,22 @@
 framework,size,start,seconds,peak_gb
+bixverse,splat_100k,cold,2.41,1.18
+bixverse,splat_100k,warm,0.33,0.27
 bixverse-py,splat_100k,cold,2.00,1.08
 bixverse-py,splat_100k,warm,0.11,0.00
 Seurat BPCells,splat_100k,cold,15.17,2.41
 Seurat BPCells,splat_100k,warm,2.01,0.51
 CyteArc,splat_100k,cold,48.08,8.27
 CyteArc,splat_100k,warm,3.24,0.14
+bixverse,splat_500k,cold,9.11,4.49
+bixverse,splat_500k,warm,0.64,0.26
 bixverse-py,splat_500k,cold,8.06,4.29
 bixverse-py,splat_500k,warm,0.33,0.17
 Seurat BPCells,splat_500k,cold,76.58,5.97
 Seurat BPCells,splat_500k,warm,9.80,0.64
 CyteArc,splat_500k,cold,204.24,10.44
 CyteArc,splat_500k,warm,3.13,0.14
+bixverse,splat_1m,cold,17.77,8.27
+bixverse,splat_1m,warm,0.87,0.43
 bixverse-py,splat_1m,cold,20.92,7.98
 bixverse-py,splat_1m,warm,0.75,0.07
 Seurat BPCells,splat_1m,cold,159.25,10.92

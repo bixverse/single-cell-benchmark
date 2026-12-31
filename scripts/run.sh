@@ -41,6 +41,7 @@ case "$tool" in
   cytearc)
     image=scbench-cytearc; script=cytearc_pipeline.py; [ "$warm" = 1 ] && script=cytearc_warm.py
     cmd=(python "/bench/pipelines/$script" /data /out /scratch) ;;
+  bixverse) image=scbench-bixverse-r; cmd=(Rscript "/bench/pipelines/bixverse${suffix}.R" /data /out /scratch) ;;
   *)      image="${R_IMAGE:-scbench-r}";  cmd=(Rscript "/bench/pipelines/${tool}${suffix}.R" /data /out /scratch) ;;
 esac
 
